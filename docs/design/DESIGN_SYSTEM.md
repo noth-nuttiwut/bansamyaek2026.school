@@ -1,6 +1,6 @@
-# Design System — Phase 2 Proposal
+# Design System
 
-**Status:** AWAITING OWNER APPROVAL. Nothing in this document is implemented in the app yet.
+**Status:** Approved by the owner on 2026-12-11 (all §7 questions: yes; pink hue 345°; dark mode added). Implemented on branch `design/phase-2-design-system`.
 **Date:** 2026-12-11
 **Visual preview:** open [`design-system-preview.html`](design-system-preview.html) in a browser. It is a standalone review file. It loads fonts from Google Fonts for convenience only; the site itself will self-host fonts via `next/font`.
 
@@ -158,10 +158,21 @@ Tailwind v4 token sketch:
 
 Exact OKLCH values come from `scripts/design-tokens/build.mjs`, the script that produced §1.1 (ink-50 is the one hand-tuned step), so the hex values in this document and the CSS stay identical.
 
-## 7. Open questions for the owner
+## 7. Dark mode (added at the owner's request)
 
-1. Approve navy + pink scales as shown, with pink shifted to hue 345° (more pink, less purple than the logo ring)? The alternative is to keep the logo's exact magenta hue of 330°.
-2. Retire orange entirely and keep gold only as a small support color?
-3. Approve IBM Plex Sans Thai (headings) + Sarabun (body)?
-4. Is "Bansamyaek School" the official English name? It is used in `SITE_CONFIG`. Verify the spelling (บ้านสามแยก is also romanized "Ban Sam Yaek" on Google Maps).
-5. The proposed main navigation (adding เกี่ยวกับโรงเรียน, ข่าวสาร, บริการ, ติดต่อ) is decided in Phase 3.
+- **Selection:** the inline script in `app/layout.tsx` runs in `<head>` before first paint. It applies the visitor's saved choice (`localStorage.theme`), otherwise the OS preference, and follows OS changes until the visitor chooses. It sets `<html data-theme="light|dark">`, so there is no light flash on dark devices. Without JavaScript the site is light.
+- **Toggle:** `components/ui/ThemeToggle.tsx` in the header (desktop and mobile), 44×44px, Thai `aria-label`.
+- **Tokens:** pages use semantic utilities (`bg-surface`, `bg-surface-raised`, `text-fg`, `text-fg-muted`, `text-heading`, `text-brand`, `bg-primary text-primary-fg`, `bg-accent text-accent-fg`, `border-border`, …). Their light and dark values live in `app/globals.css` and are generated and contrast-checked by `scripts/design-tokens/themes.mjs` (all 46 text/UI pairs pass AA in both themes).
+- **Rule for new code:** never pair a raw palette color with `text-white` on a semantic background. In dark mode `bg-primary` is light navy, so its text must be `text-primary-fg`. Use `dark:` only for decorative brand-palette details.
+- **Not themed (by design):** embedded Google Forms, Maps, Drive PDF previews and photos keep their own colors. Document previews sit on a white panel in both themes.
+
+## 8. Implementation status
+
+| Item | Status |
+|---|---|
+| Tokens, fonts, dark mode, ThemeToggle | Done |
+| Every page migrated off orange/raw grays to tokens | Done |
+| Shared pieces: `buttonStyles`, `ItaPageHeader` | Done |
+| Radii and shadows reduced per §3 | Done where pages were touched; full layout work is Phase 3/4 |
+| `Card`, `Badge`, `DocumentRow`, `PageHeader` components | Deferred to Phase 3/4, where they will be used (no unused code now) |
+| Top bar with TH/EN switch, new main navigation | Phase 3 (needs bilingual routing) |

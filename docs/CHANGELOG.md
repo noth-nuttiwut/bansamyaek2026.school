@@ -1,5 +1,24 @@
 # Changelog
 
+## Phase 2 — Design system and dark mode (branch `design/phase-2-design-system`, 2026-12-11)
+
+Approved by the owner. Verified against a local production build in headless Chrome (light and dark, 390px and 1440px).
+
+### Design
+- Navy blue + pink school colors (from the logo) replace orange across every page. Gold is kept only for procurement/award badges.
+- Semantic light/dark tokens in `app/globals.css`; generated and WCAG-checked by `scripts/design-tokens/`.
+- **Dark mode:** follows the OS by default, header toggle saves the choice, applied before first paint (no flash).
+- Fonts: IBM Plex Sans Thai (headings, 600/700) + Sarabun (body, 400/500/600, now with Latin glyphs). Dropped unused Sarabun 700/italic and fake 900 weights. Generated font files: 32 files / 300 KB → 20 files / 161 KB. Homepage downloads 10 font files (~109 KB, measured).
+- CSS: 80.2 KB → 67.2 KB (build output, uncompressed).
+- Emoji icons replaced with Lucide. Hover lift/scale and pulsing effects removed. Very large radii reduced.
+- Shared `ItaPageHeader` (6 ITA pages) and `buttonStyles`.
+- Footer: computed year, links to ITA and the privacy policy (O10), "E-Leaning" typo fixed. Header: "ทำเนียบบุคคลากร" typo fixed.
+- Heading order fixed on `/ita` (h2 sections, h3 cards), the O5/O8/O18 pages and the homepage.
+
+### Structure
+- `components/GeminiGen/` split into `components/{layout,home,ita,gallery,e-learning,ui}`; `libs/` → `lib/`; hooks moved to `hooks/`; unclear names fixed (`GetItaSearchFilter` → `ItaSearchFilter`, `Services` → `OnlineServices`). No route or public URL changed. README documents the structure.
+
+
 ## Phase 1 — Technical modernization (branch `chore/phase-1-modernization`, 2026-12-11)
 
 All changes were verified against a local production build (`next build` + `next start`) and in headless Chrome. URLs, content, and Drive-based publishing are unchanged.
