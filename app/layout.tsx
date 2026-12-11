@@ -1,20 +1,31 @@
 import './globals.css'
 import type { Metadata } from 'next'
 import type { Viewport } from 'next'
-import { Sarabun } from 'next/font/google'
+import { IBM_Plex_Sans_Thai, Sarabun } from 'next/font/google'
 
 import Header from '@/components/GeminiGen/Header'
 import Footer from '@/components/GeminiGen/Footer'
 import { SITE_CONFIG, SITE_URL } from '@/libs/siteConfig'
 
+// Body text. Latin subset included so English text does not fall back to a system font.
 const sarabun = Sarabun({
-  subsets: ['thai'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic', ],
+  subsets: ['thai', 'latin'],
+  weight: ['400', '500', '600'],
   variable: '--font-sarabun',
   display: 'swap',
-  preload: true
 })
+
+// Headings, navigation and buttons.
+const plexThai = IBM_Plex_Sans_Thai({
+  subsets: ['thai', 'latin'],
+  weight: ['600', '700'],
+  variable: '--font-plex-thai',
+  display: 'swap',
+})
+
+// Runs before first paint: applies the saved theme, else the OS preference, and follows OS
+// changes while the visitor has not chosen a theme. See ThemeToggle for the writer side.
+const themeScript = `(function(){try{var d=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)"),s=function(){var t=localStorage.getItem("theme");d.dataset.theme=t==="dark"||t==="light"?t:m.matches?"dark":"light"};s();m.addEventListener("change",s)}catch(e){}})()`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -49,6 +60,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#101727' },
+  ],
 }
 
 // Structured data for search engines (schema.org School). Values come from SITE_CONFIG.
@@ -78,8 +93,12 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="th">
-      <body className="text-gray-800" style={{ fontFamily: sarabun.style.fontFamily }}>
+    // suppressHydrationWarning: the theme script sets data-theme before React hydrates.
+    <html lang="th" className={`${sarabun.variable} ${plexThai.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="bg-surface text-fg font-sans antialiased">
         <script
           type="application/ld+json"
           // JSON.stringify output is safe here: no user input; escape "<" defensively.
@@ -87,7 +106,7 @@ export default function RootLayout({
         />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-5 focus:py-3 focus:rounded-xl focus:bg-white focus:text-orange-800 focus:font-bold focus:shadow-xl focus:ring-4 focus:ring-orange-500/50"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-5 focus:py-3 focus:rounded-xl focus:bg-surface-raised focus:text-brand focus:font-bold focus:shadow-xl focus:ring-4 focus:ring-focus"
         >
           ข้ามไปยังเนื้อหาหลัก
         </a>

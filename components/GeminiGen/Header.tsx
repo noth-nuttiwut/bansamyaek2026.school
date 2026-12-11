@@ -2,107 +2,97 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation'; // เพิ่มตัวนี้เข้ามา
+import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import Logo from '@/public/logo.png';
+import ThemeToggle from '@/components/ui/ThemeToggle';
+
+const menuItems = [
+  { name: 'หน้าแรก', href: '/' },
+  { name: 'ทำเนียบบุคลากร', href: '/staff-gallery' },
+  { name: 'ITA', href: '/ita' },
+  { name: 'ภาพกิจกรรม', href: '/gallery' },
+];
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
-  const pathname = usePathname(); // ดึง path ปัจจุบัน เช่น "/" หรือ "/ita"
+  const pathname = usePathname();
+  const isActive = (path: string) => pathname === path;
 
-  // ฟังก์ชันช่วยเช็คว่า link นั้น active หรือไม่
-  const isActive = (path : string) => pathname === path;
-
-  // สไตล์พื้นฐานของ Link
-  const navItemStyle = (path : string) => 
-    `transition font-semibold ${
-      isActive(path) 
-        ? "text-orange-600 border-b-2 border-orange-600" 
-        : "text-gray-600 hover:text-orange-600"
+  const navItemStyle = (path: string) =>
+    `font-heading font-semibold px-3 py-2 transition-colors ${
+      isActive(path)
+        ? 'text-heading shadow-[inset_0_-3px_0_var(--color-pink-500)]'
+        : 'text-fg-muted hover:text-brand'
     }`;
 
-  const mobileItemStyle = (path : string) =>
-    `block font-bold transition ${
-      isActive(path) ? "text-orange-600" : "text-gray-700"
+  const mobileItemStyle = (path: string) =>
+    `block font-heading font-semibold rounded-lg px-4 py-3 transition-colors ${
+      isActive(path) ? 'bg-brand-soft text-brand-soft-fg' : 'text-fg hover:bg-brand-soft'
     }`;
-
-  const menuItems = [
-    { name: 'หน้าแรก', href: '/' },
-    { name: 'ทำเนียบบุคคลากร', href: '/staff-gallery' },
-    { name: 'ITA', href: '/ita' },
-    { name: 'ภาพกิจกรรม', href: '/gallery' }, // แก้ไข path ให้ตรงกับโครงสร้างคุณ
-  ];
 
   return (
-    <>
-      <nav aria-label="เมนูหลัก" className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-amber-100 shadow-sm">
-        <div className="max-w-7xl mx-auto px-6 flex justify-between h-20 items-center">
-          <Link href="/" className="flex items-center gap-4">
-            <Image 
-              src={Logo} 
-              alt="ตราสัญลักษณ์โรงเรียนบ้านสามแยก" width={48} height={48} className="object-contain" 
-            />
-            <div>
-              <p className="text-xl font-bold text-gray-900 leading-none">โรงเรียนบ้านสามแยก</p>
-              <p className="text-[10px] text-orange-600 font-bold tracking-[0.2em] uppercase mt-1">Bansamyaek School</p>
-            </div>
-          </Link>
-
-          {/* Desktop Menu */}
-          <div className="hidden md:flex space-x-8">
-            {menuItems.map((item) => (
-              <Link 
-                key={item.href} 
-                href={item.href} 
-                className={navItemStyle(item.href)}
-                aria-current={isActive(item.href) ? "page" : undefined}
-              >
-                {item.name}
-              </Link>
-            ))}
+    <nav aria-label="เมนูหลัก" className="sticky top-0 z-50 border-b border-border bg-surface-raised/95 backdrop-blur-md">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
+        <Link href="/" className="flex items-center gap-3 rounded-lg">
+          <Image src={Logo} alt="ตราสัญลักษณ์โรงเรียนบ้านสามแยก" width={48} height={48} className="object-contain" />
+          <div>
+            <p className="font-heading text-lg font-bold leading-tight text-heading md:text-xl">โรงเรียนบ้านสามแยก</p>
+            <p className="text-sm leading-tight text-fg-muted">Bansamyaek School</p>
           </div>
+        </Link>
 
-          {/*<button className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2.5 rounded-full transition shadow-lg shadow-orange-200 font-bold text-sm hidden md:block">
-            ติดต่อเรา
-          </button>*/}
+        <div className="hidden items-center gap-2 md:flex">
+          {menuItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={navItemStyle(item.href)}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.name}
+            </Link>
+          ))}
+          <ThemeToggle className="ml-2" />
+        </div>
 
-          {/* Mobile Menu Icon */}
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
-            aria-label={isOpen ? "ปิดเมนู" : "เปิดเมนู"}
-            className="md:hidden text-orange-600 p-2 -mr-2 rounded-lg"
+            aria-label={isOpen ? 'ปิดเมนู' : 'เปิดเมนู'}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border text-heading"
           >
-            {isOpen ? <X size={28} aria-hidden="true" /> : <Menu size={28} aria-hidden="true" />}
+            {isOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
           </button>
         </div>
+      </div>
 
-        {/* Mobile Dropdown */}
-        {isOpen && (
-          <div id="mobile-menu" className="md:hidden bg-white border-b border-orange-100 p-6 space-y-4 shadow-inner">
-            {menuItems.map((item) => (
-              <Link 
-                key={item.href} 
-                href={item.href} 
-                onClick={() => setIsOpen(false)} // ปิดเมนูเมื่อคลิก
-                className={mobileItemStyle(item.href)}
-                aria-current={isActive(item.href) ? "page" : undefined}
-              >
-                {item.name}
-              </Link>
-            ))}
+      {isOpen && (
+        <div id="mobile-menu" className="space-y-1 border-t border-border bg-surface-raised p-4 md:hidden">
+          {menuItems.map((item) => (
             <Link
-              href="/ita/O5"
+              key={item.href}
+              href={item.href}
               onClick={() => setIsOpen(false)}
-              className="block w-full text-center bg-orange-600 text-white py-3 rounded-xl font-bold"
+              className={mobileItemStyle(item.href)}
+              aria-current={isActive(item.href) ? 'page' : undefined}
             >
-              ติดต่อเรา
+              {item.name}
             </Link>
-          </div>
-        )}
-      </nav>
-    </>
+          ))}
+          <Link
+            href="/ita/O5"
+            onClick={() => setIsOpen(false)}
+            className="mt-3 block w-full rounded-lg bg-primary py-3 text-center font-heading font-semibold text-primary-fg hover:bg-primary-hover"
+          >
+            ติดต่อเรา
+          </Link>
+        </div>
+      )}
+    </nav>
   );
 }
