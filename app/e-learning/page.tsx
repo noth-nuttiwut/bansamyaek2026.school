@@ -1,6 +1,13 @@
 import { Book, Video, ChevronRight } from 'lucide-react';
 import { getELearningData } from '@/libs/getGoogleDriveData';
 import Link from 'next/link';
+import { pageMetadata } from '@/libs/seo';
+
+export const metadata = pageMetadata({
+  title: 'คลังบทเรียนออนไลน์',
+  description: 'บทเรียนและสื่อการสอนออนไลน์จากคุณครูโรงเรียนบ้านสามแยก เรียนรู้ได้ทุกที่ ทุกเวลา',
+  path: '/e-learning',
+});
 
 export default async function ELearningDashboard() {
   const data = await getELearningData();

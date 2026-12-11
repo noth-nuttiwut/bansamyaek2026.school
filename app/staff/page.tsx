@@ -1,6 +1,13 @@
 // components/DepartmentStaff.tsx
 import { User, ShieldCheck, Users } from 'lucide-react';
 import { getAllStaffImages } from '@/libs/getGoogleDriveData';
+import { pageMetadata } from '@/libs/seo';
+
+export const metadata = pageMetadata({
+  title: 'บุคลากรแยกตามกลุ่มงาน',
+  description: 'หัวหน้าและผู้ช่วยกลุ่มงานวิชาการ งบประมาณ บุคคล และบริหารทั่วไป โรงเรียนบ้านสามแยก',
+  path: '/staff',
+});
 const deptsInfo = [
   { 
     name: "งานวิชาการ", 

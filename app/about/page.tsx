@@ -2,6 +2,13 @@ import React from 'react';
 import Image from 'next/image';
 import { FileText, Target, Eye, Award } from 'lucide-react';
 import Logo from '@/public/logo.png'; // สมมติว่าเป็นไฟล์ตราสัญลักษณ์
+import { pageMetadata } from '@/libs/seo';
+
+export const metadata = pageMetadata({
+  title: 'เกี่ยวกับเรา',
+  description: 'ปรัชญา ประวัติ วิสัยทัศน์และพันธกิจของโรงเรียนบ้านสามแยก อำเภอเกาะจันทร์ จังหวัดชลบุรี',
+  path: '/about',
+});
 
 const AboutPage = () => {
   const file_url = {

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import ItaDetailContent from '@/components/GeminiGen/Ita/ItaDetailContent';
 import type { Metadata } from 'next';
+import { itaMetadata } from '@/libs/seo';
 
 // 1. กำหนดการสร้างหน้า Static ไว้ล่วงหน้า (SSG)
 export async function generateStaticParams() {
@@ -15,19 +16,11 @@ export async function generateStaticParams() {
 
 
 // ฟังก์ชันสำหรับสร้าง Metadata ตามรหัส O
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
+// Title no longer repeats the school name (the root title template appends it);
+// the OG image now points at /ITABanner/B-Ox.jpg (was an unresolvable "@/public/..." string).
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
-  const title = getItaTitle(id);
-  
-  return {
-    title: `${id} ${title} | ITA โรงเรียนบ้านสามแยก อำเภอเกาะจันทร์`,
-    description: `แบบตรวจการเปิดเผยข้อมูลสาธารณะ (OIT) หัวข้อ ${id} ${title} ของโรงเรียนบ้านสามแยก อำเภอเกาะจันทร์`,
-    openGraph: {
-      title: `${id} ${title} | ITA โรงเรียนบ้านสามแยก อำเภอเกาะจันทร์`,
-      description: `แบบตรวจการเปิดเผยข้อมูลสาธารณะ (OIT) หัวข้อ ${id} ${title} ของโรงเรียนบ้านสามแยก อำเภอเกาะจันทร์`,
-      images: [`@/public/ITABanner/B-${id}.jpg`], // ใช้ภาพ Banner ของแต่ละข้อเป็นรูป Preview เวลาแชร์
-    },
-  };
+  return itaMetadata(id);
 }
 
 

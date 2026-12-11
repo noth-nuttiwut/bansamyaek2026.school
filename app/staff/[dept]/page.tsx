@@ -6,27 +6,20 @@ import { getAllStaffImages } from '@/libs/getGoogleDriveData';
 import { getDisplayUrl, cleanFileName } from '@/libs/utils';
 import { ITAGroup } from '@/types/ita';
 import { Metadata } from 'next';
+import { pageMetadata } from '@/libs/seo';
+import { STAFF_DEPARTMENTS } from '@/libs/constants';
 
-const dept_en_th = {
-  "academic-affairs-administration": "งานวิชาการ",
-  "budget-finance-administration": "งานงบประมาณ",
-  "personnel-administration": "งานบุคลากร",
-  "general-administration": "งานบริหารทั่วไป"
-};
+const dept_en_th = STAFF_DEPARTMENTS;
 
-export async function generateMetadata({ params }: { params: { dept: string } }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ dept: string }> }): Promise<Metadata> {
   const { dept } = await params;
   const deptName = dept_en_th[dept as keyof typeof dept_en_th] || "บุคลากร";
-  
-  return {
-    title: `ทำเนียบบุคลากร ${deptName} | โรงเรียนบ้านสามแยก`,
-    description: `ข้อมูลบุคลากรและคณะครูในส่วนงาน ${deptName} โรงเรียนบ้านสามแยก จัดการศึกษาอย่างมีคุณภาพ`,
-    openGraph: {
-      title: `ทำเนียบบุคลากร ${deptName} - โรงเรียนบ้านสามแยก`,
-      description: `ทำความรู้จักคณะครูและบุคลากร ${deptName} ของเรา`,
-      images: ['@/public/logo.png'], // หรือจะใช้รูปหัวหน้างานเป็นรูปพรีวิวก็ได้ครับ
-    },
-  };
+
+  return pageMetadata({
+    title: `ทำเนียบบุคลากร ${deptName}`,
+    description: `ข้อมูลบุคลากรและคณะครูในส่วนงาน ${deptName} โรงเรียนบ้านสามแยก`,
+    path: `/staff/${dept}`,
+  });
 }
 
 

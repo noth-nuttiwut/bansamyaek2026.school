@@ -1,4 +1,14 @@
 // lib/siteConfig.ts
+
+/**
+ * Public base URL of the site, used for canonical URLs, Open Graph, sitemap and robots.
+ * On Vercel, VERCEL_PROJECT_PRODUCTION_URL is the project's production domain (and follows a
+ * custom domain if one is added later). The fallback is the URL previously hard-coded as og:url.
+ */
+export const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "https://bansamyaek2026-school.vercel.app";
+
 export const SITE_CONFIG = {
   schoolName: "โรงเรียนบ้านสามแยก",
   schoolNameEng: "Bansamyaek School",

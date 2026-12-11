@@ -267,3 +267,11 @@ export const getItaTitle = (code: string) => {
   }
   return "หัวข้อการประเมิน";
 };
+
+// Staff department URL slugs (/staff/<slug>) and the Thai names used in the Drive folder names.
+export const STAFF_DEPARTMENTS = {
+  "academic-affairs-administration": "งานวิชาการ",
+  "budget-finance-administration": "งานงบประมาณ",
+  "personnel-administration": "งานบุคลากร",
+  "general-administration": "งานบริหารทั่วไป",
+} as const;

@@ -1,6 +1,9 @@
 import { SITE_CONFIG } from '@/libs/siteConfig';
 import { MapPin, Phone, Mail, Globe, Facebook, MessageCircle } from 'lucide-react';
 import Link from 'next/link';
+import { itaMetadata } from '@/libs/seo';
+
+export const metadata = itaMetadata('O5');
 
 export default function PageO5(){
   return (

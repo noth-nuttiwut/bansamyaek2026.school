@@ -3,20 +3,17 @@ import { getEmbedUrl } from '@/libs/utils';
 import { getELearningData } from "@/libs/getGoogleDriveData";
 import MultiVideoPlayer from "@/components/GeminiGen/Elearning/VideoPlayerCard";
 import { Metadata } from 'next';
+import { pageMetadata } from '@/libs/seo';
 
-export async function generateMetadata({ params }: { params: { subject: string } }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ subject: string }> }): Promise<Metadata> {
   const { subject } = await params;
   const subjectName = decodeURIComponent(subject);
 
-  return {
-    title: `บทเรียนออนไลน์วิชา ${subjectName} | โรงเรียนบ้านสามแยก`,
+  return pageMetadata({
+    title: `บทเรียนออนไลน์วิชา ${subjectName}`,
     description: `คลังสื่อการสอนและบทเรียนออนไลน์วิชา ${subjectName} สำหรับนักเรียนโรงเรียนบ้านสามแยก เรียนรู้ได้ทุกที่ทุกเวลา`,
-    openGraph: {
-      title: `เรียนออนไลน์: ${subjectName}`,
-      description: `เข้าชมวิดีโอการสอนวิชา ${subjectName} จากคุณครูโรงเรียนบ้านสามแยก`,
-      type: 'video.movie',
-    },
-  };
+    path: `/e-learning/${encodeURIComponent(subjectName)}`,
+  });
 }
 
 export async function generateStaticParams() {

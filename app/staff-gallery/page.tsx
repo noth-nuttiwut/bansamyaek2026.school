@@ -3,6 +3,13 @@ import { getBoardImage } from "@/libs/getGoogleDriveData";
 import ImageCard from "@/components/GeminiGen/ImageCard";
 import { ImageInfo } from "@/types/ita";
 import { getDisplayUrl } from "@/libs/utils";
+import { pageMetadata } from '@/libs/seo';
+
+export const metadata = pageMetadata({
+  title: 'ทำเนียบบุคลากร',
+  description: 'ทำเนียบคณะครูและบุคลากรโรงเรียนบ้านสามแยก อำเภอเกาะจันทร์ จังหวัดชลบุรี',
+  path: '/staff-gallery',
+});
 
 
 export default async function SGPage() {
