@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ITA Redesign Proposal — Bansamyaek School (preview)</title>
+<!-- Local review file only. Section names, item titles and file names are copied from the live ITA data (2026-12-11). Document pages are placeholders. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --surface:#fbfaf7;--raised:#fff;--sunken:#f4f7fe;--fg:#252b38;--muted:#5f6675;--heading:#0c206d;
+  --border:#d4d9e3;--border-strong:#b8bec9;--brand:#1c3dbb;--primary:#132d94;--primary-fg:#fff;--accent:#b00e81;--focus:#d0399c;
+  --shadow:0 1px 2px rgb(12 32 109/.06),0 4px 16px rgb(12 32 109/.06);--paper:#fff;
+  --fh:"IBM Plex Sans Thai",system-ui,sans-serif;--fb:"Sarabun",system-ui,sans-serif;
+  --sec-1-solid:#4b70c6;--sec-1-on:#ffffff;--sec-1-soft:#eef4fe;--sec-1-text:#4365b3;
+    --sec-2-solid:#7c60bd;--sec-2-on:#ffffff;--sec-2-soft:#f4f1fe;--sec-2-text:#6f57ab;
+    --sec-3-solid:#9c54a1;--sec-3-on:#ffffff;--sec-3-soft:#fdeefd;--sec-3-text:#8d4b92;
+    --sec-4-solid:#b14c79;--sec-4-on:#ffffff;--sec-4-soft:#ffeef4;--sec-4-text:#a0446d;
+    --sec-5-solid:#b84d49;--sec-5-on:#ffffff;--sec-5-soft:#ffefee;--sec-5-text:#a74541;
+    --sec-6-solid:#b05a02;--sec-6-on:#ffffff;--sec-6-soft:#fef0e8;--sec-6-text:#9f5102;
+    --sec-7-solid:#936e03;--sec-7-on:#ffffff;--sec-7-soft:#fbf3e1;--sec-7-text:#856302;
+    --sec-8-solid:#737c03;--sec-8-on:#ffffff;--sec-8-soft:#f2f6e3;--sec-8-text:#677005;
+    --sec-9-solid:#32873a;--sec-9-on:#ffffff;--sec-9-soft:#eaf8e9;--sec-9-text:#2e7c35;
+    --sec-10-solid:#03866f;--sec-10-on:#ffffff;--sec-10-soft:#e3f9f2;--sec-10-text:#007b66;
+    --sec-11-solid:#04828d;--sec-11-on:#ffffff;--sec-11-soft:#e1f9fb;--sec-11-text:#047781;
+    --sec-12-solid:#037eaf;--sec-12-on:#ffffff;--sec-12-soft:#e8f6ff;--sec-12-text:#01729f;
+}
+[data-theme=dark]{
+  --surface:#101727;--raised:#192135;--sunken:#0b111f;--fg:#e9edf6;--muted:#b8bec9;--heading:#f4f7fe;
+  --border:#323a4d;--border-strong:#4a5368;--brand:#a0bdff;--primary:#a0bdff;--primary-fg:#061348;--accent:#fc99d2;--focus:#e96ab7;
+  --shadow:0 1px 2px rgb(0 0 0/.3),0 4px 16px rgb(0 0 0/.25);
+  --sec-1-solid:#86a9f7;--sec-1-on:#0d1528;--sec-1-soft:#24304a;--sec-1-text:#9ebdff;
+    --sec-2-solid:#b09bee;--sec-2-on:#171226;--sec-2-soft:#322b47;--sec-2-text:#c2b1f8;
+    --sec-3-solid:#d190d4;--sec-3-on:#1f0f20;--sec-3-soft:#3d273e;--sec-3-text:#dfa8e1;
+    --sec-4-solid:#e68aaf;--sec-4-on:#240e17;--sec-4-soft:#442532;--sec-4-text:#f2a3c1;
+    --sec-5-solid:#ed8c84;--sec-5-on:#250e0d;--sec-5-soft:#462623;--sec-5-text:#f8a49d;
+    --sec-6-solid:#e5955d;--sec-6-on:#241104;--sec-6-soft:#442916;--sec-6-text:#f0ad7f;
+    --sec-7-solid:#cda448;--sec-7-on:#1e1400;--sec-7-soft:#3c2e0f;--sec-7-text:#dbb970;
+    --sec-8-solid:#a8b455;--sec-8-on:#161802;--sec-8-soft:#2f3314;--sec-8-text:#bbc679;
+    --sec-9-solid:#78bf7b;--sec-9-on:#091b0a;--sec-9-soft:#1f3720;--sec-9-text:#95cf96;
+    --sec-10-solid:#42c3a6;--sec-10-on:#001b15;--sec-10-soft:#0d382f;--sec-10-text:#71d3ba;
+    --sec-11-solid:#26c0cf;--sec-11-on:#001a1d;--sec-11-soft:#05373c;--sec-11-text:#65d0dc;
+    --sec-12-solid:#53b6eb;--sec-12-on:#011925;--sec-12-soft:#133446;--sec-12-text:#7ac8f5;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--fg);font-family:var(--fb);font-size:1rem;line-height:1.7}
+h1,h2,h3,h4{font-family:var(--fh);color:var(--heading);margin:0;line-height:1.35}
+button,input{font:inherit;color:inherit}
+:where(a,button,input):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.doc-bar{position:sticky;top:0;z-index:20;background:var(--raised);border-bottom:1px solid var(--border);padding:10px 0}
+.doc-bar .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between}
+.doc-bar b{font-family:var(--fh);color:var(--heading)}
+.seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;padding:6px 14px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--primary);color:var(--primary-fg)}
+.part{padding:48px 0;border-bottom:1px solid var(--border)}
+.part>.wrap>h2{font-size:1.6rem}
+.part>.wrap>p.lead{color:var(--muted);max-width:820px;margin:.4rem 0 1.4rem}
+.notes{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:0 0 28px;padding:0;list-style:none}
+.notes li{background:var(--raised);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:.95rem}
+.notes li b{font-family:var(--fh);color:var(--heading);display:block}
+.frame{border:1px solid var(--border-strong);border-radius:14px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.frame-top{display:flex;gap:6px;align-items:center;padding:8px 12px;background:var(--sunken);border-bottom:1px solid var(--border);font-size:.8rem;color:var(--muted)}
+.frame-top i{width:10px;height:10px;border-radius:50%;background:var(--border-strong)}
+.frame-top span{margin-left:8px}
+
+/* ---------- section color plumbing: each element with .sec gets --solid/--on/--soft/--text ---------- */
+.sec{--solid:var(--brand);--on:#fff;--soft:var(--sunken);--text:var(--brand)}
+
+/* ---------- A. /ita list ---------- */
+.ita{padding:36px 28px 48px}
+.ita-head{display:grid;gap:20px;grid-template-columns:1fr;align-items:end;margin-bottom:22px}
+@media(min-width:900px){.ita-head{grid-template-columns:1.4fr 1fr}}
+.eyebrow{font-family:var(--fh);font-weight:600;font-size:.85rem;color:var(--accent);letter-spacing:.02em}
+.ita-head h1{font-size:2rem;margin:.2rem 0 .5rem}
+.ita-head p{color:var(--muted);margin:0}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.stat{background:var(--raised);border:1px solid var(--border);border-radius:10px;padding:6px 12px;font-size:.9rem}
+.stat b{font-family:var(--fh);color:var(--heading);font-size:1.15rem;margin-right:4px}
+.search{position:relative}
+.search input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--border-strong);background:var(--raised);padding:10px 14px 10px 44px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.chips{position:sticky;top:61px;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin-bottom:10px;background:var(--surface);border-bottom:1px solid var(--border);scrollbar-width:thin}
+.chip{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid var(--border);background:var(--raised);border-radius:999px;padding:6px 14px 6px 6px;font-size:.88rem;text-decoration:none;color:var(--fg);min-height:40px}
+.chip .n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--solid);color:var(--on);font-family:var(--fh);font-weight:700;font-size:.8rem}
+.chip:hover{background:var(--soft);border-color:var(--solid)}
+.sect{padding-top:34px;scroll-margin-top:130px}
+.sect-head{display:flex;gap:16px;align-items:center;padding-bottom:14px;margin-bottom:18px;border-bottom:2px solid var(--solid)}
+.icon-chip{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--solid);color:var(--on);flex:none}
+.icon-chip svg{width:26px;height:26px}
+.sect-head .k{font-family:var(--fh);font-weight:600;font-size:.85rem;color:var(--text)}
+.sect-head h2{font-size:1.5rem}
+.sect-head .meta{margin-left:auto;text-align:right;font-size:.85rem;color:var(--muted);white-space:nowrap}
+.sect-head .meta b{display:block;font-family:var(--fh);color:var(--text);font-size:1rem}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--raised);border:1px solid var(--border);border-left:4px solid var(--solid);border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;transition:background .15s,box-shadow .15s}
+.card:hover{background:var(--soft);box-shadow:var(--shadow)}
+.code{align-self:flex-start;font-family:var(--fh);font-weight:700;font-size:.82rem;color:var(--text);background:var(--soft);border:1px solid color-mix(in srgb,var(--solid) 35%,transparent);border-radius:6px;padding:1px 8px;min-width:3.2rem;text-align:center}
+.card h3{font-size:1.02rem;font-weight:600;flex:1}
+.card .foot{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--muted)}
+.card .foot span{display:inline-flex;gap:6px;align-items:center}
+.card .foot .go{color:var(--text)}
+
+/* ---------- B. document viewer ---------- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.doc{padding:28px}
+.crumb{font-size:.88rem;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.crumb a{color:var(--brand)}
+.doc-title{display:flex;gap:14px;align-items:flex-start;margin:10px 0 22px}
+.doc-title .icon-chip{width:44px;height:44px;border-radius:12px}
+.doc-title h1{font-size:1.6rem}
+.doc-title .sub{color:var(--muted);font-size:.92rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.viewer{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:960px){.viewer{grid-template-columns:330px 1fr}}
+.files{background:var(--raised);border:1px solid var(--border);border-radius:14px;padding:12px;align-self:start;position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto}
+.files .filter{width:100%;min-height:42px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface);padding:6px 12px;margin-bottom:10px}
+.grp{font-family:var(--fh);font-weight:600;font-size:.82rem;color:var(--text);padding:12px 8px 6px;display:flex;justify-content:space-between}
+.file{width:100%;display:flex;gap:10px;align-items:flex-start;text-align:left;border:0;background:none;border-radius:10px;padding:9px 10px;cursor:pointer;border-left:3px solid transparent;min-height:44px}
+.file:hover{background:var(--sunken)}
+.file[aria-current=true]{background:var(--soft);border-left-color:var(--solid)}
+.file[aria-current=true] .fn{color:var(--heading);font-weight:600}
+.ft{font-family:var(--fh);font-weight:700;font-size:.66rem;border-radius:4px;padding:2px 0;width:2.6rem;text-align:center;border:1px solid var(--border-strong);color:var(--muted);margin-top:2px;flex:none}
+.fn{font-size:.92rem;line-height:1.45}
+.pane{background:var(--raised);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--border)}
+.toolbar .name{font-family:var(--fh);font-weight:600;color:var(--heading);flex:1;min-width:180px;line-height:1.4}
+.toolbar .pos{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.btn{display:inline-flex;gap:6px;align-items:center;justify-content:center;min-height:40px;min-width:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--border-strong);background:var(--raised);cursor:pointer;font-family:var(--fh);font-weight:600;font-size:.88rem;text-decoration:none;color:var(--fg)}
+.btn.pri{background:var(--primary);border-color:var(--primary);color:var(--primary-fg)}
+.btn.icon{padding:6px}
+.stage{background:var(--sunken);padding:18px;display:grid;place-items:center}
+.paper{width:min(100%,560px);aspect-ratio:1/1.414;background:var(--paper);border-radius:4px;box-shadow:0 2px 10px rgb(0 0 0/.18);padding:9% 10%;display:flex;flex-direction:column;gap:10px;color:#252b38}
+.paper .h{height:14px;width:55%;background:#d4d9e3;border-radius:3px;margin:0 auto 18px}
+.paper .l{height:8px;background:#e9edf6;border-radius:3px}
+.paper .cap{margin-top:auto;font-size:.8rem;color:#5f6675;text-align:center}
+.note-embed{font-size:.8rem;color:var(--muted);padding:8px 12px;border-top:1px solid var(--border)}
+.gallery{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);padding:14px}
+@media(min-width:700px){.gallery{grid-template-columns:repeat(4,1fr)}}
+.thumb{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--raised);text-align:left;padding:0;cursor:pointer}
+.thumb .img{aspect-ratio:3/4;background:linear-gradient(135deg,var(--soft),var(--sunken));display:grid;place-items:center;color:var(--text)}
+.thumb .img svg{width:32px;height:32px;opacity:.7}
+.thumb p{margin:0;padding:8px 10px;font-size:.82rem;line-height:1.4}
+
+/* ---------- C. phones ---------- */
+.phones{display:flex;gap:32px;flex-wrap:wrap;justify-content:center}
+.phone{width:390px;max-width:100%;height:760px;border:10px solid #1b2030;border-radius:38px;overflow:hidden;background:var(--surface);position:relative;box-shadow:var(--shadow)}
+.phone .scroll{height:100%;overflow:auto;padding:16px}
+.phone .cap{position:absolute;bottom:-34px;left:0;right:0;text-align:center}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.phone-wrap figcaption{font-size:.9rem;color:var(--muted);max-width:390px;text-align:center}
+.mlist .file{border:1px solid var(--border);background:var(--raised);margin-bottom:8px;border-left:4px solid var(--solid)}
+.sheet{position:absolute;inset:0;background:var(--surface);display:flex;flex-direction:column}
+.sheet .toolbar{background:var(--raised)}
+.sheet .stage{flex:1;padding:10px}
+.sheet .bottom{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--border);background:var(--raised)}
+.sheet .bottom .btn{flex:1;white-space:nowrap}
+.sheet .bottom .btn.icon{flex:none;width:44px}
+
+/* ---------- D. palette ---------- */
+.pal{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.sw{display:flex;gap:12px;align-items:center;background:var(--raised);border:1px solid var(--border);border-left:6px solid var(--solid);border-radius:12px;padding:10px 12px}
+.sw .fn{flex:1}
+.sw small{display:block;color:var(--text);font-family:var(--fh);font-weight:600}
+.sw code{font-size:.75rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="doc-bar"><div class="wrap">
+  <b>ข้อเสนอออกแบบ ITA ใหม่ (ตัวอย่าง)</b>
+  <div class="seg" role="group" aria-label="ธีม">
+    <button type="button" data-theme-btn="light" aria-pressed="true">สว่าง</button>
+    <button type="button" data-theme-btn="dark" aria-pressed="false">มืด</button>
+  </div>
+</div></div>
+
+<section class="part"><div class="wrap">
+  <h2>A. หน้ารวม ITA (/ita): สีประจำหมวด 12 สี</h2>
+  <p class="lead">แต่ละหมวดมีสีและไอคอนของตัวเอง สีใช้เป็น “จุดเน้น” (ไอคอน แถบซ้ายของการ์ด รหัส O เส้นใต้หัวหมวด) ส่วนพื้นการ์ดยังเป็นสีกลาง เพื่อให้ดูเป็นระเบียบแบบหน่วยงานราชการ ไม่ฉูดฉาด ทุกสีผ่าน WCAG AA ทั้งโหมดสว่างและโหมดมืด</p>
+  <ul class="notes">
+    <li><b>แถบทางลัด 12 หมวด</b>ติดอยู่ใต้ header กดแล้วเลื่อนไปที่หมวดนั้นทันที ไม่ต้องเลื่อนยาว</li>
+    <li><b>การ์ดกระชับขึ้น</b>หน้าเดิมสูง ~7,600px (จอ 1440) การ์ดใหม่เตี้ยลงประมาณครึ่งหนึ่ง</li>
+    <li><b>บอกจำนวนไฟล์ถูกต้อง</b>หัวข้อที่เป็นหน้าเว็บ (O5, O8, O9, O18, O28) แสดง “หน้าข้อมูล” แทน “0 ไฟล์”</li>
+    <li><b>ไม่ใช้สีอย่างเดียว</b>มีเลขหมวด ไอคอน และชื่อกำกับเสมอ คนตาบอดสีก็แยกได้</li>
+  </ul>
+  <div class="frame">
+    <div class="frame-top"><i></i><i></i><i></i><span>/ita</span></div>
+    <div class="ita">
+      <div class="ita-head">
+        <div>
+          <div class="eyebrow">ITA · การประเมินคุณธรรมและความโปร่งใส</div>
+          <h1>การเปิดเผยข้อมูลสาธารณะ (OIT)</h1>
+          <p>Open Data Integrity and Transparency Assessment — หัวข้อ O1–O43</p>
+          <div class="stats" id="stats"></div>
+        </div>
+        <div class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="ค้นหารหัส O หรือชื่อหัวข้อ เช่น O19, จัดซื้อ" aria-label="ค้นหาหัวข้อ ITA"></div>
+      </div>
+      <nav class="chips" id="chips" aria-label="ไปยังหมวด"></nav>
+      <div id="sections"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="part"><div class="wrap">
+  <h2>B. หน้าเอกสาร (/ita/O…): ตัวดูเอกสารแบบใหม่</h2>
+  <p class="lead">รายการไฟล์ด้านซ้าย (ติดอยู่กับที่เวลาเลื่อน) ตัวดูเอกสารด้านขวามีแถบเครื่องมือ: ชื่อไฟล์เต็ม, ไฟล์ที่เท่าไร, ก่อนหน้า/ถัดไป, เปิดแท็บใหม่, ดาวน์โหลด ลองกดไฟล์ในรายการได้ ตัวอย่างนี้ใช้ชื่อไฟล์จริง แต่หน้าเอกสารเป็นภาพจำลอง (ของจริงยังเป็นตัวแสดง PDF ของ Google Drive)</p>
+  <div class="tabs seg" role="group" aria-label="ตัวอย่าง">
+    <button type="button" data-ex="O4" aria-pressed="true">O4 · เอกสารหลายไฟล์</button>
+    <button type="button" data-ex="O25" aria-pressed="false">O25 · มีโฟลเดอร์ย่อย</button>
+    <button type="button" data-ex="O7" aria-pressed="false">O7 · รูปภาพ (142 ไฟล์)</button>
+  </div>
+  <div class="frame"><div class="frame-top"><i></i><i></i><i></i><span id="ex-url">/ita/O4</span></div><div class="doc" id="doc"></div></div>
+</div></section>
+
+<section class="part"><div class="wrap">
+  <h2>C. มือถือ</h2>
+  <p class="lead">หน้าเดิมบนมือถือ: รายการไฟล์อยู่ในกล่องเลื่อนสูงแค่ 15–30% ของจอ และตัวดูเอกสารอยู่ด้านล่าง กดไฟล์แล้วไม่รู้ว่าเปลี่ยน ข้อเสนอ: แสดงรายการเต็มหน้า กดแล้วเปิดตัวดูเอกสาร “เต็มจอ” มีปุ่มปิด ก่อนหน้า/ถัดไป และดาวน์โหลดอยู่ใกล้นิ้วโป้ง</p>
+  <div class="phones">
+    <figure class="phone-wrap"><div class="phone"><div class="scroll" id="m-list"></div></div><figcaption>1) รายการไฟล์เต็มหน้า กดได้ง่าย (สูง ≥ 44px)</figcaption></figure>
+    <figure class="phone-wrap"><div class="phone" id="m-sheet"></div><figcaption>2) กดแล้วเปิดตัวดูเอกสารเต็มจอ ปุ่มอยู่ด้านล่าง</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="part"><div class="wrap">
+  <h2>D. ชุดสี 12 หมวด</h2>
+  <p class="lead">สร้างจาก OKLCH ความสว่างและความสดเท่ากันทุกสี หมุนเฉดสีทีละ 30° เริ่มจากน้ำเงินของโรงเรียน (หมวด 1) หมวด 7 จัดซื้อจัดจ้างได้สีทองพอดี ตรงกับป้ายจัดซื้อที่หน้าแรก ตรวจ contrast 96 คู่ (ตัวอักษร ≥ 4.5:1, แถบสี ≥ 3:1) ผ่านทั้งหมด</p>
+  <div class="pal" id="pal"></div>
+</div></section>
+
+<script>
+const D={"secs":[{"t":"ข้อมูลพื้นฐาน","r":"O1-O6","items":[{"c":"O1","t":"โครงสร้าง","n":1},{"c":"O2","t":"ข้อมูลผู้บริหาร","n":2},{"c":"O3","t":"อำนาจหน้าที่","n":4},{"c":"O4","t":"แผนยุทธศาสตร์ หรือแผนพัฒนาสถานศึกษา","n":7},{"c":"O5","t":"ข้อมูลการติดต่อ","n":null},{"c":"O6","t":"กฏหมายที่เกี่ยวข้อง","n":16}]},{"t":"การประชาสัมพันธ์","r":"O7","items":[{"c":"O7","t":"สารบ้านสามแยก","n":142}]},{"t":"การปฏิสัมพันธ์ข้อมูล","r":"O8-O10","items":[{"c":"O8","t":"Q&A","n":null},{"c":"O9","t":"Social Network","n":null},{"c":"O10","t":"นโยบายคุ้มครองข้อมูลส่วนบุคคล","n":2}]},{"t":"แผนดำเนินงานและงบประมาณ","r":"O11-O13","items":[{"c":"O11","t":"แผนดำเนินงานและการใช้งบประมาณประจำปีการศึกษา","n":6},{"c":"O12","t":"รายงานการกำกับติดตามการดำเนินงานและการใช้งบประมาณประจำปีการศึกษา 2566","n":1},{"c":"O13","t":"รายงานผลการดำเนินงานประจำปีการศึกษา 2565","n":1}]},{"t":"การปฏิบัติงาน","r":"O14","items":[{"c":"O14","t":"คู่มือหรือมาตรฐานการปฏิบัติงาน","n":4}]},{"t":"การให้บริการ","r":"O15-O18","items":[{"c":"O15","t":"คู่มือหรือมาตราฐานการให้บริการ","n":7},{"c":"O16","t":"ข้อมูลเชิงสถิติการให้บริการ","n":2},{"c":"O17","t":"รายงานผลการสำรวจความพึงพอใจการให้บริการ","n":1},{"c":"O18","t":"E-Service","n":null}]},{"t":"การจัดซื้อจัดจ้าง","r":"O19-O22","items":[{"c":"O19","t":"แผนการจัดซื้อจัดจ้างหรือแผนการจัดหาพัสดุ","n":1},{"c":"O20","t":"ประกาศต่าง ๆ เกี่ยวกับการจัดซื้อจัดจ้างหรือจัดหาพัสดุ","n":1},{"c":"O21","t":"สรุปผลการจัดซื้อจัดจ้างหรือจัดหาพัสดุรายเดือน","n":6},{"c":"O22","t":"รายงานผลการจัดซื้อจัดจ้างหรือจัดหาพัสดุประจำปี","n":1}]},{"t":"การบริหารทรัพยากรบุคคล","r":"O23-O26","items":[{"c":"O23","t":"นโยบายหรือแผนการบริหารทรัพยากรบุคคล","n":1},{"c":"O24","t":"การดำเนินการตามนโยบายหรือแผนการบริหารทรัพยากรบุคคล","n":1},{"c":"O25","t":"หลักเกณฑ์การบริหารและพัฒนาทรัพยากรบุคคล","n":13},{"c":"O26","t":"รายงานผลการบริหารและพัฒนาทรัพยากรบุคคลประจำปี","n":1}]},{"t":"การจัดการเรื่องร้องเรียน","r":"O27-O29","items":[{"c":"O27","t":"แนวปฏิบัติการจัดการเรื่องร้องเรียนการทุจริตและประพฤติมิชอบ","n":2},{"c":"O28","t":"ช่องทางแจ้งเรื่องร้องเรียนการทุจริตและประพฤติมิชอบ","n":null},{"c":"O29","t":"ข้อมูลเชิงสถิติเรื่องร้องเรียนการทุจริตและประพฤติมิชอบ","n":2}]},{"t":"การเปิดโอกาสให้มีส่วนร่วม","r":"O30","items":[{"c":"O30","t":"การเปิดโอกาสให้เกิดการมีส่วนร่วม","n":1}]},{"t":"การป้องกันการทุจริต","r":"O31-O38","items":[{"c":"O31","t":"ประกาศเจตนารมณ์นโยบาย No Gift Policy จากการปฏิบัติหน้าที่","n":1},{"c":"O32","t":"การสร้างวัฒนธรรม No Gift Policy","n":1},{"c":"O33","t":"รายงานผลตามนโยบาย No Gift Policy","n":1},{"c":"O34","t":"การประเมินความเสี่ยงการทุจริตและประพฤติมิชอบ ประจำปี","n":1},{"c":"O35","t":"การดำเนินการเพื่อจัดการความเสี่ยงการทุจริตและประพฤติมิชอบ","n":1},{"c":"O36","t":"แผนปฏิบัติการป้องกันการทุจริต","n":1},{"c":"O37","t":"รายงานการกำกับติดตามการดำเนินการป้องกันการทุจริตประจำปี รอบ 6 เดือน","n":1},{"c":"O38","t":"รายงานผลการดำเนินการป้องกันการทุจริต ประจำปี","n":1}]},{"t":"มาตรการส่งเสริมความโปร่งใส","r":"O39-O43","items":[{"c":"O39","t":"ประมวลจริยธรรมสำหรับเจ้าหน้าที่ของรัฐ","n":2},{"c":"O40","t":"การขับเคลื่อนจริยธรรม","n":3},{"c":"O41","t":"การประเมินจริยธรรมเจ้าหน้าที่ของรัฐ","n":8},{"c":"O42","t":"มาตรการส่งเสริมคุณธรรมและความโปร่งใสภายในหน่วยงาน","n":1},{"c":"O43","t":"การดำเนินการตามมาตรการส่งเสริมคุณธรรมและความโปร่งใสภายในหน่วยงาน","n":1}]}],"O4":[{"n":"O4 แผนยุทธ์ศาสตร์หรือแผนพัฒนาหน่วยงาน.pdf","s":""},{"n":"O4 ส่วนที่ 1 บริบทของโรงเรียน.pdf","s":""},{"n":"O4 ส่วนที่ 2 ผลการวิเคราะห์ศักยภาพสถานศึกษา.pdf","s":""},{"n":"O4 ส่วนที่ 3 ทิศทางการจัดการศึกษา.pdf","s":""},{"n":"O4 ส่วนที่ 4 กรอบกลยุทธ์การพัฒนาคุณภาพการศึ.pdf","s":""},{"n":"O4 ส่วนที่ 6 การบริหารแผนไปสู่การปฏิบัติ.pdf","s":""},{"n":"ภาคผนวก.pdf","s":""}],"O25":[{"n":"O25 2. ล405-2566 ระเบียบ ก.ค.ศ. ว่าด้วยระบบทเบียนประว.pdf","s":"4. การประเมินผลการปฏิบัติราชการ"},{"n":"O25 1. ล565  2566 การนำเสนอผลการประเมินคำขอมีวิทยฐา.pdf","s":"4. การประเมินผลการปฏิบัติราชการ"},{"n":"O25 3. ว6 2566 แนวปฏิบัติการเลื่อนเงินเดือนของข้า.pdf","s":"4. การประเมินผลการปฏิบัติราชการ"},{"n":"O25 2. ว20 2565 ซักซ้อมแนวปฏิบัติในการประเมินฯ.pdf","s":"3. การพัฒนาบุคลากร"},{"n":"O25 1. ว_15-2566  หลักเกณฑ์และวิธีการพัฒนาข้าราชการ.pdf","s":"3. การพัฒนาบุคลากร"},{"n":"O25 1. 679-2566  การปรับเกณฑ์การตัดสินตามหลักเกณฑ์ฯ.pdf","s":"2. การบรรจุและแต่งตั้งบุคลลากร"},{"n":"O25 3. ว_30_ลว.20_ต.ค._65_เรื่อง_การนำเข้าข้อมูลในระบบ_.pdf","s":"2. การบรรจุและแต่งตั้งบุคลลากร"},{"n":"O25 2. ล29_2566_การแก้ไขเพิ่มเติมหลักเกณฑ์และวิธี.pdf","s":"2. การบรรจุและแต่งตั้งบุคลลากร"},{"n":"O25 1. ว8-2566 แนวปฏิบัติเกี่ยวกับการดำเนินการทาง.pdf","s":"5. การให้คุณให้โทษและการสร้างขวัญกำลังใจ"},{"n":"O25 2. ว28-2565 แนวทางการบังคับใช้ประมวลจริยธรรมข.pdf","s":"5. การให้คุณให้โทษและการสร้างขวัญกำลังใจ"},{"n":"O25 3. ว12 2566 หลักเกณฑ์และวิธีการย้าย การเปลี่ยน.pdf","s":"1. การสรรหาและคัดเลือกบุคลากร"},{"n":"O25 2. ว14 2566 หลักเกณฑ์ฯ.pdf","s":"1. การสรรหาและคัดเลือกบุคลากร"},{"n":"O25 1. ว 16-2566 หลักฐานฯ สำหรับปฏิบัติหน้าที่สอน.pdf","s":"1. การสรรหาและคัดเลือกบุคลากร"}],"O7":[{"n":"ฉบับที่ 75.68 วันคริสต์มาส.png","s":""},{"n":"ฉบับที่ 74.68 ฉีดวัคซีน.png","s":""},{"n":"ฉบับที่ 73.68 จิตอาสาทหาร.jpg","s":""},{"n":"ฉบับที่ 72.68 ค่ายลูกเสือ โรงเรียน ปี 68.jpg","s":""},{"n":"ฉบับที่ 71.68 เข้าค่ายกลุ่มเกาะจันทร์.jpg","s":""},{"n":"ฉบับที่ 69 ขอบคุณผู้ใหญ่ใจดี.jpg","s":""},{"n":"ฉบับที่ 70.68 วันมหาธีรราชเจ้า.png","s":""},{"n":"ฉบับที่ 67.68 นิเทศ ครูหมิว.png","s":""},{"n":"ฉบับที่ 68.68 ถวายอาลัย พระพันปี.png","s":""},{"n":"ฉบับที่ 66.68 นิเทศจากเขต 2.68.png","s":""},{"n":"ฉบับที่ 65.68.jpg","s":""},{"n":"ฉบับที่ 63.68.png","s":""}],"total":249};
+const I={ // simplified Lucide-style icons
+ building:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+ megaphone:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+ chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
+ wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+ clipboard:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/>',
+ headset:'<path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/>',
+ package:'<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+ alert:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/>',
+ vote:'<path d="m9 12 2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"/><path d="M22 19H2"/>',
+ shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+ scale:'<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+ file:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>',
+ page:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+ arrow:'<path d="M5 12h14M12 5l7 7-7 7"/>', left:'<path d="m15 18-6-6 6-6"/>', right:'<path d="m9 18 6-6-6-6"/>',
+ ext:'<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+ dl:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+ img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>', home:'<path d="m15 18-6-6 6-6"/>'
+};
+const ICONS=['building','megaphone','chat','wallet','clipboard','headset','package','users','alert','vote','shield','scale'];
+const svg=(k,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+const secStyle=i=>`--solid:var(--sec-${i}-solid);--on:var(--sec-${i}-on);--soft:var(--sec-${i}-soft);--text:var(--sec-${i}-text)`;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ext=n=>(n.match(/\.([^.]+)$/)||[,''])[1].toLowerCase();
+const typeLabel=n=>({pdf:'PDF',jpg:'รูป',jpeg:'รูป',png:'รูป',doc:'DOC',docx:'DOC'}[ext(n)]||'ไฟล์');
+const clean=n=>n.replace(/\.[^/.]+$/,'');
+
+// A
+const items=D.secs.reduce((a,s)=>a+s.items.length,0);
+document.getElementById('stats').innerHTML=`<span class="stat"><b>12</b>หมวด</span><span class="stat"><b>${items}</b>หัวข้อ</span><span class="stat"><b>${D.total}</b>ไฟล์เอกสาร</span>`;
+document.getElementById('chips').innerHTML=D.secs.map((s,i)=>`<a class="chip sec" style="${secStyle(i+1)}" href="#sec-${i+1}"><span class="n">${i+1}</span>${esc(s.t)}</a>`).join('');
+document.getElementById('sections').innerHTML=D.secs.map((s,i)=>{
+  const n=s.items.reduce((a,it)=>a+(it.n||0),0);
+  return `<section class="sect sec" id="sec-${i+1}" style="${secStyle(i+1)}">
+  <div class="sect-head"><div class="icon-chip">${svg(ICONS[i])}</div><div><div class="k">หมวด ${i+1} · ${s.r.replace('-','–')}</div><h2>${esc(s.t)}</h2></div>
+  <div class="meta"><b>${s.items.length} หัวข้อ</b>${n} ไฟล์</div></div>
+  <div class="grid">${s.items.map(it=>`<a class="card" href="#"><span class="code">${it.c}</span><h3>${esc(it.t)}</h3>
+   <div class="foot"><span>${it.n===null?svg('page')+'หน้าข้อมูล':svg('file')+it.n+' ไฟล์'}</span><span class="go">ดูเอกสาร ${svg('arrow')}</span></div></a>`).join('')}</div></section>`}).join('');
+
+// B
+// Group subfolders by their numbered name; keep upload order inside each group (stable sort).
+D.O25.sort((x,y)=>x.s.localeCompare(y.s,"th",{numeric:true}));
+const EX={
+ O4:{sec:1,code:'O4',files:D.O4,mode:'doc'},
+ O25:{sec:8,code:'O25',files:D.O25,mode:'doc'},
+ O7:{sec:2,code:'O7',files:D.O7,mode:'gallery'}
+};
+const titleOf=c=>D.secs.flatMap(s=>s.items).find(i=>i.c===c).t;
+let cur='O4',sel=0;
+function fileList(ex,cls=''){
+  let html='',last=null;
+  if(ex.files.length>8) html+=`<input class="filter" type="search" placeholder="ค้นหาไฟล์ในหัวข้อนี้" aria-label="ค้นหาไฟล์">`;
+  ex.files.forEach((f,i)=>{
+    if(f.s && f.s!==last){last=f.s;const c=ex.files.filter(x=>x.s===f.s).length;html+=`<div class="grp"><span>${esc(f.s)}</span><span>${c}</span></div>`}
+    html+=`<button type="button" class="file ${cls}" data-i="${i}" aria-current="${i===sel}"><span class="ft">${typeLabel(f.n)}</span><span class="fn">${esc(clean(f.n))}</span></button>`;
+  });
+  return html;
+}
+function paper(name){return `<div class="paper"><div class="h"></div>${'<div class="l"></div>'.repeat(14)}<div class="cap">ตัวอย่างหน้าเอกสาร: ${esc(clean(name))}</div></div>`}
+function renderDoc(){
+  const ex=EX[cur],f=ex.files[sel],s=D.secs[ex.sec-1];
+  document.getElementById('ex-url').textContent='/ita/'+ex.code;
+  const head=`<div class="crumb sec" style="${secStyle(ex.sec)}"><a href="#">ITA</a>›<a href="#">หมวด ${ex.sec} ${esc(s.t)}</a>›<span>${ex.code}</span></div>
+  <div class="doc-title sec" style="${secStyle(ex.sec)}"><div class="icon-chip">${svg(ICONS[ex.sec-1])}</div><div><span class="code">${ex.code}</span><h1>${esc(titleOf(ex.code))}</h1>
+  <div class="sub">${cur==='O7'?'142 ไฟล์ · เรียงฉบับล่าสุดก่อน (แสดง 12 รายการแรก)':ex.files.length+' ไฟล์'}</div></div></div>`;
+  let body;
+  if(ex.mode==='gallery'){
+    body=`<div class="pane sec" style="${secStyle(ex.sec)}"><div class="toolbar"><span class="name">สารบ้านสามแยก</span><span class="pos">กดรูปเพื่อดูขนาดเต็ม เลื่อนซ้าย/ขวาได้</span></div>
+    <div class="gallery">${ex.files.map(f=>`<button type="button" class="thumb"><div class="img">${svg('img')}</div><p>${esc(clean(f.n))}</p></button>`).join('')}</div>
+    <div class="note-embed">ของจริงใช้ภาพย่อจาก Google Drive ผ่าน next/image (ย่อและแคชให้) โหลดเร็วกว่าเปิดทีละไฟล์ใน iframe มาก</div></div>`;
+  }else{
+    body=`<div class="viewer sec" style="${secStyle(ex.sec)}"><div class="files" id="flist">${fileList(ex)}</div>
+    <div class="pane"><div class="toolbar"><span class="ft">${typeLabel(f.n)}</span><span class="name">${esc(clean(f.n))}</span>
+      <span class="pos">ไฟล์ ${sel+1} / ${ex.files.length}</span>
+      <button class="btn icon" type="button" data-step="-1" aria-label="ไฟล์ก่อนหน้า">${svg('left')}</button><button class="btn icon" type="button" data-step="1" aria-label="ไฟล์ถัดไป">${svg('right')}</button>
+      <a class="btn" href="#">${svg('ext')}เปิดแท็บใหม่</a><a class="btn pri" href="#">${svg('dl')}ดาวน์โหลด</a></div>
+      <div class="stage">${paper(f.n)}</div>
+      <div class="note-embed">ตัวแสดงเอกสารยังเป็นของ Google Drive (ซูม/เปลี่ยนหน้าได้) จึงเป็นพื้นขาวในโหมดมืด</div></div></div>`;
+  }
+  document.getElementById('doc').innerHTML=head+body;
+}
+document.getElementById('doc').addEventListener('click',e=>{
+  const b=e.target.closest('[data-i],[data-step]');if(!b)return;
+  const n=EX[cur].files.length;
+  sel=b.dataset.i!==undefined?+b.dataset.i:(sel+ +b.dataset.step+n)%n;renderDoc();
+});
+document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>{
+  cur=b.dataset.ex;sel=0;document.querySelectorAll('[data-ex]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderDoc();
+}));
+{const hx=location.hash.match(/O\d+/);if(hx&&EX[hx[0]]){cur=hx[0];document.querySelectorAll("[data-ex]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.ex===cur))}}
+renderDoc();
+if(location.hash.includes("dark"))document.documentElement.dataset.theme="dark",document.querySelectorAll("[data-theme-btn]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.themeBtn==="dark"));
+
+// C
+(function(){
+  const ex=EX.O4,s=D.secs[0];
+  document.getElementById('m-list').innerHTML=`<div class="crumb">${svg('left')}<a href="#">กลับหน้ารวม ITA</a></div>
+   <div class="doc-title sec" style="${secStyle(1)};margin:12px 0 16px"><div><span class="code">O4</span><h1 style="font-size:1.3rem">${esc(titleOf('O4'))}</h1><div class="sub">${ex.files.length} ไฟล์ · กดเพื่อเปิด</div></div></div>
+   <div class="mlist sec" style="${secStyle(1)}">${ex.files.map((f,i)=>`<button type="button" class="file"><span class="ft">${typeLabel(f.n)}</span><span class="fn">${esc(clean(f.n))}</span></button>`).join('')}</div>`;
+  const f=ex.files[1];
+  document.getElementById('m-sheet').innerHTML=`<div class="sheet sec" style="${secStyle(1)}">
+   <div class="toolbar"><button class="btn icon" type="button" aria-label="ปิด">${svg('x')}</button><span class="name" style="min-width:0">${esc(clean(f.n))}</span><span class="pos">2 / ${ex.files.length}</span></div>
+   <div class="stage">${paper(f.n)}</div>
+   <div class="bottom"><button class="btn icon" type="button" aria-label="ไฟล์ก่อนหน้า">${svg('left')}</button><a class="btn" href="#">${svg('ext')}เปิด</a><a class="btn pri" href="#">${svg('dl')}ดาวน์โหลด</a><button class="btn icon" type="button" aria-label="ไฟล์ถัดไป">${svg('right')}</button></div></div>`;
+})();
+
+// D
+const cs=getComputedStyle(document.documentElement);
+function renderPal(){document.getElementById('pal').innerHTML=D.secs.map((s,i)=>`<div class="sw sec" style="${secStyle(i+1)}"><div class="icon-chip" style="width:40px;height:40px;border-radius:10px">${svg(ICONS[i])}</div>
+ <div class="fn"><small>หมวด ${i+1}</small>${esc(s.t)}<br><code>${getComputedStyle(document.documentElement).getPropertyValue(`--sec-${i+1}-solid`).trim()}</code></div></div>`).join('')}
+renderPal();
+
+document.querySelectorAll('[data-theme-btn]').forEach(b=>b.addEventListener('click',()=>{
+  document.documentElement.dataset.theme=b.dataset.themeBtn;
+  document.querySelectorAll('[data-theme-btn]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPal();
+}));
+</script>
+</body>
+</html>
