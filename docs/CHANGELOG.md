@@ -17,6 +17,7 @@ Approved by the owner. Verified against a local production build in headless Chr
 
 ### Structure
 - `components/GeminiGen/` split into `components/{layout,home,ita,gallery,e-learning,ui}`; `libs/` → `lib/`; hooks moved to `hooks/`; unclear names fixed (`GetItaSearchFilter` → `ItaSearchFilter`, `Services` → `OnlineServices`). No route or public URL changed. README documents the structure.
+- Removed 22 unreferenced top-level `public/` files (~39 MB: old banners, QR codes, icons, `logo.gif`, Next/Vercel starter SVGs), approved by the owner. Kept `logo.png`, `ITABanner/` (OG images), `announcements/`, and `public/flash-player/` (owner decision Q4).
 
 
 ## Phase 1 — Technical modernization (branch `chore/phase-1-modernization`, 2026-12-11)
