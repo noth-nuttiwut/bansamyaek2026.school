@@ -1,5 +1,15 @@
 # Changelog
 
+## Phase 5 — Activity gallery (branch `design/phase-5-gallery`, 2026-12-12)
+
+Approved by the owner; details and measurements in `docs/design/PHASE5_GALLERY_PROPOSAL.md` §4.
+
+- `/gallery` redesigned as an album overview; new album pages `/gallery/<album>` (static, shareable, in the sitemap with hreflang).
+- Accessible lightbox on a native `<dialog>` with swipe, keyboard, tap-outside-to-close and preloading of neighbouring photos.
+- Photos named "album + position" instead of file names.
+- Faster first load: the image optimizer starts from Google's resized copy instead of the full-size file (first album LCP 4.3 s → 0.56 s on an empty cache, local lab).
+- English gallery pages translated (album names stay Thai) and indexable.
+
 ## Phase 4 follow-up (branch `design/phase-4-about`, 2026-12-11)
 
 - Video band back to the original school video (the other one shows a former director).

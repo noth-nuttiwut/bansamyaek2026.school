@@ -1,6 +1,6 @@
 # Phase 5 proposal — Activity gallery (`/gallery`)
 
-Status: **proposal, awaiting owner approval** (2026-12-11). Nothing in this document is implemented yet.
+Status: **approved and implemented** (owner approval 2026-12-12: all recommendations). Implementation and verification: §4.
 
 ## 1. Current page
 
@@ -49,3 +49,39 @@ The bytes are small; the delay is the round trip. Every thumbnail goes through t
 2. Hide file names and use "album + photo number" instead? (recommended: yes)
 3. Photo order: as in Drive (current), or newest first? Newest-first needs dates in the file names or from Drive.
 4. Album names in English: keep Thai on the English page, or will the school provide translations?
+
+## 4. Owner answers and implementation (2026-12-12)
+
+### 4.1 Answers
+All recommendations accepted: shareable album links, album name + photo number instead of file names, Drive order kept, Thai album names on the English page.
+
+### 4.2 What was built
+- **Routes.** `/gallery` is now an album overview; each album has its own page `/gallery/<album name>` (Thai name, percent-encoded), pre-rendered per album with ISR. A path segment was used instead of the proposed `?album=` query so the pages stay static and get their own title, canonical URL and sitemap entry. Unknown albums return 404. The existing `/gallery` URL is unchanged.
+- **English.** `/en/gallery` and the album pages moved out of the Thai-only group: the labels are translated, album names stay Thai (`lang="th"`), and both languages are indexable with hreflang pairs (sitemap updated).
+- **Data.** `lib/gallery.ts`: albums from the Drive gallery folders (image files only, Drive order), `findAlbum` for encoded/decoded route parameters, `photoSrc` for image sources.
+- **Speed.** Thumbnails use Google's resized copy (`=w800`) as the optimizer source and the lightbox uses `=w2048`, instead of the full-size file. The first four thumbnails load immediately, the rest lazily.
+- **Album page.** Navy header with breadcrumb, photo count, album chips (current album marked with `aria-current`, horizontal scroll on phones), 2/3/4-column grid of 4:3 thumbnails. Thumbnails are links to the photo, so they work without JavaScript.
+- **Lightbox** (`components/gallery/AlbumPhotos.tsx`): native modal `<dialog>` (focus kept inside, Esc closes, focus returns to the photo), arrow keys, swipe, tap outside the photo to close, counter announced politely, thumbnail shown at once with the large photo fading in, neighbouring photos preloaded, page scroll locked while open, reduced motion respected.
+- Removed: `components/gallery/GalleryViewer.tsx`, `components/gallery/ImageCard.tsx`.
+
+### 4.3 English drafts for owner review
+| Key | Draft |
+| --- | --- |
+| `gallery.title` | School activity gallery |
+| `gallery.intro` | Moments and activities from the Bansamyaek School community. |
+| `gallery.description` | Photos of activities at Bansamyaek School, Ko Chan District, Chon Buri. Album names are in Thai. |
+
+### 4.4 Verification (local production build, headless Chrome — lab data)
+- Typecheck, lint, `next build` pass; route check 130 requests / 0 failures (now includes an album page and expects `/en/gallery` to be indexable).
+- Screenshots: overview 1440 light / 390 dark, album 1440 light / 360 light, lightbox 390 / 1440. No horizontal overflow on `/gallery`, an album page and its English page at 360, 390, 768, 1024 and 1440px.
+- Lightbox at 390 and 1440px: opens on click with focus on the close button; arrows and swipe change photos; the next photo was already fetched; tapping the photo keeps it open, tapping outside closes; focus returns to the opened thumbnail; page scroll locked and restored.
+- Keyboard: breadcrumb, album chips and photos reachable in order with a visible focus ring.
+- Speed, empty image cache:
+
+| | Before | After |
+| --- | --- | --- |
+| First album at 390px, LCP | 4,320 ms | 560 ms |
+| Overview at 390px, LCP | — | 1,040 ms |
+| Optimizer response for one 640px photo (10 photos, sequential; median) | ~0.6 s, one 2.1 s | ~0.48 s |
+
+  Warm cache: overview LCP 160/188 ms, album 180/192 ms (390/1440px), CLS 0. Loading straight from Google without the optimizer was as fast but 2.5× larger (WebP vs AVIF), so the optimizer was kept.
