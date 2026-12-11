@@ -1,4 +1,7 @@
+'use client';
+
 import Link from 'next/link';
+import { useLocale } from '@/components/i18n/useLocale';
 import { ArrowRight, FileText, LayoutPanelTop } from 'lucide-react';
 
 interface ItaCardProps {
@@ -10,10 +13,11 @@ interface ItaCardProps {
 
 /** One ITA item on /ita. Takes its accent from the enclosing section (sectionStyle). */
 export default function ItaCard({ code, title, fileCount }: ItaCardProps) {
+  const { href } = useLocale();
   const isPage = fileCount === null;
   return (
     <Link
-      href={`/ita/${code}`}
+      href={href(`/ita/${code}`)}
       className="group flex h-full flex-col gap-2 rounded-xl border border-l-4 border-border border-l-sec bg-surface-raised px-4 py-3.5 transition-colors hover:bg-sec-soft"
     >
       <span className="w-fit min-w-13 rounded-md border border-sec/35 bg-sec-soft px-2 text-center font-heading text-sm font-bold text-sec-text">

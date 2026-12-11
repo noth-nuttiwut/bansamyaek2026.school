@@ -1,4 +1,3 @@
-import { ITAFile } from '@/types/ita';
 
 
 // ฟังก์ชันแปลง URL Google Drive ให้แสดงผลได้ (ใช้เทคนิค no-referrer)
@@ -24,24 +23,3 @@ export const getEmbedUrl = (url : string) => {
 export const cleanFileName = (fileName: string) => {
   return fileName.replace(/\.[^/.]+$/, '');
 }
-
-
-// ปรับปรุงใน lib/utils.ts
-export const transformItaToHero = (files: ITAFile[]) => {
-  
-  // กรองเฉพาะไฟล์ที่เป็นรูปภาพ (png, jpg, jpeg)
-  const imageFiles = files?.filter(file => 
-    /\.(jpg|jpeg|png|webp|avif)$/i.test(file.file_name)
-  );
-
-  return imageFiles.map((file) => {
-    const directUrl = getDisplayUrl(file.url)
-    
-    return {
-      src: directUrl,
-      alt: cleanFileName(file.file_name),
-      title: file.file_name.split('.')[0], // ตัดนามสกุลไฟล์ออก
-      date: "", 
-    };
-  });
-};

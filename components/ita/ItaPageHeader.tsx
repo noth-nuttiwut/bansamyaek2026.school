@@ -3,12 +3,13 @@ import type { ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { getItaSection } from '@/lib/constants';
 import { SectionIcon, sectionStyle } from '@/components/ita/itaSections';
+import { localizePath, type Locale } from '@/lib/i18n';
 
 /**
  * Header shared by every ITA/OIT item page: breadcrumb back to /ita and the section, the section
  * icon in its accent color, the O-code and the page h1.
  */
-export default function ItaPageHeader({ code, title, meta }: { code: string; title: string; meta?: ReactNode }) {
+export default function ItaPageHeader({ lang, code, title, meta }: { lang: Locale; code: string; title: string; meta?: ReactNode }) {
   const section = getItaSection(code);
 
   return (
@@ -16,12 +17,12 @@ export default function ItaPageHeader({ code, title, meta }: { code: string; tit
       <nav aria-label="เส้นทาง" className="mb-4 text-sm">
         <ol className="flex flex-wrap items-center gap-1 text-fg-muted">
           <li>
-            <Link href="/ita" className="font-semibold text-brand underline-offset-4 hover:underline">ITA</Link>
+            <Link href={localizePath(lang, '/ita')} className="font-semibold text-brand underline-offset-4 hover:underline">ITA</Link>
           </li>
           {section && (
             <li className="flex items-center gap-1">
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              <Link href={`/ita#sec-${section.number}`} className="text-brand underline-offset-4 hover:underline">
+              <Link href={`${localizePath(lang, '/ita')}#sec-${section.number}`} className="text-brand underline-offset-4 hover:underline">
                 หมวด {section.number} {section.title}
               </Link>
             </li>

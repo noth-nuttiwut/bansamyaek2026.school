@@ -30,6 +30,15 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // Locale routing (lib/i18n.ts): Thai pages live in app/(th) at the existing unprefixed URLs and
+  // English pages in app/(en)/en. Both are plain filesystem routes (no rewrites). A /th prefix is not
+  // used; requests for one are sent to the single Thai URL.
+  async redirects() {
+    return [
+      { source: "/th", destination: "/", permanent: true },
+      { source: "/th/:path*", destination: "/:path*", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

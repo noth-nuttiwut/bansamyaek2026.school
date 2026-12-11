@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Play, BookOpen, ArrowLeft, Info } from 'lucide-react';
 import { ElearningSubject, ElearningVideo } from '@/types/ita';
 import { getEmbedUrl } from '@/lib/utils';
+import { useLocale } from '@/components/i18n/useLocale';
 import Link from 'next/link';
 
 export interface subjectVideoProps {
@@ -12,6 +13,7 @@ export interface subjectVideoProps {
 export default function MultiVideoPlayer({ subjectData }: subjectVideoProps) {
   // Hooks must run unconditionally, before any early return.
   // State สำหรับเก็บวิดีโอที่กำลังเล่นอยู่ (เริ่มต้นที่วิดีโอแรก)
+  const { href } = useLocale();
   const [currentVideo, setCurrentVideo] = useState<ElearningVideo | undefined>(subjectData?.videos[0]);
 
   if (!subjectData) return <div className="p-20 text-center">ไม่พบวิชาที่ต้องการ</div>;
@@ -25,7 +27,7 @@ export default function MultiVideoPlayer({ subjectData }: subjectVideoProps) {
       {/* 🔝 Top Navigation Bar */}
       <nav className="bg-surface-raised border-b border-border px-6 py-4 flex items-center justify-between sticky top-0 z-30">
         <div className="flex items-center gap-4">
-          <Link href="/e-learning" className="p-2 hover:bg-surface-sunken rounded-full transition-colors text-fg-muted">
+          <Link href={href('/e-learning')} className="p-2 hover:bg-surface-sunken rounded-full transition-colors text-fg-muted">
             <ArrowLeft size={20} />
           </Link>
           <div>

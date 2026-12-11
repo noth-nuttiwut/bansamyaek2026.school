@@ -17,7 +17,14 @@ const getTheme = (): Theme => (document.documentElement.dataset.theme === 'dark'
 // The server cannot know the theme; null renders a neutral button until hydration completes.
 const getServerTheme = (): Theme | null => null;
 
-export default function ThemeToggle({ className = '' }: { className?: string }) {
+export interface ThemeToggleLabels {
+  toDark: string;
+  toLight: string;
+  darkTitle: string;
+  lightTitle: string;
+}
+
+export default function ThemeToggle({ labels, className = '' }: { labels: ThemeToggleLabels; className?: string }) {
   const theme = useSyncExternalStore<Theme | null>(subscribe, getTheme, getServerTheme);
   const next: Theme = theme === 'dark' ? 'light' : 'dark';
 
@@ -34,8 +41,8 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
     <button
       type="button"
       onClick={toggle}
-      aria-label={next === 'dark' ? 'เปลี่ยนเป็นโหมดมืด' : 'เปลี่ยนเป็นโหมดสว่าง'}
-      title={next === 'dark' ? 'โหมดมืด' : 'โหมดสว่าง'}
+      aria-label={next === 'dark' ? labels.toDark : labels.toLight}
+      title={next === 'dark' ? labels.darkTitle : labels.lightTitle}
       className={`inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border text-fg-muted transition-colors hover:bg-brand-soft hover:text-brand ${className}`}
     >
       {theme === null ? (
