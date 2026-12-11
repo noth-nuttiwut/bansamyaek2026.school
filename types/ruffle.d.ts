@@ -11,6 +11,7 @@ declare global {
 
   interface RufflePlayerInstance extends HTMLElement {
     load: (options: string | object) => Promise<void>;
+    pause?: () => void;
     style: CSSStyleDeclaration;
   }
 }

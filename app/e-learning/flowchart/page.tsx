@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Monitor } from 'lucide-react';
 import Link from 'next/link';
 
-
-interface Window {
-  RufflePlayer: any;
-}
-
+// Pinned Ruffle release + Subresource Integrity hash (verified against the npm registry tarball).
+// To upgrade: change the version, then recompute the hash of ruffle.js:
+//   openssl dgst -sha384 -binary ruffle.js | openssl base64 -A
+const RUFFLE_SRC = "https://unpkg.com/@ruffle-rs/ruffle@0.8.0/ruffle.js";
+const RUFFLE_SRI = "sha384-QkUl27FYChnBloiwoEpIU1b1xXHyCq62i6CpX0taseumQpWzJjDjQAILMWBUBtTQ";
 
 export default function FlashPlayerPage() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -16,10 +16,15 @@ export default function FlashPlayerPage() {
 
   useEffect(() => {
     // 1. โหลด Ruffle Script จาก CDN
-    let player: any = null;
+    let player: RufflePlayerInstance | null = null;
     const script = document.createElement("script");
-    script.src = "https://unpkg.com/@ruffle-rs/ruffle";
+    script.src = RUFFLE_SRC;
+    script.integrity = RUFFLE_SRI;
+    script.crossOrigin = "anonymous";
     script.async = true;
+    script.onerror = () => {
+      setStatus("ไม่สามารถโหลดตัวเล่นสื่อการสอนได้ กรุณารีเฟรชหน้าจออีกครั้ง");
+    };
     document.body.appendChild(script);
 
     script.onload = () => {
@@ -34,7 +39,7 @@ export default function FlashPlayerPage() {
           // 2. โหลดไฟล์จากโฟลเดอร์ public
           player.load("/flash-player/ตัวเปิด.swf").then(() => {
             setStatus("โหลดสื่อการสอนสำเร็จ");
-          }).catch((err: any) => {
+          }).catch((err: unknown) => {
             setStatus("เกิดข้อผิดพลาดในการโหลดไฟล์ .swf");
             console.error(err);
           });
@@ -44,7 +49,7 @@ export default function FlashPlayerPage() {
           player.style.height = "100%";
           player.style.aspectRatio = "4/3"; // สัดส่วนปกติของไฟล์ Flash เก่า
         }
-      } catch (e: any) {
+      } catch {
         setStatus("Browser ของคุณไม่รองรับการจำลอง Flash");
       }
     };
@@ -52,7 +57,7 @@ export default function FlashPlayerPage() {
     return () => {
       if (player) {
         // พยายามหยุดเสียงภายใน player ก่อนลบ
-        try { player.pause(); } catch(e) {} 
+        try { player.pause?.(); } catch { /* player may already be torn down */ }
         player.remove();
       }
       if (document.body.contains(script)) {
