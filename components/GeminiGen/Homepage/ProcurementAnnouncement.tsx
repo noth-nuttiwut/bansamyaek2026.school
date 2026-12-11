@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { ExternalLink, FileText } from 'lucide-react';
 import { LATEST_PROCUREMENT_ANNOUNCEMENT as announcement } from '@/libs/announcements';
 
@@ -58,15 +57,6 @@ export default function ProcurementAnnouncement() {
             </li>
           ))}
         </ul>
-
-        <div className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-semibold">
-          <Link href="/ita/O19" className="text-orange-700 underline-offset-4 hover:underline">
-            แผนการจัดซื้อจัดจ้างทั้งหมด (ITA O19)
-          </Link>
-          <Link href="/ita/O20" className="text-orange-700 underline-offset-4 hover:underline">
-            ประกาศเกี่ยวกับการจัดซื้อจัดจ้างทั้งหมด (ITA O20)
-          </Link>
-        </div>
       </div>
     </section>
   );
