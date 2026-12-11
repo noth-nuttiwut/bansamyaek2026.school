@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation'; // เพิ่มตัวนี้เข้ามา
+import { Menu, X } from 'lucide-react';
 import Logo from '@/public/logo.png';
 
 export default function Header() {
@@ -34,12 +35,12 @@ export default function Header() {
 
   return (
     <>
-      <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-amber-100 shadow-sm">
+      <nav aria-label="เมนูหลัก" className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-amber-100 shadow-sm">
         <div className="max-w-7xl mx-auto px-6 flex justify-between h-20 items-center">
           <Link href="/" className="flex items-center gap-4">
             <Image 
               src={Logo} 
-              alt="Logo" width={48} height={48} className="object-contain" 
+              alt="ตราสัญลักษณ์โรงเรียนบ้านสามแยก" width={48} height={48} className="object-contain" 
             />
             <div>
               <p className="text-xl font-bold text-gray-900 leading-none">โรงเรียนบ้านสามแยก</p>
@@ -54,6 +55,7 @@ export default function Header() {
                 key={item.href} 
                 href={item.href} 
                 className={navItemStyle(item.href)}
+                aria-current={isActive(item.href) ? "page" : undefined}
               >
                 {item.name}
               </Link>
@@ -65,20 +67,28 @@ export default function Header() {
           </button>*/}
 
           {/* Mobile Menu Icon */}
-          <button onClick={() => setIsOpen(!isOpen)} className="md:hidden text-orange-600 text-2xl">
-             {isOpen ? '✕' : '☰'}
+          <button
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            aria-label={isOpen ? "ปิดเมนู" : "เปิดเมนู"}
+            className="md:hidden text-orange-600 p-2 -mr-2 rounded-lg"
+          >
+            {isOpen ? <X size={28} aria-hidden="true" /> : <Menu size={28} aria-hidden="true" />}
           </button>
         </div>
 
         {/* Mobile Dropdown */}
         {isOpen && (
-          <div className="md:hidden bg-white border-b border-orange-100 p-6 space-y-4 shadow-inner">
+          <div id="mobile-menu" className="md:hidden bg-white border-b border-orange-100 p-6 space-y-4 shadow-inner">
             {menuItems.map((item) => (
               <Link 
                 key={item.href} 
                 href={item.href} 
                 onClick={() => setIsOpen(false)} // ปิดเมนูเมื่อคลิก
                 className={mobileItemStyle(item.href)}
+                aria-current={isActive(item.href) ? "page" : undefined}
               >
                 {item.name}
               </Link>

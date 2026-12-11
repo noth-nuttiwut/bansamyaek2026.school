@@ -106,7 +106,7 @@ export default async function StaffDeptPage({ params } : { params: { dept: strin
                 <div className="w-64 md:w-80 aspect-[3/4] rounded-[3.5rem] overflow-hidden border-[12px] border-stone-50 shadow-inner relative bg-stone-100">
                    <Image 
                      src={getDisplayUrl(head.url)}
-                     alt={head.file_name}
+                     alt={cleanFileName(head.file_name)}
                      fill
                      className="object-cover object-top" // object-top ช่วยให้เน้นใบหน้า (ส่วนบนของภาพ)
                      referrerPolicy="no-referrer"
@@ -148,7 +148,7 @@ export default async function StaffDeptPage({ params } : { params: { dept: strin
                 <div className="relative aspect-[3/4] rounded-[2rem] bg-stone-50 mb-6 overflow-hidden border-4 border-white shadow-md group-hover:shadow-orange-200/50 transition-all">
                    <Image 
                      src={getDisplayUrl(item.url)}
-                     alt={item.file_name}
+                     alt={cleanFileName(item.file_name)}
                      fill
                      className="object-cover object-top group-hover:scale-110 transition-transform duration-700"
                      referrerPolicy="no-referrer"

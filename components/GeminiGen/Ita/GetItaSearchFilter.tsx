@@ -29,10 +29,12 @@ export default function ItaSearchFilter({ data }: { data: any[] }) {
       {/* Search Bar - ดีไซน์ Minimal */}
       <div className="max-w-xl mx-auto mb-20">
         <div className="relative group">
+          <label htmlFor="ita-search" className="sr-only">ค้นหาหัวข้อ ITA ด้วยรหัส O หรือชื่อหัวข้อ</label>
           <input 
-            type="text"
+            id="ita-search"
+            type="search"
             placeholder="ค้นหารหัส O หรือ ชื่อหัวข้อ..."
-            className="w-full px-8 py-4 rounded-2xl bg-white border border-stone-200 shadow-sm focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500 transition-all outline-none font-medium"
+            className="w-full px-8 py-4 rounded-2xl bg-white border border-stone-200 shadow-sm focus:ring-4 focus:ring-orange-500/40 focus:border-orange-600 transition-all outline-none font-medium"
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>

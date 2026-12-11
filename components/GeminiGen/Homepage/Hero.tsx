@@ -1,4 +1,4 @@
-import { BookOpen, DollarSign, Users, Home, ArrowRight } from "lucide-react"; // อย่าลืมลง lucide-react
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 const NewHeroComponent = () => {
@@ -34,7 +34,7 @@ const NewHeroComponent = () => {
             </Link>
             <Link
               href="/about"
-              className="px-8 py-3 bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-md rounded-xl font-medium transition-all"
+              className="px-8 py-3 bg-orange-800 hover:bg-orange-900 text-white border border-orange-900/40 rounded-xl font-medium transition-all shadow-xl shadow-amber-900/25"
             >
               เกี่ยวกับเรา
             </Link>

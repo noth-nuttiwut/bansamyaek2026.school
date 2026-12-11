@@ -42,7 +42,7 @@ export const transformItaToHero = (files: ITAFile[]) => {
     
     return {
       src: directUrl,
-      alt: file.file_name,
+      alt: cleanFileName(file.file_name),
       title: file.file_name.split('.')[0], // ตัดนามสกุลไฟล์ออก
       date: "", 
     };

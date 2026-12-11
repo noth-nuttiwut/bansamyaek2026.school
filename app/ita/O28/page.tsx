@@ -38,7 +38,7 @@ export default function O28Page() {
               <h3 className="text-2xl font-black text-gray-900 mb-2">แจ้งผ่านระบบออนไลน์</h3>
               <p className="text-gray-500">กรอกข้อมูลผ่านแบบฟอร์มอิเล็กทรอนิกส์ (E-Form) รวดเร็วและปลอดภัย</p>
             </div>
-            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSd6PrtNT2ZN4GmG92yjgtUmKpNqIhWnS66JNRpelyCID_7AKA/viewform?embedded=true" width="100%"
+            <iframe title="แบบฟอร์มแจ้งเรื่องร้องเรียนการทุจริตและประพฤติมิชอบ (Google Forms)" src="https://docs.google.com/forms/d/e/1FAIpQLSd6PrtNT2ZN4GmG92yjgtUmKpNqIhWnS66JNRpelyCID_7AKA/viewform?embedded=true" width="100%"
               className="w-full h-[65vh]"></iframe>
           </div>
       

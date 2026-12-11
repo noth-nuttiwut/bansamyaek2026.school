@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import DirectorImage from '@/public/director-profile.png';
 import { getAllStaffImages } from '@/libs/getGoogleDriveData';
 import { getDisplayUrl, cleanFileName } from '@/libs/utils';
 
@@ -21,7 +20,7 @@ export default async function Director() {
           <div className="w-64 md:w-80 aspect-[3/4] rounded-[3.5rem] overflow-hidden border-[12px] border-stone-50 shadow-inner relative bg-stone-100">
              <Image 
                src={getDisplayUrl(directorData.files[0].url)}
-               alt={"ddd__"+cleanFileName(directorData.files[0].file_name)}
+               alt={`${cleanFileName(directorData.files[0].file_name)} ผู้อำนวยการโรงเรียนบ้านสามแยก`}
                width={400}
                height={600}
                quality={75}

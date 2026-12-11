@@ -33,7 +33,7 @@ export default function O8Page() {
             <span className="w-2 h-6 bg-orange-500 rounded-full"></span>
             คลังความรู้และข้อมูลทั่วไป
           </h3>*/}
-          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScK8lEpJIA1eps9Qt-p9cEdvxsYerkS5nQcBa6_wGnDSLW9Ig/viewform?embedded=true" width="100%"
+          <iframe title="แบบฟอร์มถาม-ตอบ (Google Forms)" src="https://docs.google.com/forms/d/e/1FAIpQLScK8lEpJIA1eps9Qt-p9cEdvxsYerkS5nQcBa6_wGnDSLW9Ig/viewform?embedded=true" width="100%"
             className="w-full h-[70vh]"></iframe>
         </div>
     

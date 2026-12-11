@@ -73,6 +73,7 @@ export default function PageO5(){
         <div className="lg:col-span-7 relative min-h-[500px] lg:min-h-full">
           <div className="absolute inset-0 rounded-[3.5rem] overflow-hidden border-8 border-white shadow-2xl">
             <iframe 
+              title="แผนที่ตั้งโรงเรียนบ้านสามแยก (Google Maps)"
               src={SITE_CONFIG.contact.mapUrl}
               className="w-full h-full grayscale-[0.1] contrast-[1.1] brightness-[1.02]"
               style={{ border: 0 }}

@@ -30,7 +30,7 @@ export default async function SGPage() {
           <div className="relative group overflow-hidden rounded-[2rem] shadow-2xl border-[6px] border-white bg-white">
             <Image
               src={getDisplayUrl(image[0].url)}
-              alt="All Staff"
+              alt="ภาพหมู่คณะครูและบุคลากรโรงเรียนบ้านสามแยก"
               width={1920}
               height={1080}
               quality={60}

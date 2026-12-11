@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { ImageIcon, FolderOpen, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import Image from 'next/image';
 import { getDisplayUrl } from '@/libs/utils';
@@ -25,6 +25,47 @@ export default function GalleryViewer({ folderData }: GalleryProps) {
     return folder ? folder.files : [];
   }, [activeFolder, folderData]);
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const isLightboxOpen = selectedImage !== null;
+
+  const showImage = useCallback((offset: number) => {
+    setSelectedImage((current) => {
+      if (!current || currentFiles.length === 0) return current;
+      const index = (current.index + offset + currentFiles.length) % currentFiles.length;
+      return { ...currentFiles[index], index };
+    });
+  }, [currentFiles]);
+
+  // Lightbox behaves as a modal dialog: focus moves in and returns on close,
+  // Esc closes, arrow keys navigate, Tab stays inside, page behind does not scroll.
+  useEffect(() => {
+    if (!isLightboxOpen) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedImage(null);
+      else if (event.key === "ArrowLeft") showImage(-1);
+      else if (event.key === "ArrowRight") showImage(1);
+      else if (event.key === "Tab" && dialogRef.current) {
+        const focusable = dialogRef.current.querySelectorAll<HTMLElement>("button");
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus();
+    };
+  }, [isLightboxOpen, showImage]);
+
   if (!folderData || folderData.length === 0) {
     return <div>No data available</div>;
   }
@@ -44,14 +85,16 @@ export default function GalleryViewer({ folderData }: GalleryProps) {
           {folderData.map((folder) => (
             <button
               key={folder.folder_name}
+              type="button"
               onClick={() => setActiveFolder(folder.folder_name)}
+              aria-pressed={activeFolder === folder.folder_name}
               className={`px-6 py-3 rounded-full font-semibold transition-all shadow-sm flex items-center gap-2 ${
                 activeFolder === folder.folder_name
                   ? "bg-orange-600 text-white shadow-orange-200 shadow-lg scale-105"
                   : "bg-white text-gray-600 hover:bg-orange-50"
               }`}
             >
-              <FolderOpen size={18} />
+              <FolderOpen size={18} aria-hidden="true" />
               {folder.folder_name}
             </button>
           ))}
@@ -59,7 +102,7 @@ export default function GalleryViewer({ folderData }: GalleryProps) {
   
         {/* แสดงจำนวนภาพ */}
         <div className="mb-6 flex items-center gap-2 text-gray-500 font-medium">
-          <ImageIcon size={20} className="text-orange-500" />
+          <ImageIcon size={20} className="text-orange-500" aria-hidden="true" />
           <span>แสดง {currentFiles.length} รูปภาพ ในหมวด {activeFolder}</span>
         </div>
   
@@ -78,28 +121,34 @@ export default function GalleryViewer({ folderData }: GalleryProps) {
   
       {/* Lightbox (ขยายภาพใหญ่) */}
       {selectedImage && (
-        <div className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex items-center justify-center p-4 select-none">
-          
+        <div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="lightbox-title"
+          className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex items-center justify-center p-4 select-none"
+        >
           {/* ปุ่มปิด */}
-          <button 
+          <button
+            ref={closeButtonRef}
+            type="button"
             onClick={() => setSelectedImage(null)}
-            className="absolute top-6 right-6 text-white/50 hover:text-white transition-colors z-[110]"
+            aria-label="ปิดภาพขนาดใหญ่"
+            className="absolute top-6 right-6 text-white/70 hover:text-white transition-colors z-[110] rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
           >
-            <X size={40} />
+            <X size={40} aria-hidden="true" />
           </button>
-      
+
           {/* ปุ่มภาพก่อนหน้า (Previous) */}
-          <button 
-            onClick={(e) => {
-              e.stopPropagation();
-              const newIndex = (selectedImage.index - 1 + currentFiles.length) % currentFiles.length;
-              setSelectedImage({ ...currentFiles[newIndex], index: newIndex });
-            }}
-            className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 bg-white/10 hover:bg-white/20 text-white p-4 rounded-full transition-all backdrop-blur-md z-[110] border border-white/10"
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); showImage(-1); }}
+            aria-label="ภาพก่อนหน้า"
+            className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 bg-white/10 hover:bg-white/20 text-white p-4 rounded-full transition-all backdrop-blur-md z-[110] border border-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
           >
-            <ChevronLeft size={32} />
+            <ChevronLeft size={32} aria-hidden="true" />
           </button>
-      
+
           {/* รูปภาพหลัก */}
           <div className="relative w-full h-full flex items-center justify-center p-4 md:p-12">
             <Image
@@ -109,26 +158,24 @@ export default function GalleryViewer({ folderData }: GalleryProps) {
               width={1920}
               height={1080}
               referrerPolicy="no-referrer"
-              className="max-w-full max-h-full object-contain rounded-lg shadow-2xl animate-in fade-in zoom-in-95 duration-300"
+              className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
             />
           </div>
-      
+
           {/* ปุ่มภาพถัดไป (Next) */}
-          <button 
-            onClick={(e) => {
-              e.stopPropagation();
-              const newIndex = (selectedImage.index + 1) % currentFiles.length;
-              setSelectedImage({ ...currentFiles[newIndex], index: newIndex });
-            }}
-            className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 bg-white/10 hover:bg-white/20 text-white p-4 rounded-full transition-all backdrop-blur-md z-[110] border border-white/10"
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); showImage(1); }}
+            aria-label="ภาพถัดไป"
+            className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 bg-white/10 hover:bg-white/20 text-white p-4 rounded-full transition-all backdrop-blur-md z-[110] border border-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
           >
-            <ChevronRight size={32} />
+            <ChevronRight size={32} aria-hidden="true" />
           </button>
-      
+
           {/* ข้อมูลรูปภาพด้านล่าง */}
           <div className="absolute bottom-8 text-center text-white bg-black/40 px-6 py-3 rounded-2xl backdrop-blur-md border border-white/10">
-            <h3 className="text-lg font-bold font-kanit">{selectedImage.file_name}</h3>
-            <p className="text-white/50 text-sm">
+            <h2 id="lightbox-title" className="text-lg font-bold">{selectedImage.file_name}</h2>
+            <p className="text-white/70 text-sm" aria-live="polite">
               ภาพที่ {selectedImage.index + 1} จาก {currentFiles.length} ในหมวด {activeFolder}
             </p>
           </div>

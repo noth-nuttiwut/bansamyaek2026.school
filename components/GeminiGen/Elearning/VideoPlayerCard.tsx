@@ -50,6 +50,7 @@ export default function MultiVideoPlayer({ subjectData }: subjectVideoProps) {
               <iframe
                 key={currentVideo.id} // ใส่ key เพื่อให้ iframe โหลดใหม่เมื่อเปลี่ยนวิดีโอ
                 src={getEmbedUrl(currentVideo.url)}
+                title={`วิดีโอบทเรียน: ${currentVideo.name}`}
                 className="absolute inset-0 w-full h-full"
                 allowFullScreen
                 allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"

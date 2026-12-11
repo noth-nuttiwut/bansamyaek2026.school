@@ -9,6 +9,7 @@ export default function Location() {
         </h2>
         <div className="aspect-video rounded-3xl overflow-hidden shadow-xl border-4 border-white">
         <iframe
+          title="แผนที่ตั้งโรงเรียนบ้านสามแยก (Google Maps)"
           src={SITE_CONFIG.contact.mapUrl}
           width="600"
           height="450"

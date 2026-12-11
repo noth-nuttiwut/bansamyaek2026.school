@@ -1,7 +1,8 @@
 "use client";
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight, Calendar } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Calendar, Pause, Play } from 'lucide-react';
+import { useCarouselAutoplay } from '@/components/GeminiGen/Homepage/useCarouselAutoplay';
 
 export interface AwardsHeroProps {
   images: { src: string; alt: string; title: string; date: string }[];
@@ -11,14 +12,8 @@ export interface AwardsHeroProps {
 const AwardsHero = ({ images }: AwardsHeroProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // สลับภาพอัตโนมัติทุก 6 วินาที (timer restarts after manual navigation)
-  useEffect(() => {
-    if (images.length === 0) return;
-    const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % images.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, [currentIndex, images.length]);
+  // สลับภาพอัตโนมัติทุก 6 วินาที (pausable; off by default with prefers-reduced-motion)
+  const { isPlaying, togglePlay, interactionHandlers } = useCarouselAutoplay(images.length, 6000, currentIndex, setCurrentIndex);
 
   const nextSlide = () => {
     setCurrentIndex((prev) => (prev + 1) % images.length);
@@ -29,11 +24,21 @@ const AwardsHero = ({ images }: AwardsHeroProps) => {
   };
 
   return (
-    <section className="relative w-full h-[40vh] lg:h-[50vh] overflow-hidden bg-gradient-to-b from-orange-50 via-amber-300 via-amber-200 to-orange-50">
+    <section
+      aria-roledescription="carousel"
+      aria-label="ผลงานและรางวัล"
+      className="relative w-full h-[40vh] lg:h-[50vh] overflow-hidden bg-gradient-to-b from-orange-50 via-amber-300 via-amber-200 to-orange-50"
+      {...interactionHandlers}
+    >
       {/* 🖼️ ภาพพื้นหลัง (Main Image) */}
+      <div aria-live={isPlaying ? "off" : "polite"}>
       {images.map((img, index) => (
         <div
           key={index}
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`ภาพที่ ${index + 1} จาก ${images.length}`}
+          aria-hidden={index !== currentIndex}
           className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
             index === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0"
           }`}
@@ -51,48 +56,73 @@ const AwardsHero = ({ images }: AwardsHeroProps) => {
 
         </div>
       ))}
+      </div>
 
-      {/* 📝 ส่วนเนื้อหา (Content Overlay) */}
-      <div className="absolute bottom-0 left-0 w-full z-20 p-8 lg:p-20">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col gap-4 animate-in fade-in slide-in-from-bottom-10 duration-1000">
-            <div className="flex items-center gap-3 text-orange-400 font-black tracking-widest uppercase text-sm">
-              <Calendar size={18} />
-              <span>{images[currentIndex].date}</span>
+      {/* 📝 ส่วนเนื้อหา (Content Overlay): only when a date is available */}
+      {images[currentIndex].date && (
+        <div className="absolute bottom-0 left-0 w-full z-20 p-8 lg:p-20">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center gap-3 text-orange-400 font-black tracking-widest uppercase text-sm">
+                <Calendar size={18} aria-hidden="true" />
+                <span>{images[currentIndex].date}</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* 🕹️ ปุ่มลูกศร (Navigation) */}
       <div className="absolute inset-y-0 left-0 right-0 flex items-center justify-between px-6 z-30 pointer-events-none">
         <button
+          type="button"
           onClick={prevSlide}
-          className="p-4 rounded-full bg-white/10 border border-white/20 text-white backdrop-blur-md hover:bg-white/30 transition-all pointer-events-auto"
+          aria-label="ภาพก่อนหน้า"
+          className="p-4 rounded-full bg-black/30 border border-white/30 text-white backdrop-blur-md hover:bg-black/50 transition-all pointer-events-auto"
         >
-          <ChevronLeft size={32} />
+          <ChevronLeft size={32} aria-hidden="true" />
         </button>
         <button
+          type="button"
           onClick={nextSlide}
-          className="p-4 rounded-full bg-white/10 border border-white/20 text-white backdrop-blur-md hover:bg-white/30 transition-all pointer-events-auto"
+          aria-label="ภาพถัดไป"
+          className="p-4 rounded-full bg-black/30 border border-white/30 text-white backdrop-blur-md hover:bg-black/50 transition-all pointer-events-auto"
         >
-          <ChevronRight size={32} />
+          <ChevronRight size={32} aria-hidden="true" />
         </button>
       </div>
 
-      {/* 🔢 ตัวบอกตำแหน่ง (Indicators) */}
-      <div className="absolute bottom-10 right-10 z-30 flex gap-3">
-        {images.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentIndex(index)}
-            className={`transition-all duration-500 rounded-full ${
-              index === currentIndex 
-              ? "w-12 h-3 bg-orange-500" 
-              : "w-3 h-3 bg-white/30 hover:bg-white/50"
-            }`}
-          />
-        ))}
+      {/* 🔢 ตัวบอกตำแหน่ง (Indicators, 24px tall hit area) + pause/play */}
+      <div className="absolute bottom-8 right-8 z-30 flex items-center gap-2">
+        <div className="flex items-center">
+          {images.map((_, index) => (
+            <button
+              key={index}
+              type="button"
+              onClick={() => setCurrentIndex(index)}
+              aria-label={`ไปที่ภาพที่ ${index + 1} จาก ${images.length}`}
+              aria-current={index === currentIndex ? "true" : undefined}
+              className="h-6 px-1 flex items-center group"
+            >
+              <span
+                aria-hidden="true"
+                className={`transition-all duration-500 rounded-full ${
+                  index === currentIndex
+                  ? "w-12 h-3 bg-orange-500"
+                  : "w-3 h-3 bg-black/30 group-hover:bg-black/50"
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={togglePlay}
+          aria-label={isPlaying ? "หยุดการเลื่อนภาพอัตโนมัติ" : "เล่นการเลื่อนภาพอัตโนมัติ"}
+          className="p-2 bg-black/40 hover:bg-black/60 border border-white/30 text-white rounded-xl transition-all"
+        >
+          {isPlaying ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
+        </button>
       </div>
     </section>
   );
