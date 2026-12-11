@@ -19,7 +19,7 @@ export default function Footer(){
             <h4 className="text-white font-bold mb-8 uppercase text-orange-500">ติดต่อสอบถาม</h4>
             <ul className="space-y-4 text-sm">
                 <li>📞 038-209-086</li>
-                <li>✉️ bansamyaek2502@gmail.com</li>
+                <li>✉️ {SITE_CONFIG.contact.email}</li>
                 <li>📍 อ.เกาะจันทร์ จ.ชลบุรี</li>
             </ul>
         </div>

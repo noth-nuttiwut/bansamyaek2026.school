@@ -5,6 +5,7 @@ import VideoAndLocation from '@/components/GeminiGen/Homepage/VideoAndLocation';
 import Services from '@/components/GeminiGen/Homepage/Services';
 import Hero from '@/components/GeminiGen/Homepage/Hero';
 import ActivityCarousel from '@/components/GeminiGen/Homepage/ActivityCarousel';
+import ProcurementAnnouncement from '@/components/GeminiGen/Homepage/ProcurementAnnouncement';
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
       <Awards />
       <Departments />
       <VideoAndLocation />
+      <ProcurementAnnouncement />
       <Services />
     </main>
   );
