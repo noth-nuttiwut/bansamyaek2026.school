@@ -166,6 +166,16 @@ Exact OKLCH values come from `scripts/design-tokens/build.mjs`, the script that 
 - **Rule for new code:** never pair a raw palette color with `text-white` on a semantic background. In dark mode `bg-primary` is light navy, so its text must be `text-primary-fg`. Use `dark:` only for decorative brand-palette details.
 - **Not themed (by design):** embedded Google Forms, Maps, Drive PDF previews and photos keep their own colors. Document previews sit on a white panel in both themes.
 
+## 7a. ITA section accents (approved 2026-12-11)
+
+The 12 ITA sections (หมวด) each have an accent color so visitors can tell them apart. Mockup: `docs/design/ita-redesign-preview.html`.
+
+- **Palette:** 12 hues at equal OKLCH lightness and chroma, 30° apart, starting from the school navy (265°) for section 1. Section 7 (procurement) lands on gold, matching the homepage procurement badge. Generated and checked by `scripts/design-tokens/ita-sections.mjs`: 96 checks pass (text ≥ 4.5:1 on the raised surface and on its tint, accent ≥ 3:1 against the card, content on the solid accent ≥ 4.5:1), light and dark.
+- **Tokens:** `--sec-<n>-solid|on|soft|text` in `app/globals.css`. An element picks a section with `style={sectionStyle(n)}` (`components/ita/itaSections.ts`), and its children use `bg-sec`, `text-sec-on`, `bg-sec-soft`, `text-sec-text`, `border-sec`.
+- **Where color goes:** the section icon chip, the left stripe of each card, the O-code badge and the line under the section title. Card backgrounds stay neutral. These accents are for ITA only; do not reuse them as general UI colors.
+- **Never color alone:** every section also shows its number, title and its own Lucide icon (`SectionIcon`).
+- **Document viewer:** file list grouped by Drive subfolder; inline Drive preview with a toolbar (file x/y, previous/next, open in new tab, download) on desktop; a full-screen `<dialog>` viewer on phones and tablets; image-only folders (O7) are a newest-first thumbnail gallery (Drive images through `next/image`).
+
 ## 8. Implementation status
 
 | Item | Status |
@@ -173,6 +183,7 @@ Exact OKLCH values come from `scripts/design-tokens/build.mjs`, the script that 
 | Tokens, fonts, dark mode, ThemeToggle | Done |
 | Every page migrated off orange/raw grays to tokens | Done |
 | Shared pieces: `buttonStyles`, `ItaPageHeader` | Done |
+| ITA section accents, /ita jump bar, document viewer (§7a) | Done |
 | Radii and shadows reduced per §3 | Done where pages were touched; full layout work is Phase 3/4 |
 | `Card`, `Badge`, `DocumentRow`, `PageHeader` components | Deferred to Phase 3/4, where they will be used (no unused code now) |
 | Top bar with TH/EN switch, new main navigation | Phase 3 (needs bilingual routing) |

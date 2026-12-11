@@ -15,6 +15,12 @@ Approved by the owner. Verified against a local production build in headless Chr
 - Footer: computed year, links to ITA and the privacy policy (O10), "E-Leaning" typo fixed. Header: "ทำเนียบบุคคลากร" typo fixed.
 - Heading order fixed on `/ita` (h2 sections, h3 cards), and the O5/O8/O18 pages.
 
+### ITA pages (owner-approved redesign)
+- **Section colors:** each of the 12 sections has its own accent color and icon (96 contrast checks pass in light and dark). Color is never the only cue.
+- **/ita:** sticky jump bar to the 12 sections, compact cards (page height at 1440px: ~7,600px → ~4,400px, measured), counts of sections/items/files, search also matches section names and announces the result count to screen readers. Hand-built items (O5, O8, O9, O18, O28) show "หน้าข้อมูล" instead of "0 ไฟล์". A failed Drive fetch shows a message instead of an empty page.
+- **/ita/O… document viewer:** files grouped by Drive subfolder (O25 and O41 were flattened and mixed), file-type badges, a filter when there are more than 8 files, and a toolbar with file x/y, previous/next, open in new tab and download. Phones/tablets get a full-width list and a full-screen viewer (native `<dialog>`: Esc, arrow keys, focus returns to the list). Image-only folders (O7, 142 newsletters) are a newest-first thumbnail gallery with a full-size viewer; the old list put the oldest issue first. Google Docs links (the O27 .doc) now open in the Drive preview.
+- Every ITA page header: breadcrumb (ITA › section › code), section icon and color.
+
 ### Structure
 - `components/GeminiGen/` split into `components/{layout,home,ita,gallery,e-learning,ui}`; `libs/` → `lib/`; hooks moved to `hooks/`; unclear names fixed (`GetItaSearchFilter` → `ItaSearchFilter`, `Services` → `OnlineServices`). No route or public URL changed. README documents the structure.
 - Removed 22 unreferenced top-level `public/` files (~39 MB: old banners, QR codes, icons, `logo.gif`, Next/Vercel starter SVGs), approved by the owner. Kept `logo.png`, `ITABanner/` (OG images), `announcements/`, and `public/flash-player/` (owner decision Q4).
