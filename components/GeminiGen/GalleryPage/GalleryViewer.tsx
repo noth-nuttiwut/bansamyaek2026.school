@@ -1,44 +1,34 @@
 "use client";
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { ImageIcon, FolderOpen, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import Image from 'next/image';
 import { getDisplayUrl } from '@/libs/utils';
 import ImageCard from '@/components/GeminiGen/ImageCard';
+import type { ITAFile, ITAGroup } from '@/types/ita';
 
-interface GalleryFile {
-  file_name: string;
-  folder_name: string;
-  url: string;
-}
-
-interface ITAGroup {
-  folder_name: string;
-  files: GalleryFile[];
-}
-
-// 2. กำหนด Interface สำหรับ Props ของ Component
 interface GalleryProps {
   folderData: ITAGroup[];
 }
 
-interface SelectedImage extends GalleryFile {
+interface SelectedImage extends ITAFile {
   index: number;
 }
 
 export default function GalleryViewer({ folderData }: GalleryProps) {
+  // Hooks must run unconditionally, before any early return.
+  const [activeFolder, setActiveFolder] = useState(folderData?.[0]?.folder_name ?? "");
+  const [selectedImage, setSelectedImage] = useState<SelectedImage | null>(null);
+
+  // กรองไฟล์ตามโฟลเดอร์ที่เลือก
+  const currentFiles = useMemo(() => {
+    const folder = folderData?.find(f => f.folder_name === activeFolder);
+    return folder ? folder.files : [];
+  }, [activeFolder, folderData]);
+
   if (!folderData || folderData.length === 0) {
     return <div>No data available</div>;
   }
-  
-  const [activeFolder, setActiveFolder] = useState(folderData[0].folder_name);
-  const [selectedImage, setSelectedImage] = useState<SelectedImage | null>(null);
-  
-  // กรองไฟล์ตามโฟลเดอร์ที่เลือก
-  const currentFiles = useMemo(() => {
-    const folder = folderData.find(f => f.folder_name === activeFolder);
-    return folder ? folder.files : [];
-  }, [activeFolder]);
-  
+
   
   return (
     <div className="min-h-screen bg-slate-50 pb-20">

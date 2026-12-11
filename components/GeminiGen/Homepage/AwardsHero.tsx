@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight, Calendar, Info } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Calendar } from 'lucide-react';
 
 export interface AwardsHeroProps {
   images: { src: string; alt: string; title: string; date: string }[];
@@ -11,13 +11,14 @@ export interface AwardsHeroProps {
 const AwardsHero = ({ images }: AwardsHeroProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // สลับภาพอัตโนมัติทุก 6 วินาที
+  // สลับภาพอัตโนมัติทุก 6 วินาที (timer restarts after manual navigation)
   useEffect(() => {
+    if (images.length === 0) return;
     const timer = setInterval(() => {
-      nextSlide();
+      setCurrentIndex((prev) => (prev + 1) % images.length);
     }, 6000);
     return () => clearInterval(timer);
-  }, [currentIndex]);
+  }, [currentIndex, images.length]);
 
   const nextSlide = () => {
     setCurrentIndex((prev) => (prev + 1) % images.length);

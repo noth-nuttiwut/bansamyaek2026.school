@@ -83,9 +83,13 @@ export default function Header() {
                 {item.name}
               </Link>
             ))}
-            <button className="w-full bg-orange-600 text-white py-3 rounded-xl font-bold">
+            <Link
+              href="/ita/O5"
+              onClick={() => setIsOpen(false)}
+              className="block w-full text-center bg-orange-600 text-white py-3 rounded-xl font-bold"
+            >
               ติดต่อเรา
-            </button>
+            </Link>
           </div>
         )}
       </nav>

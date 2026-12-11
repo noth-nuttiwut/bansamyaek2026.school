@@ -1,7 +1,7 @@
-import { User, ShieldCheck, ArrowLeft, Users } from 'lucide-react';
+import { ShieldCheck, ArrowLeft, Users } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { redirect } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { getAllStaffImages } from '@/libs/getGoogleDriveData';
 import { getDisplayUrl, cleanFileName } from '@/libs/utils';
 import { ITAGroup } from '@/types/ita';
@@ -32,18 +32,21 @@ export async function generateMetadata({ params }: { params: { dept: string } })
 
 export async function generateStaticParams() {
   const allData = await getAllStaffImages();
-  // สร้าง params จากชื่อโฟลเดอร์ที่มีอยู่จริงใน Drive (ตัดตัวเลขข้างหน้าออกถ้ามี)
-  return allData.map((item:ITAGroup) => ({
-    dept: Object.keys(dept_en_th).find((key) => item.folder_name.includes(dept_en_th[key as keyof typeof dept_en_th])) || "general"
-  }));
+  // สร้าง params เฉพาะกลุ่มงานที่มีโฟลเดอร์อยู่จริงใน Drive
+  // (folders that match no department, e.g. ผู้บริหาร, previously produced a junk /staff/general route)
+  return allData
+    .map((item: ITAGroup) =>
+      Object.keys(dept_en_th).find((key) => item.folder_name.includes(dept_en_th[key as keyof typeof dept_en_th]))
+    )
+    .filter((dept): dept is string => Boolean(dept))
+    .map((dept) => ({ dept }));
 }
 
 export default async function StaffDeptPage({ params } : { params: { dept: string } }) {
   const { dept } = await params;
   
   const targetDeptName = dept_en_th[dept as keyof typeof dept_en_th];
-  
-  // if (!targetDeptName) redirect("/");
+  if (!targetDeptName) notFound();
 
   const allData = await getAllStaffImages();
   

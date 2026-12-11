@@ -42,9 +42,14 @@ export default function O8Page() {
           <div className="bg-white p-8 rounded-[2.5rem] border border-orange-100 shadow-sm">
             <h3 className="font-black text-gray-900 mb-4">มีข้อสงสัยเพิ่มเติม?</h3>
             <p className="text-sm text-gray-500 mb-6">สามารถส่งคำถามถึงโรงเรียนได้โดยตรงผ่านระบบออนไลน์</p>
-            <button className="w-full py-4 bg-orange-600 text-white rounded-2xl font-bold hover:bg-orange-700 transition-all shadow-lg shadow-orange-200">
-              ตั้งคำถามใหม่ ↗
-            </button>
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLScK8lEpJIA1eps9Qt-p9cEdvxsYerkS5nQcBa6_wGnDSLW9Ig/viewform"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block w-full text-center py-4 bg-orange-600 text-white rounded-2xl font-bold hover:bg-orange-700 transition-all shadow-lg shadow-orange-200"
+            >
+              ตั้งคำถามใหม่ ↗<span className="sr-only"> (เปิดแบบฟอร์มในแท็บใหม่)</span>
+            </a>
           </div>
           
           <div className="bg-stone-900 p-8 rounded-[2.5rem] text-white">

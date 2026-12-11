@@ -1,7 +1,7 @@
 "use client";
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Camera } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import { ITAGroup, ITAFile } from '@/types/ita';
 import { getDisplayUrl } from '@/libs/utils';
@@ -33,16 +33,16 @@ export default function HeroCarousel({ data }: { data: ITAGroup[] }) {
       }
     };
     fetchImages();
-  }, []);
+  }, [data]);
 
-  // Auto Play ทุกๆ 5 วินาที
+  // Auto Play ทุกๆ 5 วินาที (timer restarts after manual navigation)
   useEffect(() => {
     if (images.length === 0) return;
     const timer = setInterval(() => {
-      nextSlide();
+      setCurrentIndex((prev) => (prev + 1) % images.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, [currentIndex, images]);
+  }, [currentIndex, images.length]);
 
   const nextSlide = () => setCurrentIndex((prev) => (prev + 1) % images.length);
   const prevSlide = () => setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);

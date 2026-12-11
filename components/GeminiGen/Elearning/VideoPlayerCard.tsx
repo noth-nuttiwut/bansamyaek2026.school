@@ -1,26 +1,25 @@
-
 "use client";
-import React, { useState } from 'react';
-import { Play, ChevronRight, BookOpen, Clock, ArrowLeft, Info } from 'lucide-react';
-import { ElearningSubject } from '@/types/ita';
+import { useState } from 'react';
+import { Play, BookOpen, ArrowLeft, Info } from 'lucide-react';
+import { ElearningSubject, ElearningVideo } from '@/types/ita';
 import { getEmbedUrl } from '@/libs/utils';
 import Link from 'next/link';
-
-
 
 export interface subjectVideoProps {
   subjectData: ElearningSubject;
 }
 
 export default function MultiVideoPlayer({ subjectData }: subjectVideoProps) {
+  // Hooks must run unconditionally, before any early return.
+  // State สำหรับเก็บวิดีโอที่กำลังเล่นอยู่ (เริ่มต้นที่วิดีโอแรก)
+  const [currentVideo, setCurrentVideo] = useState<ElearningVideo | undefined>(subjectData?.videos[0]);
 
   if (!subjectData) return <div className="p-20 text-center">ไม่พบวิชาที่ต้องการ</div>;
-  
-  // State สำหรับเก็บวิดีโอที่กำลังเล่นอยู่ (เริ่มต้นที่วิดีโอแรก)
-  const [currentVideo, setCurrentVideo] = useState<ElearningSubject['videos'][0]>(subjectData?.videos[0]);
-  
   if (!currentVideo) return <div className="p-20 text-center">ไม่พบวิดีโอที่ต้องการ</div>;
-  
+
+  // Lesson number comes from the list position (video ids are strings, so `id + 1` concatenated).
+  const lessonNumber = subjectData.videos.findIndex((video) => video.id === currentVideo.id) + 1;
+
   return (
     <main className="min-h-screen bg-slate-50 flex flex-col">
       {/* 🔝 Top Navigation Bar */}
@@ -66,7 +65,7 @@ export default function MultiVideoPlayer({ subjectData }: subjectVideoProps) {
                   </h1>
                   <div className="flex items-center gap-4 mt-3 text-slate-500 text-sm font-medium">
                     <span className="flex items-center gap-1.5"><BookOpen size={16} className="text-orange-500" /> {subjectData.subject}</span>
-                    <span className="flex items-center gap-1.5"><Info size={16} className="text-orange-500" /> บทเรียนที่ {currentVideo.id + 1}</span>
+                    <span className="flex items-center gap-1.5"><Info size={16} className="text-orange-500" /> บทเรียนที่ {lessonNumber}</span>
                   </div>
                 </div>
               </div>

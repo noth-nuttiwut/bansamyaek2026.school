@@ -26,15 +26,17 @@ const NewHeroComponent = () => {
              
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link href="/ita/O7">
-              <button className="px-8 py-3 bg-white hover:bg-amber-50 text-orange-700 rounded-xl font-medium transition-all shadow-xl shadow-amber-900/25 flex items-center gap-2">
-                อ่านข่าวประชาสัมพันธ์ <ArrowRight size={18} />
-              </button>
+            <Link
+              href="/ita/O7"
+              className="px-8 py-3 bg-white hover:bg-amber-50 text-orange-700 rounded-xl font-medium transition-all shadow-xl shadow-amber-900/25 flex items-center gap-2"
+            >
+              อ่านข่าวประชาสัมพันธ์ <ArrowRight size={18} aria-hidden="true" />
             </Link>
-            <Link href="/about">
-              <button className="px-8 py-3 bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-md rounded-xl font-medium transition-all">
-                เกี่ยวกับเรา
-              </button>
+            <Link
+              href="/about"
+              className="px-8 py-3 bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-md rounded-xl font-medium transition-all"
+            >
+              เกี่ยวกับเรา
             </Link>
           </div>
         </div>
