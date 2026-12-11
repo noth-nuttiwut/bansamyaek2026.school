@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/siteConfig';
 import { sectionItems, STAFF_DEPARTMENTS } from '@/lib/constants';
+import { getAlbums, albumPath } from '@/lib/gallery';
 import { getELearningData } from '@/lib/googleDrive';
-import { languageAlternates } from '@/lib/i18n';
+import { languageAlternates, localizePath } from '@/lib/i18n';
 
 // Regenerate with the same cadence as the Drive-backed pages.
 export const revalidate = 600;
@@ -15,17 +16,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const alternates = (path: string) => ({
     languages: Object.fromEntries(Object.entries(languageAlternates(path)).map(([k, v]) => [k, url(v)])),
   });
-  const translatedPages: MetadataRoute.Sitemap = ['th', 'en'].map((lang) => ({
-    url: url(lang === 'th' ? '/' : '/en'),
-    changeFrequency: 'weekly',
-    priority: 1,
-    alternates: alternates('/'),
-  }));
+  const bothLanguages = (path: string, changeFrequency: 'weekly' | 'monthly', priority: number): MetadataRoute.Sitemap =>
+    (['th', 'en'] as const).map((lang) => ({
+      url: url(localizePath(lang, path)),
+      changeFrequency,
+      priority,
+      alternates: alternates(path),
+    }));
+
+  const albums = await getAlbums();
+  const translatedPages: MetadataRoute.Sitemap = [
+    ...bothLanguages('/', 'weekly', 1),
+    ...bothLanguages('/gallery', 'weekly', 0.6),
+    ...albums.flatMap((album) => bothLanguages(albumPath(album.name), 'monthly', 0.5)),
+  ];
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: url('/about'), changeFrequency: 'yearly', priority: 0.7 },
     { url: url('/ita'), changeFrequency: 'monthly', priority: 0.9 },
-    { url: url('/gallery'), changeFrequency: 'weekly', priority: 0.6 },
     { url: url('/staff-gallery'), changeFrequency: 'yearly', priority: 0.5 },
     { url: url('/staff'), changeFrequency: 'yearly', priority: 0.5 },
     { url: url('/e-learning'), changeFrequency: 'monthly', priority: 0.6 },

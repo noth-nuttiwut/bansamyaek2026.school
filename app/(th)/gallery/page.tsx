@@ -4,5 +4,5 @@ import View, { metadata } from '@/views/gallery';
 export const generateMetadata = () => metadata('th');
 
 export default function Page() {
-  return <View />;
+  return <View lang="th" />;
 }

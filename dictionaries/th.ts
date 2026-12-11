@@ -21,6 +21,7 @@ const th = {
     newTab: '(เปิดในแท็บใหม่)',
     loading: 'กำลังโหลด…',
     viewAll: 'ดูทั้งหมด',
+    breadcrumb: 'เส้นทาง',
   },
   header: {
     navLabel: 'เมนูหลัก',
@@ -65,6 +66,28 @@ const th = {
     text: 'หน้าที่คุณค้นหาอาจถูกย้าย เปลี่ยนชื่อ หรือไม่มีอยู่ในเว็บไซต์โรงเรียนบ้านสามแยก',
     home: 'กลับหน้าแรก',
     ita: 'ข้อมูล ITA',
+  },
+  gallery: {
+    /** Kept from the previous gallery page. */
+    title: 'ภาพกิจกรรมโรงเรียน',
+    intro: 'บันทึกความทรงจำและกิจกรรมต่าง ๆ ของชาวบ้านสามแยก',
+    description: 'ประมวลภาพกิจกรรมของโรงเรียนบ้านสามแยก อำเภอเกาะจันทร์ จังหวัดชลบุรี',
+    albumDescription: (album: string, count: number) => `ภาพกิจกรรม ${album} ของโรงเรียนบ้านสามแยก จำนวน ${count} ภาพ`,
+    stats: (albums: number, photos: number) => `${albums} อัลบั้ม · ${photos} ภาพ`,
+    albumsTitle: 'อัลบั้มภาพ',
+    photoCount: (count: number) => `${count} ภาพ`,
+    photoAlt: (album: string, n: number, total: number) => `${album} ภาพที่ ${n} จาก ${total}`,
+    albumNav: 'อัลบั้มภาพกิจกรรม',
+    allAlbums: 'อัลบั้มทั้งหมด',
+    empty: 'ยังไม่มีภาพกิจกรรมในขณะนี้',
+    lightbox: {
+      close: 'ปิดภาพขยาย',
+      prev: 'ภาพก่อนหน้า',
+      next: 'ภาพถัดไป',
+      photo: 'ภาพที่',
+      of: 'จาก',
+      hint: 'ปัดซ้ายหรือขวาเพื่อเปลี่ยนภาพ',
+    },
   },
   home: {
     hero: {

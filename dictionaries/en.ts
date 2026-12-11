@@ -24,6 +24,7 @@ const en: Dictionary = {
     newTab: '(opens in a new tab)',
     loading: 'Loading…',
     viewAll: 'View all',
+    breadcrumb: 'Breadcrumb',
   },
   header: {
     navLabel: 'Main menu',
@@ -67,6 +68,27 @@ const en: Dictionary = {
     text: 'The page you are looking for may have been moved, renamed or does not exist on the Bansamyaek School website.',
     home: 'Back to home',
     ita: 'ITA information',
+  },
+  gallery: {
+    title: 'School activity gallery',
+    intro: 'Moments and activities from the Bansamyaek School community.',
+    description: 'Photos of activities at Bansamyaek School, Ko Chan District, Chon Buri. Album names are in Thai.',
+    albumDescription: (album: string, count: number) => `${count} photos from the Bansamyaek School album “${album}”.`,
+    stats: (albums: number, photos: number) => `${albums} albums · ${photos} photos`,
+    albumsTitle: 'Albums',
+    photoCount: (count: number) => `${count} photos`,
+    photoAlt: (album: string, n: number, total: number) => `${album}, photo ${n} of ${total}`,
+    albumNav: 'Gallery albums',
+    allAlbums: 'All albums',
+    empty: 'There are no activity photos yet.',
+    lightbox: {
+      close: 'Close photo',
+      prev: 'Previous photo',
+      next: 'Next photo',
+      photo: 'Photo',
+      of: 'of',
+      hint: 'Swipe left or right to change photos',
+    },
   },
   home: {
     hero: {
