@@ -90,6 +90,12 @@
   --color-focus: var(--focus);
   --color-on-inverse: var(--on-inverse);
   --color-on-inverse-muted: var(--on-inverse-muted);
+
+  /* Current ITA section accent. An element picks its section with sectionStyle(n) (components/ita/itaSections.ts). */
+  --color-sec: var(--sec-solid);
+  --color-sec-on: var(--sec-on);
+  --color-sec-soft: var(--sec-soft);
+  --color-sec-text: var(--sec-text);
 }
 
 :root {
@@ -119,6 +125,23 @@
   --focus: #d0399c;
   --on-inverse: #e5edff;
   --on-inverse-muted: #c8d9fe;
+
+  /* Default section accent (section 1); overridden per element by sectionStyle(). */
+  --sec-solid: var(--sec-1-solid); --sec-on: var(--sec-1-on); --sec-soft: var(--sec-1-soft); --sec-text: var(--sec-1-text);
+
+  /* ITA section accents (generated: scripts/design-tokens/ita-sections.mjs) */
+  --sec-1-solid:#4b70c6; --sec-1-on:#ffffff; --sec-1-soft:#eef4fe; --sec-1-text:#4365b3;
+  --sec-2-solid:#7c60bd; --sec-2-on:#ffffff; --sec-2-soft:#f4f1fe; --sec-2-text:#6f57ab;
+  --sec-3-solid:#9c54a1; --sec-3-on:#ffffff; --sec-3-soft:#fdeefd; --sec-3-text:#8d4b92;
+  --sec-4-solid:#b14c79; --sec-4-on:#ffffff; --sec-4-soft:#ffeef4; --sec-4-text:#a0446d;
+  --sec-5-solid:#b84d49; --sec-5-on:#ffffff; --sec-5-soft:#ffefee; --sec-5-text:#a74541;
+  --sec-6-solid:#b05a02; --sec-6-on:#ffffff; --sec-6-soft:#fef0e8; --sec-6-text:#9f5102;
+  --sec-7-solid:#936e03; --sec-7-on:#ffffff; --sec-7-soft:#fbf3e1; --sec-7-text:#856302;
+  --sec-8-solid:#737c03; --sec-8-on:#ffffff; --sec-8-soft:#f2f6e3; --sec-8-text:#677005;
+  --sec-9-solid:#32873a; --sec-9-on:#ffffff; --sec-9-soft:#eaf8e9; --sec-9-text:#2e7c35;
+  --sec-10-solid:#03866f; --sec-10-on:#ffffff; --sec-10-soft:#e3f9f2; --sec-10-text:#007b66;
+  --sec-11-solid:#04828d; --sec-11-on:#ffffff; --sec-11-soft:#e1f9fb; --sec-11-text:#047781;
+  --sec-12-solid:#037eaf; --sec-12-on:#ffffff; --sec-12-soft:#e8f6ff; --sec-12-text:#01729f;
 }
 
 [data-theme="dark"] {
@@ -148,6 +171,20 @@
   --focus: #e96ab7;
   --on-inverse: #e5edff;
   --on-inverse-muted: #c8d9fe;
+
+  /* ITA section accents (generated: scripts/design-tokens/ita-sections.mjs) */
+  --sec-1-solid:#86a9f7; --sec-1-on:#0d1528; --sec-1-soft:#24304a; --sec-1-text:#9ebdff;
+  --sec-2-solid:#b09bee; --sec-2-on:#171226; --sec-2-soft:#322b47; --sec-2-text:#c2b1f8;
+  --sec-3-solid:#d190d4; --sec-3-on:#1f0f20; --sec-3-soft:#3d273e; --sec-3-text:#dfa8e1;
+  --sec-4-solid:#e68aaf; --sec-4-on:#240e17; --sec-4-soft:#442532; --sec-4-text:#f2a3c1;
+  --sec-5-solid:#ed8c84; --sec-5-on:#250e0d; --sec-5-soft:#462623; --sec-5-text:#f8a49d;
+  --sec-6-solid:#e5955d; --sec-6-on:#241104; --sec-6-soft:#442916; --sec-6-text:#f0ad7f;
+  --sec-7-solid:#cda448; --sec-7-on:#1e1400; --sec-7-soft:#3c2e0f; --sec-7-text:#dbb970;
+  --sec-8-solid:#a8b455; --sec-8-on:#161802; --sec-8-soft:#2f3314; --sec-8-text:#bbc679;
+  --sec-9-solid:#78bf7b; --sec-9-on:#091b0a; --sec-9-soft:#1f3720; --sec-9-text:#95cf96;
+  --sec-10-solid:#42c3a6; --sec-10-on:#001b15; --sec-10-soft:#0d382f; --sec-10-text:#71d3ba;
+  --sec-11-solid:#26c0cf; --sec-11-on:#001a1d; --sec-11-soft:#05373c; --sec-11-text:#65d0dc;
+  --sec-12-solid:#53b6eb; --sec-12-on:#011925; --sec-12-soft:#133446; --sec-12-text:#7ac8f5;
 }
 
 @layer base {
@@ -164,6 +201,11 @@
   h5,
   h6 {
     font-family: var(--font-heading);
+  }
+
+  /* Keep the page behind a full-screen <dialog> (e.g. the ITA document viewer) from scrolling. */
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
