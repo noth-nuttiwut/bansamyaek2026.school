@@ -3,9 +3,9 @@ import type { Metadata } from 'next'
 import type { Viewport } from 'next'
 import { IBM_Plex_Sans_Thai, Sarabun } from 'next/font/google'
 
-import Header from '@/components/GeminiGen/Header'
-import Footer from '@/components/GeminiGen/Footer'
-import { SITE_CONFIG, SITE_URL } from '@/libs/siteConfig'
+import Header from '@/components/layout/Header'
+import Footer from '@/components/layout/Footer'
+import { SITE_CONFIG, SITE_URL } from '@/lib/siteConfig'
 
 // Body text. Latin subset included so English text does not fall back to a system font.
 const sarabun = Sarabun({

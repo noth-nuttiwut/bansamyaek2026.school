@@ -2,8 +2,8 @@
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { ImageIcon, FolderOpen, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import Image from 'next/image';
-import { getDisplayUrl } from '@/libs/utils';
-import ImageCard from '@/components/GeminiGen/ImageCard';
+import { getDisplayUrl } from '@/lib/utils';
+import ImageCard from '@/components/gallery/ImageCard';
 import type { ITAFile, ITAGroup } from '@/types/ita';
 
 interface GalleryProps {

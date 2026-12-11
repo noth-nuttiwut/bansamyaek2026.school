@@ -1,7 +1,6 @@
-// components/DepartmentStaff.tsx
 import { User, ShieldCheck, Users } from 'lucide-react';
-import { getAllStaffImages } from '@/libs/getGoogleDriveData';
-import { pageMetadata } from '@/libs/seo';
+import { getAllStaffImages } from '@/lib/googleDrive';
+import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'บุคลากรแยกตามกลุ่มงาน',

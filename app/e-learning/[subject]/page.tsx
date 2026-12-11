@@ -1,8 +1,8 @@
 
-import { getELearningData } from "@/libs/getGoogleDriveData";
-import MultiVideoPlayer from "@/components/GeminiGen/Elearning/VideoPlayerCard";
+import { getELearningData } from "@/lib/googleDrive";
+import MultiVideoPlayer from "@/components/e-learning/VideoPlayerCard";
 import { Metadata } from 'next';
-import { pageMetadata } from '@/libs/seo';
+import { pageMetadata } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ subject: string }> }): Promise<Metadata> {
   const { subject } = await params;

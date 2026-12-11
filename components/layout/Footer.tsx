@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Facebook, Mail, MapPin, Phone, Youtube } from 'lucide-react';
-import { SITE_CONFIG } from '@/libs/siteConfig';
+import { SITE_CONFIG } from '@/lib/siteConfig';
 
 const linkStyle = 'underline-offset-4 transition-colors hover:text-white hover:underline';
 const external = { target: '_blank', rel: 'noopener noreferrer' } as const;

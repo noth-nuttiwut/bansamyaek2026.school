@@ -1,7 +1,7 @@
 
-import { getGalleryUrls } from '@/libs/getGoogleDriveData';
-import GalleryViewer from '@/components/GeminiGen/GalleryPage/GalleryViewer';
-import { pageMetadata } from '@/libs/seo';
+import { getGalleryUrls } from '@/lib/googleDrive';
+import GalleryViewer from '@/components/gallery/GalleryViewer';
+import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'ภาพกิจกรรม',

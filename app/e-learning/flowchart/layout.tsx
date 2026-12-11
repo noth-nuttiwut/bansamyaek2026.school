@@ -1,4 +1,4 @@
-import { pageMetadata } from '@/libs/seo';
+import { pageMetadata } from '@/lib/seo';
 
 // The page itself is a Client Component (Ruffle player), so its metadata lives here.
 export const metadata = pageMetadata({

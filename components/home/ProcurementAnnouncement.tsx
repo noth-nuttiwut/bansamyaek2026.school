@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { ExternalLink, FileText } from 'lucide-react';
-import { LATEST_PROCUREMENT_ANNOUNCEMENT as announcement } from '@/libs/announcements';
+import { LATEST_PROCUREMENT_ANNOUNCEMENT as announcement } from '@/lib/announcements';
 
 // th-TH uses the Buddhist calendar by default, e.g. "9 ธันวาคม 2569".
 const thaiDateFormatter = new Intl.DateTimeFormat('th-TH', {

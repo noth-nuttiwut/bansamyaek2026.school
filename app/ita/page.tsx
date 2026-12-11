@@ -1,6 +1,6 @@
-import { getItaData } from '@/libs/getGoogleDriveData';
-import ItaSearchFilter from '@/components/GeminiGen/Ita/GetItaSearchFilter';
-import { pageMetadata } from '@/libs/seo';
+import { getItaData } from '@/lib/googleDrive';
+import ItaSearchFilter from '@/components/ita/ItaSearchFilter';
+import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'ITA แบบตรวจการเปิดเผยข้อมูลสาธารณะ (OIT)',

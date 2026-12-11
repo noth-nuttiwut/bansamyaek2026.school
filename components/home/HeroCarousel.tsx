@@ -4,8 +4,8 @@ import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import Image from 'next/image';
 import { ITAGroup, ITAFile } from '@/types/ita';
-import { getDisplayUrl } from '@/libs/utils';
-import { useCarouselAutoplay } from '@/components/GeminiGen/Homepage/useCarouselAutoplay';
+import { getDisplayUrl } from '@/lib/utils';
+import { useCarouselAutoplay } from '@/hooks/useCarouselAutoplay';
 
 
 export default function HeroCarousel({ data }: { data: ITAGroup[] }) {

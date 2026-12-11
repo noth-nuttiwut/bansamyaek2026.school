@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { ArrowRight, BarChart3, BookOpen, Wallet, Zap } from 'lucide-react';
-import { SITE_CONFIG } from '@/libs/siteConfig';
-import { itaMetadata } from '@/libs/seo';
-import ItaPageHeader from '@/components/ui/ItaPageHeader';
+import { SITE_CONFIG } from '@/lib/siteConfig';
+import { itaMetadata } from '@/lib/seo';
+import ItaPageHeader from '@/components/ita/ItaPageHeader';
 
 export const metadata = itaMetadata('O18');
 

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
-import { SITE_URL } from '@/libs/siteConfig';
-import { sectionItems, STAFF_DEPARTMENTS } from '@/libs/constants';
-import { getELearningData } from '@/libs/getGoogleDriveData';
+import { SITE_URL } from '@/lib/siteConfig';
+import { sectionItems, STAFF_DEPARTMENTS } from '@/lib/constants';
+import { getELearningData } from '@/lib/googleDrive';
 
 // Regenerate with the same cadence as the Drive-backed pages.
 export const revalidate = 600;

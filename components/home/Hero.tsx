@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const highlight = "text-pink-300";
 
-const NewHeroComponent = () => {
+const Hero = () => {
   return (
     <section className="relative flex min-h-[560px] items-center justify-center overflow-hidden bg-gradient-to-b from-navy-950 via-navy-900 to-navy-800 py-20">
       <div className="relative z-10 max-w-4xl px-4 text-center">
@@ -36,4 +36,4 @@ const NewHeroComponent = () => {
   );
 };
 
-export default NewHeroComponent;
+export default Hero;

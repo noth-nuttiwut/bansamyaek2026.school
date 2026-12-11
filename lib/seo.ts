@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getItaTitle } from '@/libs/constants';
+import { getItaTitle } from '@/lib/constants';
 
 export const SITE_TITLE = 'โรงเรียนบ้านสามแยก อำเภอเกาะจันทร์';
 

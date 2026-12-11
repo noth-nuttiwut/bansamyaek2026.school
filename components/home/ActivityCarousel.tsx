@@ -1,6 +1,6 @@
-  import HeroCarousel from '@/components/GeminiGen/Homepage/HeroCarousel';
+  import HeroCarousel from '@/components/home/HeroCarousel';
   import { ITAGroup } from '@/types/ita';
-  import { getGalleryUrls } from '@/libs/getGoogleDriveData';
+  import { getGalleryUrls } from '@/lib/googleDrive';
   
   export default async function ActivityCarousel() {
     const data: ITAGroup[] = await getGalleryUrls();

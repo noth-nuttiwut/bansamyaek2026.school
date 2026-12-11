@@ -1,8 +1,8 @@
 import Image from 'next/image';
-import { getBoardImage } from "@/libs/getGoogleDriveData";
+import { getBoardImage } from "@/lib/googleDrive";
 import { ImageInfo } from "@/types/ita";
-import { getDisplayUrl } from "@/libs/utils";
-import { pageMetadata } from '@/libs/seo';
+import { getDisplayUrl } from "@/lib/utils";
+import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'ทำเนียบบุคลากร',

@@ -1,6 +1,6 @@
 import Image from 'next/image';
-import { getAllStaffImages } from '@/libs/getGoogleDriveData';
-import { getDisplayUrl, cleanFileName } from '@/libs/utils';
+import { getAllStaffImages } from '@/lib/googleDrive';
+import { getDisplayUrl, cleanFileName } from '@/lib/utils';
 
 export default async function Director() {
   const allData = await getAllStaffImages();

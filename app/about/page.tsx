@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { FileText, Target, Eye, Award } from 'lucide-react';
 import Logo from '@/public/logo.png';
-import { pageMetadata } from '@/libs/seo';
+import { pageMetadata } from '@/lib/seo';
 import { buttonStyles } from '@/components/ui/buttonStyles';
 
 export const metadata = pageMetadata({

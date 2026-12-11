@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from 'react';
-import { cleanFileName } from '@/libs/utils';
+import { cleanFileName } from '@/lib/utils';
 import type { ITAFile, ITAGroup } from '@/types/ita';
 
 const toPreviewUrl = (url: string) => url.replace('/view', '/preview');

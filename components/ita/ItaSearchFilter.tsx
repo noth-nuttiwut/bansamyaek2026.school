@@ -1,7 +1,7 @@
 "use client";
 import { useState, useMemo } from 'react';
-import ItaCard from '@/components/GeminiGen/Ita/ItaCard';
-import { ITA_SECTIONS, sectionItems, getItaTitle } from '@/libs/constants';
+import ItaCard from '@/components/ita/ItaCard';
+import { ITA_SECTIONS, sectionItems, getItaTitle } from '@/lib/constants';
 import type { ITAGroup } from '@/types/ita';
 
 export default function ItaSearchFilter({ data }: { data: ITAGroup[] }) {

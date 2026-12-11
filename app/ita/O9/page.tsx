@@ -1,7 +1,7 @@
 import { ArrowRight, Facebook, Youtube } from 'lucide-react';
-import { SITE_CONFIG } from '@/libs/siteConfig';
-import { itaMetadata } from '@/libs/seo';
-import ItaPageHeader from '@/components/ui/ItaPageHeader';
+import { SITE_CONFIG } from '@/lib/siteConfig';
+import { itaMetadata } from '@/lib/seo';
+import ItaPageHeader from '@/components/ita/ItaPageHeader';
 
 export const metadata = itaMetadata('O9');
 

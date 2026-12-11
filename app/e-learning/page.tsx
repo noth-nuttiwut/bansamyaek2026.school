@@ -1,7 +1,7 @@
 import { Book, Video, ChevronRight } from 'lucide-react';
-import { getELearningData } from '@/libs/getGoogleDriveData';
+import { getELearningData } from '@/lib/googleDrive';
 import Link from 'next/link';
-import { pageMetadata } from '@/libs/seo';
+import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'คลังบทเรียนออนไลน์',

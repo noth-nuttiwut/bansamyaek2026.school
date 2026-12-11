@@ -2,12 +2,12 @@ import { ShieldCheck, ArrowLeft, Users } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound, redirect } from 'next/navigation';
-import { getAllStaffImages } from '@/libs/getGoogleDriveData';
-import { getDisplayUrl, cleanFileName } from '@/libs/utils';
+import { getAllStaffImages } from '@/lib/googleDrive';
+import { getDisplayUrl, cleanFileName } from '@/lib/utils';
 import { ITAGroup } from '@/types/ita';
 import { Metadata } from 'next';
-import { pageMetadata } from '@/libs/seo';
-import { STAFF_DEPARTMENTS } from '@/libs/constants';
+import { pageMetadata } from '@/lib/seo';
+import { STAFF_DEPARTMENTS } from '@/lib/constants';
 
 const dept_en_th = STAFF_DEPARTMENTS;
 

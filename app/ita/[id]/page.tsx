@@ -1,10 +1,10 @@
-import { getItaData } from '@/libs/getGoogleDriveData';
-import { getItaTitle } from '@/libs/constants';
+import { getItaData } from '@/lib/googleDrive';
+import { getItaTitle } from '@/lib/constants';
 import { notFound } from 'next/navigation';
-import ItaDetailContent from '@/components/GeminiGen/Ita/ItaDetailContent';
+import ItaDetailContent from '@/components/ita/ItaDetailContent';
 import type { Metadata } from 'next';
-import { itaMetadata } from '@/libs/seo';
-import ItaPageHeader from '@/components/ui/ItaPageHeader';
+import { itaMetadata } from '@/lib/seo';
+import ItaPageHeader from '@/components/ita/ItaPageHeader';
 
 // 1. กำหนดการสร้างหน้า Static ไว้ล่วงหน้า (SSG)
 export async function generateStaticParams() {

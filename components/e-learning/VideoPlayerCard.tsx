@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Play, BookOpen, ArrowLeft, Info } from 'lucide-react';
 import { ElearningSubject, ElearningVideo } from '@/types/ita';
-import { getEmbedUrl } from '@/libs/utils';
+import { getEmbedUrl } from '@/lib/utils';
 import Link from 'next/link';
 
 export interface subjectVideoProps {

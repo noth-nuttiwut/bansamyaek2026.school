@@ -1,5 +1,5 @@
 import { MapPin } from 'lucide-react';
-import { SITE_CONFIG } from '@/libs/siteConfig';
+import { SITE_CONFIG } from '@/lib/siteConfig';
 
 export default function Location() {
   return (

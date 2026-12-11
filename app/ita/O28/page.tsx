@@ -1,6 +1,6 @@
 import { ShieldCheck } from 'lucide-react';
-import { itaMetadata } from '@/libs/seo';
-import ItaPageHeader from '@/components/ui/ItaPageHeader';
+import { itaMetadata } from '@/lib/seo';
+import ItaPageHeader from '@/components/ita/ItaPageHeader';
 
 export const metadata = itaMetadata('O28');
 

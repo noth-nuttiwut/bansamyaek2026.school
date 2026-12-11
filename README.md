@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bansamyaek School website
 
-## Getting Started
+Website of โรงเรียนบ้านสามแยก (Bansamyaek School), อ.เกาะจันทร์ จ.ชลบุรี, สพป.ชลบุรี เขต 2.
+Next.js 16 (App Router) + React 19 + Tailwind CSS v4, deployed on Vercel. Most content (ITA/OIT documents,
+gallery, staff, e-learning) is published by staff in Google Drive folders and read through Google Apps Script
+JSON endpoints (`lib/googleDrive.ts`).
 
-First, run the development server:
+## Scripts
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server on http://localhost:3000 |
+| `npm run build` / `npm start` | Production build / server |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | Generate route types and run `tsc --noEmit` |
+| `node scripts/design-tokens/themes.mjs` | Print light/dark theme tokens and check WCAG contrast |
+
+CI (`.github/workflows/ci.yml`) runs lint, typecheck, build and `npm audit` on pushes and pull requests to `main`.
+
+## Project structure
+
+```
+app/                  Routes (App Router). URLs are public: do not rename route folders without redirects.
+components/
+  layout/             Header, Footer (every page)
+  home/               Homepage sections
+  ita/                ITA/OIT list, cards, document viewer, page header
+  gallery/            Activity photo gallery and lightbox
+  e-learning/         Lesson video player
+  ui/                 Generic building blocks (ThemeToggle, buttonStyles)
+hooks/                Client hooks (carousel autoplay, reduced motion)
+lib/                  Data fetching, site config, SEO helpers, constants, utilities
+types/                Shared TypeScript types
+public/               Static files served as-is. Files in public/flash-player/ are loaded by the Flash
+                      lesson by their exact (Thai) names: do not rename them.
+scripts/design-tokens Palette generator and contrast checks for the design system
+docs/                 Audit reports, design system, changelog
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Design system
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Navy blue + pink school colors, light and dark themes, IBM Plex Sans Thai (headings) and Sarabun (body).
+See [docs/design/DESIGN_SYSTEM.md](docs/design/DESIGN_SYSTEM.md). Use the semantic token classes
+(`bg-surface`, `text-fg`, `text-heading`, `bg-primary text-primary-fg`, `border-border`, …) rather than raw
+palette colors so that pages keep working in dark mode.

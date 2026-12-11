@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight, Calendar, Pause, Play } from 'lucide-react';
-import { useCarouselAutoplay } from '@/components/GeminiGen/Homepage/useCarouselAutoplay';
+import { useCarouselAutoplay } from '@/hooks/useCarouselAutoplay';
 
 export interface AwardsHeroProps {
   images: { src: string; alt: string; title: string; date: string }[];

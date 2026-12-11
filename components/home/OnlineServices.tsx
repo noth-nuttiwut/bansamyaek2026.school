@@ -1,6 +1,6 @@
 import { Facebook, Camera, Newspaper, BookOpen, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
-import { SITE_CONFIG } from '@/libs/siteConfig';
+import { SITE_CONFIG } from '@/lib/siteConfig';
 
 const services = [
   { title: "FB: bansamyaek", desc: "ติดตามข่าวสารผ่าน Facebook", Icon: Facebook, link: SITE_CONFIG.social.facebook },
@@ -9,7 +9,7 @@ const services = [
   { title: "E-service", desc: "ห้องเรียนออนไลน์", Icon: BookOpen, link: "/e-learning" },
 ];
 
-const QuickServices = () => {
+const OnlineServices = () => {
   return (
     <section className="bg-surface-sunken py-20">
       <div className="mx-auto max-w-7xl px-5 text-center md:px-8">
@@ -49,4 +49,4 @@ const QuickServices = () => {
   );
 };
 
-export default QuickServices;
+export default OnlineServices;

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, type Dispatch, type FocusEvent, type SetStateAction } from 'react';
-import { usePrefersReducedMotion } from '@/libs/usePrefersReducedMotion';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 /**
  * Accessible autoplay for carousels (WCAG 2.2.2 Pause, Stop, Hide):
