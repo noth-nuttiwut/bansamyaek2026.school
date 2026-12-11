@@ -1,4 +1,5 @@
 import type { ElearningSubject, ElearningVideo, ImageInfo, ITAFile, ITAGroup } from '@/types/ita';
+import { HAND_BUILT_ITA_ITEMS } from '@/lib/constants';
 
 /**
  * Content is published by school staff into Google Drive folders. Each Google Apps Script
@@ -131,18 +132,13 @@ export async function getGalleryUrls(): Promise<ITAGroup[]> {
   return parseList(await fetchJsonArray(SCRIPT_URLS.gallery, 'gallery'), toITAGroup).sort(byOCode);
 }
 
-/**
- * Items with hand-built pages under app/ita/<code>/ (no Drive folder). They are added to the
- * list so they appear on /ita.
- */
-const HAND_BUILT_ITA_ITEMS = ['O5', 'O8', 'O9', 'O18', 'O28'];
-
 export async function getItaData(): Promise<ITAGroup[]> {
   const items = await fetchJsonArray(SCRIPT_URLS.ita, 'ITA data');
   // A failed (or empty) response yields an empty list rather than only the placeholders below.
   if (items.length === 0) return [];
 
   const groups = parseList(items, toITAGroup);
+  // Hand-built pages (no Drive folder) are added so they appear on /ita.
   for (const code of HAND_BUILT_ITA_ITEMS) {
     groups.push({ folder_name: code, files: [] });
   }

@@ -6,52 +6,32 @@ import type { Metadata } from 'next';
 import { itaMetadata } from '@/lib/seo';
 import ItaPageHeader from '@/components/ita/ItaPageHeader';
 
-// 1. กำหนดการสร้างหน้า Static ไว้ล่วงหน้า (SSG)
+// Pre-render one page per ITA folder from the Drive data.
 export async function generateStaticParams() {
   const data = await getItaData();
-  return data.map((item) => ({
-    id: item.folder_name,
-  }));
+  return data.map((item) => ({ id: item.folder_name }));
 }
 
-
-// ฟังก์ชันสำหรับสร้าง Metadata ตามรหัส O
-// Title no longer repeats the school name (the root title template appends it);
-// the OG image now points at /ITABanner/B-Ox.jpg (was an unresolvable "@/public/..." string).
+// The root title template appends the school name; the OG image is /ITABanner/B-<code>.jpg.
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   return itaMetadata(id);
 }
 
-
-export default async function ItaDetailPage({ params }: { params: { id: string } }) {
-
+export default async function ItaDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-
-      
-  const allData = await getItaData();
-  
-  // ค้นหาข้อมูลกลุ่มที่ตรงกับรหัส Ox
-  const group = allData.find((item) => item.folder_name === id);
-  
-
-  if (!group) {
-    notFound();
-  }
-
-  const title = getItaTitle(id);
+  const group = (await getItaData()).find((item) => item.folder_name === id);
+  if (!group) notFound();
 
   return (
     <div className="min-h-[80vh] bg-surface pb-16">
-      <div className="max-w-5xl mx-auto px-5 md:px-8 mt-12">
-        {/* ส่วน Header ของเนื้อหา */}
-        <ItaPageHeader code={id} title={title} />
-
-        
-        
+      <div className="mx-auto mt-10 max-w-7xl px-5 md:px-8">
+        <ItaPageHeader
+          code={id}
+          title={getItaTitle(id)}
+          meta={group.files.length > 0 ? `${group.files.length} ไฟล์` : undefined}
+        />
         <ItaDetailContent group={group} />
-        
-
       </div>
     </div>
   );

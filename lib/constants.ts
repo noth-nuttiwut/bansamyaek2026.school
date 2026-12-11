@@ -275,3 +275,20 @@ export const STAFF_DEPARTMENTS = {
   "personnel-administration": "งานบุคลากร",
   "general-administration": "งานบริหารทั่วไป",
 } as const;
+
+/** ITA items with hand-built pages under app/ita/<code>/ instead of a Drive folder. */
+export const HAND_BUILT_ITA_ITEMS = ['O5', 'O8', 'O9', 'O18', 'O28'];
+
+export interface ItaSectionInfo {
+  /** 1–12, also selects the section accent color. */
+  number: number;
+  title: string;
+  range: string;
+}
+
+/** The ITA section (หมวด) an O-code belongs to. */
+export const getItaSection = (code: string): ItaSectionInfo | undefined => {
+  const key = Object.keys(sectionItems).find((k) => sectionItems[k].some((item) => item.code === code));
+  if (!key || !ITA_SECTIONS[key]) return undefined;
+  return { number: Number(key.replace('section', '')), ...ITA_SECTIONS[key] };
+};

@@ -1,5 +1,6 @@
 import { getItaData } from '@/lib/googleDrive';
 import ItaSearchFilter from '@/components/ita/ItaSearchFilter';
+import { HAND_BUILT_ITA_ITEMS, ITA_SECTIONS } from '@/lib/constants';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -10,18 +11,45 @@ export const metadata = pageMetadata({
 
 export default async function ItaPage() {
   const data = await getItaData();
+  const itemCount = data.length;
+  const fileCount = data
+    .filter((group) => !HAND_BUILT_ITA_ITEMS.includes(group.folder_name))
+    .reduce((n, group) => n + group.files.length, 0);
 
   return (
     <div className="min-h-screen bg-surface pb-24">
-
-      <div className="max-w-7xl mx-auto px-6 py-6">
-        <header className="mb-12 text-center lg:text-left">
-          <h1 className="text-3xl lg:text-4xl font-bold text-heading mb-4">แบบตรวจการเปิดเผยข้อมูลสาธารณะ (Open Data Integrity and Transparency Assessment: OIT)</h1>
-          <div className="w-16 h-1 bg-pink-500 rounded-full mx-auto lg:mx-0"></div>
+      <div className="mx-auto max-w-7xl px-5 pt-10 md:px-8">
+        <header className="mb-6">
+          <p className="font-heading text-sm font-semibold text-accent-text">
+            ITA · การประเมินคุณธรรมและความโปร่งใสในการดำเนินงานของหน่วยงานภาครัฐ
+          </p>
+          <h1 className="mt-1 text-3xl font-bold leading-tight text-heading lg:text-4xl">
+            แบบตรวจการเปิดเผยข้อมูลสาธารณะ (OIT)
+          </h1>
+          <p className="mt-2 text-fg-muted">Open Data Integrity and Transparency Assessment · หัวข้อ O1–O43</p>
+          {itemCount > 0 && (
+            <ul className="mt-4 flex flex-wrap gap-2.5 text-sm">
+              {[
+                [Object.keys(ITA_SECTIONS).length, 'หมวด'],
+                [itemCount, 'หัวข้อ'],
+                [fileCount, 'ไฟล์เอกสาร'],
+              ].map(([value, label]) => (
+                <li key={label} className="flex items-baseline gap-1.5 rounded-lg border border-border bg-surface-raised px-3 py-1.5">
+                  <span className="font-heading text-lg font-bold text-heading">{value}</span>
+                  <span className="text-fg-muted">{label}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </header>
 
-        {/* เรียกใช้งาน Search & Filter Component */}
-        <ItaSearchFilter data={data} />
+        {itemCount > 0 ? (
+          <ItaSearchFilter data={data} />
+        ) : (
+          <p className="rounded-xl border border-border bg-surface-raised p-8 text-center text-fg-muted">
+            ไม่สามารถโหลดรายการเอกสาร ITA ได้ในขณะนี้ กรุณาลองใหม่อีกครั้งภายหลัง
+          </p>
+        )}
       </div>
     </div>
   );
