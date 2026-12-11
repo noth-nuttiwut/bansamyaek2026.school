@@ -10,12 +10,12 @@ export default function ImageCard({ src, alt, onClick }: { src: string; alt: str
       type="button"
       onClick={onClick}
       aria-label={`เปิดภาพขนาดใหญ่: ${alt}`}
-      className="group relative block w-full aspect-square bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer border border-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-500/60"
+      className="group relative block w-full aspect-square bg-surface-raised rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer border border-border focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus"
     >
       {/* --- Skeleton Loader --- */}
       {isLoading && (
-        <span aria-hidden="true" className="absolute inset-0 z-10 animate-pulse bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 flex items-center justify-center">
-            <span className="w-12 h-12 bg-slate-300 rounded-full opacity-20"></span>
+        <span aria-hidden="true" className="absolute inset-0 z-10 animate-pulse bg-surface-sunken flex items-center justify-center">
+            <span className="w-12 h-12 bg-border-strong rounded-full opacity-40"></span>
         </span>
       )}
 

@@ -1,56 +1,43 @@
-import Link from 'next/link';
+import { ArrowRight, Facebook, Youtube } from 'lucide-react';
 import { SITE_CONFIG } from '@/libs/siteConfig';
 import { itaMetadata } from '@/libs/seo';
+import ItaPageHeader from '@/components/ui/ItaPageHeader';
 
 export const metadata = itaMetadata('O9');
 
+const socialChannels = [
+  { name: 'FB บ้านสามแยก', url: SITE_CONFIG.social.facebook, Icon: Facebook, desc: 'ติดตามข่าวสารและกิจกรรมรายวัน' },
+  { name: 'YouTube', url: SITE_CONFIG.social.youtube, Icon: Youtube, desc: 'ชมวิดีโอกิจกรรมและการเรียนการสอน' },
+  { name: 'FB สพป.ชลบุรี เขต2', url: SITE_CONFIG.social.fbChon2, Icon: Facebook, desc: 'ติดตามข่าวสารและกิจกรรมรายวัน' },
+];
+
 export default function O9Page() {
-  // ไอเดียดีไซน์สำหรับ O9
-  const socialChannels = [
-    { name: 'FB บ้านสามแยก',　url: SITE_CONFIG.social.facebook, color: 'bg-[#1877F2]', icon: 'f', desc: 'ติดตามข่าวสารและกิจกรรมรายวัน' },
-    { name: 'YouTube',　url: SITE_CONFIG.social.youtube, color: 'bg-[#FF0000]', icon: 'y', desc: 'ชมวิดีโอกิจกรรมและการเรียนการสอน' },
-    { name: 'FB สพป.ชลบุรี เขต2',　url: SITE_CONFIG.social.fbChon2, color: 'bg-[#1877F2]', icon: 'f', desc: 'ติดตามข่าวสารและกิจกรรมรายวัน' },
-  ];
   return (
-    <div className="min-h-[80vh] bg-[#FDFBF7]">
-      <div className="max-w-5xl mx-auto px-6 mt-12">
-        <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-orange-100 pb-8">
-          <div>
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-orange-600 text-white rounded-xl text-sm font-black mb-4 shadow-lg shadow-orange-200">
-              O9
-            </div>
-            <h1 className="text-3xl lg:text-4xl font-black text-gray-900 leading-tight">
-              Social Network
-            </h1>
-          </div>
-          <Link href="/ita" className="text-orange-600 font-bold hover:underline flex items-center gap-2 whitespace-nowrap">
-            ❮ กลับหน้าหลัก ITA
-          </Link>
+    <div className="min-h-[80vh] bg-surface pb-16">
+      <div className="mx-auto mt-12 max-w-5xl px-5 md:px-8">
+        <ItaPageHeader code="O9" title="Social Network" />
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {socialChannels.map(({ name, url, Icon, desc }) => (
+            <a
+              key={name}
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col rounded-2xl border border-border bg-surface-raised p-8 shadow-card transition-shadow hover:shadow-raised"
+            >
+              <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                <Icon className="h-7 w-7" aria-hidden="true" />
+              </span>
+              <span className="mb-1 font-heading text-xl font-bold text-heading">{name}</span>
+              <span className="mb-6 flex-grow text-sm leading-relaxed text-fg-muted">{desc}</span>
+              <span className="inline-flex items-center gap-2 font-heading text-sm font-semibold text-brand">
+                Visit Channel <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                <span className="sr-only">(เปิดในแท็บใหม่)</span>
+              </span>
+            </a>
+          ))}
         </div>
       </div>
-      <section className="flex flex-col gap-8 justify-center items-center p-8">
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {
-            socialChannels.map( social =>
-              <div key={social.name} className="group relative bg-white p-10 rounded-[3rem] border border-stone-100 shadow-sm hover:shadow-2xl transition-all overflow-hidden">
-                <div className={`absolute top-0 right-0 w-24 h-24 ${social.color} opacity-5 rounded-bl-[5rem] group-hover:scale-150 transition-transform`}></div>
-  
-                <div className={`w-16 h-16 ${social.color} text-white rounded-2xl flex items-center justify-center text-2xl font-black mb-6 shadow-lg`}>
-                  {social.icon}
-                </div>
-  
-                <h3 className="text-2xl font-black text-gray-900 mb-1">{social.name}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed mb-8">{social.desc}</p>
-  
-                <Link href={social.url} target="_blank" className="inline-flex items-center gap-2 font-black text-xs uppercase tracking-widest text-gray-400 group-hover:text-orange-600 transition-colors">
-                  Visit Channel ➔
-                </Link>
-              </div>
-            )
-          }
-        </div>
-      </section>
     </div>
   );
 }

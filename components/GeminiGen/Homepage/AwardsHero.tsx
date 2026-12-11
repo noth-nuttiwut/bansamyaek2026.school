@@ -27,7 +27,7 @@ const AwardsHero = ({ images }: AwardsHeroProps) => {
     <section
       aria-roledescription="carousel"
       aria-label="ผลงานและรางวัล"
-      className="relative w-full h-[40vh] lg:h-[50vh] overflow-hidden bg-gradient-to-b from-orange-50 via-amber-300 via-amber-200 to-orange-50"
+      className="relative w-full h-[40vh] lg:h-[50vh] overflow-hidden bg-gradient-to-b from-navy-50 via-navy-200 to-navy-50 dark:from-navy-950 dark:via-navy-900 dark:to-navy-950"
       {...interactionHandlers}
     >
       {/* 🖼️ ภาพพื้นหลัง (Main Image) */}
@@ -63,7 +63,7 @@ const AwardsHero = ({ images }: AwardsHeroProps) => {
         <div className="absolute bottom-0 left-0 w-full z-20 p-8 lg:p-20">
           <div className="max-w-7xl mx-auto">
             <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-3 text-orange-400 font-black tracking-widest uppercase text-sm">
+              <div className="flex items-center gap-3 text-pink-300 font-bold tracking-widest uppercase text-sm">
                 <Calendar size={18} aria-hidden="true" />
                 <span>{images[currentIndex].date}</span>
               </div>
@@ -108,8 +108,8 @@ const AwardsHero = ({ images }: AwardsHeroProps) => {
                 aria-hidden="true"
                 className={`transition-all duration-500 rounded-full ${
                   index === currentIndex
-                  ? "w-12 h-3 bg-orange-500"
-                  : "w-3 h-3 bg-black/30 group-hover:bg-black/50"
+                  ? "w-12 h-3 bg-pink-500"
+                  : "w-3 h-3 bg-navy-900/30 group-hover:bg-navy-900/50 dark:bg-white/40 dark:group-hover:bg-white/60"
                 }`}
               />
             </button>

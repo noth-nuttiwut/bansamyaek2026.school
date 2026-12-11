@@ -67,20 +67,20 @@ export default function FlashPlayerPage() {
   }, []);
 
   return (
-    <div className="min-h-[80vh] bg-slate-50 pb-12">
+    <div className="min-h-[80vh] bg-surface-sunken pb-12">
       {/* ส่วนหัว */}
-      <div className="bg-white border-b border-slate-200 py-8 shadow-sm">
+      <div className="bg-surface-raised border-b border-border py-8 shadow-sm">
         <div className="max-w-5xl mx-auto px-6">
-          <Link href="/" className="inline-flex items-center gap-2 text-orange-600 font-bold text-sm mb-4">
+          <Link href="/" className="inline-flex items-center gap-2 text-brand font-bold text-sm mb-4">
             <ArrowLeft size={16} /> กลับหน้าหลัก
           </Link>
           <div className="flex items-center gap-4">
-            <div className="p-3 bg-orange-100 text-orange-600 rounded-2xl">
+            <div className="p-3 bg-brand-soft text-brand rounded-2xl">
               <Monitor size={24} />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-slate-800 font-kanit">นวัตกรรมเรื่อง FlowChart</h1>
-              <p className="text-slate-500 text-sm">{status}</p>
+              <h1 className="text-2xl font-bold text-fg">นวัตกรรมเรื่อง FlowChart</h1>
+              <p className="text-fg-muted text-sm">{status}</p>
             </div>
           </div>
         </div>
@@ -88,17 +88,17 @@ export default function FlashPlayerPage() {
 
       <div className="max-w-5xl mx-auto px-6 mt-10">
         {/* กรอบรันไฟล์ Flash */}
-        <div className="bg-white p-2 rounded-[2.5rem] shadow-2xl border border-slate-200 overflow-hidden aspect-[4/3] flex items-center justify-center relative">
-          <div ref={containerRef} className="w-full h-full rounded-[2rem] overflow-hidden bg-slate-900">
+        <div className="bg-surface-raised p-2 rounded-2xl shadow-2xl border border-border overflow-hidden aspect-[4/3] flex items-center justify-center relative">
+          <div ref={containerRef} className="w-full h-full rounded-2xl overflow-hidden bg-surface-inverse">
              {/* Ruffle Player จะถูกแทรกที่นี่ */}
           </div>
         </div>
 
-        <div className="mt-8 bg-blue-50 border border-blue-100 p-6 rounded-2xl">
-          <h3 className="font-bold text-blue-800 mb-2 flex items-center gap-2">
+        <div className="mt-8 bg-brand-soft border border-border p-6 rounded-2xl">
+          <h3 className="font-bold text-brand mb-2 flex items-center gap-2">
             💡 คำแนะนำการใช้งาน
           </h3>
-          <ul className="text-sm text-blue-700 space-y-2 list-disc list-inside font-light">
+          <ul className="text-sm text-brand space-y-2 list-disc list-inside font-light">
             <li>สื่อการสอนนี้ใช้เทคโนโลยี Ruffle เพื่อจำลองการทำงานของ Flash</li>
             <li>หากภาพไม่แสดงผล ให้ลองรีเฟรชหน้าจออีกครั้ง</li>
             <li>รองรับการใช้งานบนคอมพิวเตอร์และแท็บเล็ตได้ดีที่สุด</li>

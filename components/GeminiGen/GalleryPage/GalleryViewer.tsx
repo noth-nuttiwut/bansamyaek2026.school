@@ -72,11 +72,11 @@ export default function GalleryViewer({ folderData }: GalleryProps) {
 
   
   return (
-    <div className="min-h-screen bg-slate-50 pb-20">
+    <div className="min-h-screen bg-surface-sunken pb-20">
       {/* Header */}
-      <section className="bg-gradient-to-r from-orange-600 to-amber-600 py-16 text-center text-white">
-        <h1 className="text-4xl font-bold mb-4 font-kanit">ภาพกิจกรรมโรงเรียน</h1>
-        <p className="text-orange-50 opacity-90">บันทึกความทรงจำและกิจกรรมต่างๆ ของชาวบ้านสามแยก</p>
+      <section className="bg-gradient-to-b from-navy-950 to-navy-800 py-16 text-center text-white">
+        <h1 className="text-4xl font-bold mb-4">ภาพกิจกรรมโรงเรียน</h1>
+        <p className="text-navy-100">บันทึกความทรงจำและกิจกรรมต่างๆ ของชาวบ้านสามแยก</p>
       </section>
   
       <div className="max-w-7xl mx-auto px-6 -mt-8">
@@ -90,8 +90,8 @@ export default function GalleryViewer({ folderData }: GalleryProps) {
               aria-pressed={activeFolder === folder.folder_name}
               className={`px-6 py-3 rounded-full font-semibold transition-all shadow-sm flex items-center gap-2 ${
                 activeFolder === folder.folder_name
-                  ? "bg-orange-600 text-white shadow-orange-200 shadow-lg scale-105"
-                  : "bg-white text-gray-600 hover:bg-orange-50"
+                  ? "bg-primary text-primary-fg shadow-lg scale-105"
+                  : "bg-surface-raised text-fg-muted hover:bg-brand-soft"
               }`}
             >
               <FolderOpen size={18} aria-hidden="true" />
@@ -101,8 +101,8 @@ export default function GalleryViewer({ folderData }: GalleryProps) {
         </div>
   
         {/* แสดงจำนวนภาพ */}
-        <div className="mb-6 flex items-center gap-2 text-gray-500 font-medium">
-          <ImageIcon size={20} className="text-orange-500" aria-hidden="true" />
+        <div className="mb-6 flex items-center gap-2 text-fg-muted font-medium">
+          <ImageIcon size={20} className="text-brand" aria-hidden="true" />
           <span>แสดง {currentFiles.length} รูปภาพ ในหมวด {activeFolder}</span>
         </div>
   

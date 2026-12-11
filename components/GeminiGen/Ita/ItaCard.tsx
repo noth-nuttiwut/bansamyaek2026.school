@@ -6,31 +6,29 @@ interface ItaCardProps {
     title: string;
     detail: string;
   };
-  colorClass: string;
 }
 
-const ItaCard = ({ item, colorClass }: ItaCardProps) => {
+const ItaCard = ({ item }: ItaCardProps) => {
   return (
-    <Link href={`/ita/${item.id}`} className="group relative block">
-      <div className="ita-card relative p-10 rounded-[3rem] bg-white border border-stone-200 shadow-sm transition-all duration-400 hover:-translate-y-2 hover:shadow-2xl hover:border-orange-100 flex flex-col h-full">
-        
-        {/* Badge รหัส Ox ที่มุมขวาบน */}
-        <div className={`absolute -top-4 -right-4 w-14 h-14 ${colorClass} text-white rounded-2xl flex items-center justify-center font-black text-xl shadow-lg transform transition-transform group-hover:scale-110 group-hover:rotate-3`}>
-          {item.id}
-        </div>
+    <Link
+      href={`/ita/${item.id}`}
+      className="group flex h-full flex-col rounded-2xl border border-border bg-surface-raised p-7 shadow-card transition-shadow hover:shadow-raised"
+    >
+      <span className="mb-4 w-fit min-w-14 rounded-md border border-navy-200 bg-brand-soft px-2 py-1 text-center font-heading text-sm font-bold text-brand-soft-fg dark:border-navy-800">
+        {item.id}
+      </span>
 
-        <h4 className="text-2xl font-bold text-gray-900 mb-4 group-hover:text-orange-600 transition-colors">
-          {item.title}
-        </h4>
-        
-        <p className="text-gray-500 text-sm leading-relaxed mb-8 flex-grow line-clamp-3">
-          {item.detail}
-        </p>
+      <h3 className="mb-3 text-xl font-bold text-heading transition-colors group-hover:text-brand">
+        {item.title}
+      </h3>
 
-        <div className="flex items-center gap-2 text-orange-600 font-bold text-xs tracking-widest uppercase">
-          ดูเพิ่มเติม <span className="group-hover:translate-x-2 transition-transform duration-300">→</span>
-        </div>
-      </div>
+      <p className="mb-6 line-clamp-3 flex-grow text-sm leading-relaxed text-fg-muted">
+        {item.detail}
+      </p>
+
+      <span className="flex items-center gap-2 font-heading text-sm font-semibold text-brand">
+        ดูเพิ่มเติม <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+      </span>
     </Link>
   );
 };

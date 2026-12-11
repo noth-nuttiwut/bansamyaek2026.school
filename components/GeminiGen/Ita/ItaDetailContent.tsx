@@ -15,7 +15,7 @@ export default function ItaDetailContent({ group }: { group: ITAGroup }) {
 
   if (!selectedFile) {
     return (
-      <div className="bg-white rounded-3xl border border-stone-200 p-10 text-center text-gray-600">
+      <div className="bg-surface-raised rounded-2xl border border-border p-10 text-center text-fg-muted">
         ยังไม่มีเอกสารเผยแพร่ในหัวข้อนี้
       </div>
     );
@@ -33,19 +33,19 @@ export default function ItaDetailContent({ group }: { group: ITAGroup }) {
               type="button"
               aria-pressed={isSelected}
               onClick={() => setSelectedUrl(file.url)}
-              className={`w-full text-left p-3 rounded-2xl border transition-all ${
-                isSelected ? "bg-orange-600 text-white shadow-lg" : "bg-white hover:bg-orange-50"
+              className={`w-full text-left p-3 rounded-xl border transition-colors ${
+                isSelected ? "bg-primary text-primary-fg border-primary" : "bg-surface-raised text-fg border-border hover:bg-brand-soft"
               }`}
             >
-              <p className="font-bold text-sm">{cleanFileName(file.file_name)}</p>
+              <p className="font-semibold text-sm">{cleanFileName(file.file_name)}</p>
             </button>
           );
         })}
       </div>
 
       {/* ฝั่งขวา: จอ Preview */}
-      <div className="lg:w-2/3 bg-white p-4 rounded-[2.5rem] shadow-xl border border-stone-100">
-        <div className="aspect-[1/1.4] rounded-2xl overflow-hidden bg-stone-100">
+      <div className="lg:w-2/3 bg-surface-raised p-3 rounded-2xl shadow-card border border-border">
+        <div className="aspect-[1/1.4] rounded-xl overflow-hidden bg-white">
           <iframe
             src={toPreviewUrl(selectedFile.url)}
             title={`ตัวอย่างเอกสาร: ${cleanFileName(selectedFile.file_name)}`}

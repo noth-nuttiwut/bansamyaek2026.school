@@ -42,14 +42,14 @@ export default function HeroCarousel({ data }: { data: ITAGroup[] }) {
   const { isPlaying, togglePlay, interactionHandlers } = useCarouselAutoplay(images.length, 5000, currentIndex, setCurrentIndex);
 
   if (loading || images.length === 0) {
-    return <div className="w-full h-[500px] md:h-[600px] bg-slate-100 animate-pulse flex items-center justify-center text-slate-600">กำลังโหลดภาพกิจกรรม...</div>;
+    return <div className="w-full h-[500px] md:h-[600px] bg-surface-sunken animate-pulse flex items-center justify-center text-fg-muted">กำลังโหลดภาพกิจกรรม...</div>;
   }
 
   return (
     <section
       aria-roledescription="carousel"
       aria-label="ภาพกิจกรรมโรงเรียนบ้านสามแยก"
-      className="relative w-full h-[500px] md:h-[650px] overflow-hidden bg-slate-900 border-b-8 border-orange-600"
+      className="relative w-full h-[500px] md:h-[650px] overflow-hidden bg-navy-950 border-b-4 border-pink-500"
       {...interactionHandlers}
     >
       <MotionConfig reducedMotion="user">
@@ -103,7 +103,7 @@ export default function HeroCarousel({ data }: { data: ITAGroup[] }) {
           >
             <span
               aria-hidden="true"
-              className={`h-2 rounded-full transition-all duration-300 ${i === currentIndex ? 'w-10 bg-orange-500' : 'w-2 bg-white/50 group-hover:bg-white/80'}`}
+              className={`h-2 rounded-full transition-all duration-300 ${i === currentIndex ? 'w-10 bg-pink-400' : 'w-2 bg-white/50 group-hover:bg-white/80'}`}
             />
           </button>
         ))}

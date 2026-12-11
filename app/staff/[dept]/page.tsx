@@ -53,30 +53,30 @@ export default async function StaffDeptPage({ params } : { params: { dept: strin
   const assistants = currentDeptData.files.filter(f => f !== head);
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] pb-24">
+    <div className="min-h-screen bg-surface pb-24">
       {/* 🏷️ Header Section */}
-      <div className="bg-white border-b border-stone-100 py-6 shadow-sm">
+      <div className="bg-surface-raised border-b border-border py-6 shadow-sm">
         <div className="max-w-7xl mx-auto px-6">
-          <Link href="/" className="flex items-center gap-2 text-orange-600 font-bold text-sm mb-6 group">
+          <Link href="/" className="flex items-center gap-2 text-brand font-bold text-sm mb-6 group">
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             กลับหน้าแรก
           </Link>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <p className="text-orange-500 font-black tracking-[0.3em] uppercase text-xs mb-3">
+              <p className="text-brand font-bold tracking-[0.3em] uppercase text-xs mb-3">
                 {dept.replace(/-/g, " ")}
               </p>
-              <h1 className="text-4xl lg:text-6xl font-black text-gray-900 leading-tight font-kanit">
+              <h1 className="text-4xl lg:text-6xl font-bold text-heading leading-tight">
                 {targetDeptName}
               </h1>
             </div>
-            <div className="bg-orange-50 px-8 py-4 rounded-3xl border border-orange-100 flex items-center gap-3">
-              <Users className="text-orange-600" />
+            <div className="bg-brand-soft px-8 py-4 rounded-3xl border border-border flex items-center gap-3">
+              <Users className="text-brand" />
               <div>
-                <span className="text-orange-600 font-black text-3xl leading-none">
+                <span className="text-brand font-bold text-3xl leading-none">
                   {currentDeptData.files.length}
                 </span>
-                <span className="ml-2 text-orange-400 font-bold text-sm uppercase">ท่าน</span>
+                <span className="ml-2 text-accent-text font-bold text-sm uppercase">ท่าน</span>
               </div>
             </div>
           </div>
@@ -89,14 +89,14 @@ export default async function StaffDeptPage({ params } : { params: { dept: strin
         {head && (
           <section>
             <div className="flex items-center gap-4 mb-10">
-              <span className="w-12 h-[2px] bg-orange-500"></span>
-              <h2 className="text-xl font-bold text-gray-400 uppercase tracking-widest font-kanit">หัวหน้ากลุ่มงาน</h2>
+              <span className="w-12 h-[2px] bg-primary"></span>
+              <h2 className="text-xl font-bold text-fg-muted uppercase tracking-widest">หัวหน้ากลุ่มงาน</h2>
             </div>
             
-            <div className="bg-white rounded-[2.5rem] p-8 lg:p-16 shadow-2xl shadow-orange-900/5 border border-orange-50 flex flex-col lg:flex-row gap-12 items-center transform hover:scale-[1.01] transition-transform duration-500">
+            <div className="bg-surface-raised rounded-2xl p-8 lg:p-16 shadow-2xl border border-border flex flex-col lg:flex-row gap-12 items-center transform hover:scale-[1.01] transition-transform duration-500">
               <div className="relative shrink-0">
                 {/* ปรับจาก w-80 h-80 เป็นการล็อกความกว้างและใช้ aspect ratio */}
-                <div className="w-64 md:w-80 aspect-[3/4] rounded-[3.5rem] overflow-hidden border-[12px] border-stone-50 shadow-inner relative bg-stone-100">
+                <div className="w-64 md:w-80 aspect-[3/4] rounded-2xl overflow-hidden border-[12px] border-border shadow-inner relative bg-surface-sunken">
                    <Image 
                      src={getDisplayUrl(head.url)}
                      alt={cleanFileName(head.file_name)}
@@ -107,19 +107,19 @@ export default async function StaffDeptPage({ params } : { params: { dept: strin
                      loading="lazy"
                    />
                 </div>
-                <div className="absolute -bottom-4 -right-4 bg-orange-600 text-white p-5 rounded-3xl shadow-xl">
+                <div className="absolute -bottom-4 -right-4 bg-primary text-primary-fg p-5 rounded-3xl shadow-xl">
                   <ShieldCheck size={32} />
                 </div>
               </div>
               
               <div className="space-y-6 text-center lg:text-left">
                 <div>
-                  <h3 className="text-4xl font-black text-gray-900 mb-2 font-kanit">
+                  <h3 className="text-4xl font-bold text-heading mb-2">
                     {cleanFileName(head.file_name)}
                   </h3>
-                  <p className="text-xl text-orange-600 font-bold">หัวหน้า{targetDeptName}</p>
+                  <p className="text-xl text-brand font-bold">หัวหน้า{targetDeptName}</p>
                 </div>
-                <p className="text-gray-500 leading-relaxed text-lg max-w-2xl italic">
+                <p className="text-fg-muted leading-relaxed text-lg max-w-2xl">
                   “ปฏิบัติหน้าที่ด้วยความมุ่งมั่น เพื่อพัฒนาคุณภาพการศึกษาของโรงเรียนบ้านสามแยกอย่างยั่งยืน”
                 </p>
               </div>
@@ -130,15 +130,15 @@ export default async function StaffDeptPage({ params } : { params: { dept: strin
         {/* 👥 Section: ทีมงาน (Assistants) */}
         <section>
           <div className="flex items-center gap-4 mb-10">
-            <span className="w-12 h-[2px] bg-emerald-500"></span>
-            <h2 className="text-xl font-bold text-gray-400 uppercase tracking-widest font-kanit">บุคลากรในกลุ่มงาน</h2>
+            <span className="w-12 h-[2px] bg-primary"></span>
+            <h2 className="text-xl font-bold text-fg-muted uppercase tracking-widest">บุคลากรในกลุ่มงาน</h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {assistants.map((item, idx) => (
-              <div key={idx} className="group bg-white p-4 rounded-[2.5rem] border border-stone-100 shadow-sm hover:shadow-2xl transition-all duration-500">
+              <div key={idx} className="group bg-surface-raised p-4 rounded-2xl border border-border shadow-sm hover:shadow-2xl transition-all duration-500">
                 {/* ใช้ aspect-[3/4] เพื่อให้พอดีกับรูป 1536x2048 */}
-                <div className="relative aspect-[3/4] rounded-[2rem] bg-stone-50 mb-6 overflow-hidden border-4 border-white shadow-md group-hover:shadow-orange-200/50 transition-all">
+                <div className="relative aspect-[3/4] rounded-2xl bg-surface-sunken mb-6 overflow-hidden border-4 border-surface-raised shadow-md transition-all">
                    <Image 
                      src={getDisplayUrl(item.url)}
                      alt={cleanFileName(item.file_name)}
@@ -150,10 +150,10 @@ export default async function StaffDeptPage({ params } : { params: { dept: strin
                    />
                 </div>
                 <div className="text-center pb-2">
-                  <h4 className="text-lg font-bold text-gray-900 font-kanit">
+                  <h4 className="text-lg font-bold text-heading">
                     {cleanFileName(item.file_name)}
                   </h4>
-                  <p className="text-xs text-orange-500 font-bold uppercase tracking-wider mt-1">
+                  <p className="text-xs text-brand font-bold uppercase tracking-wider mt-1">
                     {item.folder_name || 'ผู้ช่วยงาน'}
                   </p>
                 </div>

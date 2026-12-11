@@ -1,47 +1,38 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
+const highlight = "text-pink-300";
+
 const NewHeroComponent = () => {
   return (
-    <div className="bg-slate-50">
-      {/* Hero Section */}
-      <section className="relative h-[600px] flex items-center justify-center overflow-hidden bg-gradient-to-b from-amber-900 via-orange-500 to-orange-50">
-        <div className="relative z-10 text-center px-4 max-w-4xl">
-          <span className="inline-block px-4 py-1.5 mb-6 text-md font-medium tracking-wider text-amber-100 uppercase bg-black/20 rounded-full backdrop-blur-sm border border-white/20">
-            ยินดีต้อนรับสู่รั้วบ้านสามแยก
-          </span>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
-            ขับเคลื่อนด้วย <span className="text-amber-300">นวัตกรรม</span> 
-          <br/>ทำโรงเรียนให้เหมือน <span className="text-amber-300">บ้าน</span> 
-          <br/>ประสานสัมพันธ์ <span className="text-amber-300">ชุมชน</span> 
-          <br/>ยกระดับผลการ <span className="text-amber-300">เรียนรู้ </span> 
-          <br/>สู่ทักษะใน <span className="text-amber-300">อนาคต</span>
-          </h1>
-          {/*<h1 className="text-3xl md:text-4xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
-            ขับเคลื่อนด้วย<span className="text-amber-300">นวัตกรรม</span> 
-          <br/>ทำโรงเรียนให้เหมือน<span className="text-amber-300">บ้าน</span>
-          <br/>ประสานสัมพันธ์ชุมชน ยกระดับผลการ<span className="text-amber-300">เรียนรู้</span><br/>สู่ทักษะใน<span className="text-amber-300">อนาคต</span>
-          </h1>*/}
-          <p className="text-lg text-amber-50 mb-10 max-w-2xl mx-auto font-light drop-shadow">
-             
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              href="/ita/O7"
-              className="px-8 py-3 bg-white hover:bg-amber-50 text-orange-700 rounded-xl font-medium transition-all shadow-xl shadow-amber-900/25 flex items-center gap-2"
-            >
-              อ่านข่าวประชาสัมพันธ์ <ArrowRight size={18} aria-hidden="true" />
-            </Link>
-            <Link
-              href="/about"
-              className="px-8 py-3 bg-orange-800 hover:bg-orange-900 text-white border border-orange-900/40 rounded-xl font-medium transition-all shadow-xl shadow-amber-900/25"
-            >
-              เกี่ยวกับเรา
-            </Link>
-          </div>
+    <section className="relative flex min-h-[560px] items-center justify-center overflow-hidden bg-gradient-to-b from-navy-950 via-navy-900 to-navy-800 py-20">
+      <div className="relative z-10 max-w-4xl px-4 text-center">
+        <span className="mb-6 inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1.5 font-heading font-semibold tracking-wide text-navy-100">
+          ยินดีต้อนรับสู่รั้วบ้านสามแยก
+        </span>
+        <h1 className="mb-10 text-4xl font-bold leading-tight text-white md:text-5xl">
+          ขับเคลื่อนด้วย <span className={highlight}>นวัตกรรม</span>
+          <br />ทำโรงเรียนให้เหมือน <span className={highlight}>บ้าน</span>
+          <br />ประสานสัมพันธ์ <span className={highlight}>ชุมชน</span>
+          <br />ยกระดับผลการ <span className={highlight}>เรียนรู้</span>
+          <br />สู่ทักษะใน <span className={highlight}>อนาคต</span>
+        </h1>
+        <div className="flex flex-wrap justify-center gap-4">
+          <Link
+            href="/ita/O7"
+            className="flex min-h-11 items-center gap-2 rounded-lg bg-white px-7 py-3 font-heading font-semibold text-navy-900 transition-colors hover:bg-navy-50"
+          >
+            อ่านข่าวประชาสัมพันธ์ <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+          <Link
+            href="/about"
+            className="flex min-h-11 items-center rounded-lg bg-pink-600 px-7 py-3 font-heading font-semibold text-white transition-colors hover:bg-pink-700"
+          >
+            เกี่ยวกับเรา
+          </Link>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 };
 

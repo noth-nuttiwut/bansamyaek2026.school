@@ -22,7 +22,7 @@ const deptsInfo = [
         
       }
     ],
-    color: "bg-emerald-500", light: "bg-emerald-50 text-emerald-600"
+    color: "bg-primary", light: "bg-brand-soft text-brand"
   },
   { 
     name: "งานงบประมาณ", 
@@ -36,7 +36,7 @@ const deptsInfo = [
         
       }
     ],
-    color: "bg-amber-500", light: "bg-amber-50 text-amber-600"
+    color: "bg-primary", light: "bg-brand-soft text-brand"
   },
   { 
     name: "งานบุคคล", 
@@ -49,7 +49,7 @@ const deptsInfo = [
         position: "ครู คศ.3",
       }
     ],
-    color: "bg-blue-500", light: "bg-blue-50 text-blue-600"
+    color: "bg-primary", light: "bg-brand-soft text-brand"
   },
   
   { 
@@ -74,7 +74,7 @@ const deptsInfo = [
       } 
       
     ],
-    color: "bg-indigo-500", light: "bg-indigo-50 text-indigo-600"
+    color: "bg-primary", light: "bg-brand-soft text-brand"
   },
 ];
 
@@ -93,39 +93,39 @@ export default async function DepartmentStaff() {
         <div key={idx} className="space-y-10 animate-in fade-in slide-in-from-bottom-8 duration-1000">
           
           {/* Section Header */}
-          <div className="flex items-center gap-5 border-b border-stone-100 pb-8">
-            <div className={`w-14 h-14 ${dept.color} rounded-2xl flex items-center justify-center text-white shadow-lg`}>
+          <div className="flex items-center gap-5 border-b border-border pb-8">
+            <div className={`w-14 h-14 ${dept.color} rounded-2xl flex items-center justify-center text-primary-fg`}>
               <ShieldCheck className="w-8 h-8" />
             </div>
-            <h2 className="text-3xl font-black text-gray-900">{dept.name}</h2>
+            <h2 className="text-3xl font-bold text-heading">{dept.name}</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* 👑 หัวหน้างาน (โดดเด่นกว่า) */}
-            <div className="md:col-span-1 bg-white p-10 rounded-[3rem] shadow-xl shadow-orange-900/5 border-2 border-orange-100 relative overflow-hidden group">
+            <div className="md:col-span-1 bg-surface-raised p-10 rounded-2xl shadow-xl border-2 border-border relative overflow-hidden group">
               <div className="absolute top-0 right-0 p-4">
-                <span className="bg-orange-600 text-white text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest">Head</span>
+                <span className="bg-primary text-primary-fg text-[10px] font-bold px-4 py-1.5 rounded-full uppercase tracking-widest">Head</span>
               </div>
-              <div className="w-32 h-32 bg-stone-100 rounded-3xl mx-auto mb-6 overflow-hidden ring-4 ring-orange-50">
+              <div className="w-32 h-32 bg-surface-sunken rounded-3xl mx-auto mb-6 overflow-hidden ring-4 ring-brand-soft">
                 {/* ใส่ Image จริงที่นี่ */}
-                <div className="w-full h-full flex items-center justify-center text-orange-200"><User size={64} /></div>
+                <div className="w-full h-full flex items-center justify-center text-border-strong"><User size={64} /></div>
               </div>
-              <h3 className="text-xl font-black text-center text-gray-900">{dept.head}</h3>
-              <p className="text-center text-orange-600 font-bold text-sm mt-2">ตำแหน่ง {dept.position}</p>
-              <p className="text-center text-orange-600 font-bold text-sm mt-2">หัวหน้า{dept.name}</p>
+              <h3 className="text-xl font-bold text-center text-heading">{dept.head}</h3>
+              <p className="text-center text-brand font-bold text-sm mt-2">ตำแหน่ง {dept.position}</p>
+              <p className="text-center text-brand font-bold text-sm mt-2">หัวหน้า{dept.name}</p>
             </div>
 
             {/* 👥 ผู้ช่วยงาน (ขนาดเล็กลงมา) */}
             <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
               {dept.assistants.map((ast, aIdx) => (
-                <div key={aIdx} className="bg-stone-50 p-8 rounded-[2.5rem] border border-stone-100 flex items-center gap-6 hover:bg-white hover:shadow-lg transition-all">
+                <div key={aIdx} className="bg-surface-sunken p-8 rounded-2xl border border-border flex items-center gap-6 hover:bg-surface-raised hover:shadow-lg transition-all">
                   <div className={`w-16 h-16 ${dept.light} rounded-2xl flex items-center justify-center shrink-0`}>
                     <Users className="w-7 h-7" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-gray-800">{ast.name}</h4>
-                    <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mt-1">ตำแหน่ง {ast.position}</p>
-                    <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mt-1">ผู้ช่วยงาน{dept.name}</p>
+                    <h4 className="font-bold text-fg">{ast.name}</h4>
+                    <p className="text-xs text-fg-muted font-bold uppercase tracking-wider mt-1">ตำแหน่ง {ast.position}</p>
+                    <p className="text-xs text-fg-muted font-bold uppercase tracking-wider mt-1">ผู้ช่วยงาน{dept.name}</p>
                   </div>
                 </div>
               ))}

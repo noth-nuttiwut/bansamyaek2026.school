@@ -1,10 +1,10 @@
 import { getItaData } from '@/libs/getGoogleDriveData';
 import { getItaTitle } from '@/libs/constants';
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
 import ItaDetailContent from '@/components/GeminiGen/Ita/ItaDetailContent';
 import type { Metadata } from 'next';
 import { itaMetadata } from '@/libs/seo';
+import ItaPageHeader from '@/components/ui/ItaPageHeader';
 
 // 1. กำหนดการสร้างหน้า Static ไว้ล่วงหน้า (SSG)
 export async function generateStaticParams() {
@@ -42,31 +42,10 @@ export default async function ItaDetailPage({ params }: { params: { id: string }
   const title = getItaTitle(id);
 
   return (
-    <div className="min-h-[80vh] bg-[#FDFBF7] pb-16">
-      {/* 🚩 Banner ส่วนหัวแบบ Full Width */}
-      {/*<div className="w-full bg-[#8B0000] flex justify-center overflow-hidden shadow-lg">
-        <img 
-          src={`https://bansamyeak-school.vercel.app/_next/image?url=%2FITABanner%2FB-${id}.jpg&w=3840&q=75`}
-          className="w-full max-w-[1920px] h-auto object-contain"
-          alt={`${id} Banner`}
-        />
-      </div>*/}
-
-      <div className="max-w-5xl mx-auto px-6 mt-12">
+    <div className="min-h-[80vh] bg-surface pb-16">
+      <div className="max-w-5xl mx-auto px-5 md:px-8 mt-12">
         {/* ส่วน Header ของเนื้อหา */}
-        <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-orange-100 pb-8">
-          <div>
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-orange-600 text-white rounded-xl text-sm font-black mb-4 shadow-lg shadow-orange-200">
-              {id}
-            </div>
-            <h1 className="text-3xl lg:text-4xl font-black text-gray-900 leading-tight">
-              {title}
-            </h1>
-          </div>
-          <Link href="/ita" className="text-orange-600 font-bold hover:underline flex items-center gap-2 whitespace-nowrap">
-            ❮ กลับหน้าหลัก ITA
-          </Link>
-        </div>
+        <ItaPageHeader code={id} title={title} />
 
         
         

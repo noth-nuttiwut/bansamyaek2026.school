@@ -14,41 +14,38 @@ export default function ProcurementAnnouncement() {
 
   return (
     <section aria-labelledby="procurement-announcement-heading" className="py-20">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center mb-12">
-          <p className="inline-flex items-center gap-2 text-orange-700 font-bold text-sm mb-3">
-            <FileText size={18} aria-hidden="true" />
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <div className="mb-12 text-center">
+          <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-gold-soft px-3 py-1 font-heading text-sm font-semibold text-gold-text">
+            <FileText size={16} aria-hidden="true" />
             การจัดซื้อจัดจ้าง
           </p>
-          <h2
-            id="procurement-announcement-heading"
-            className="text-3xl font-extrabold text-gray-900 mb-4"
-          >
+          <h2 id="procurement-announcement-heading" className="mb-4 text-3xl font-bold text-heading">
             ประกาศจัดซื้อจัดจ้างล่าสุด
           </h2>
-          <p className="text-gray-700 max-w-3xl mx-auto leading-relaxed">{announcement.title}</p>
-          <p className="text-sm text-gray-600 mt-2">
+          <p className="mx-auto max-w-3xl leading-relaxed text-fg">{announcement.title}</p>
+          <p className="mt-2 text-sm text-fg-muted">
             ประกาศ ณ วันที่ <time dateTime={announcement.publishedAt}>{publishedDate}</time>
           </p>
         </div>
 
-        <ul className="grid gap-8 md:grid-cols-2 max-w-5xl mx-auto">
+        <ul className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
           {announcement.pages.map((page, index) => (
             <li key={page.image.src}>
               <a
                 href={page.image.src}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block bg-white rounded-3xl border border-stone-200 shadow-sm p-3 transition-shadow hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-500/50"
+                className="group block rounded-2xl border border-border bg-surface-raised p-3 shadow-card transition-shadow hover:shadow-raised"
               >
                 <Image
                   src={page.image}
                   alt={page.alt}
                   placeholder="blur"
                   sizes="(max-width: 768px) calc(100vw - 4rem), 480px"
-                  className="w-full h-auto rounded-2xl border border-stone-100"
+                  className="h-auto w-full rounded-xl border border-border"
                 />
-                <span className="mt-3 mb-1 flex items-center justify-center gap-2 text-sm font-semibold text-gray-700 group-hover:text-orange-700">
+                <span className="mt-3 mb-1 flex items-center justify-center gap-2 text-sm font-semibold text-fg group-hover:text-brand">
                   หน้า {index + 1} จาก {pageCount} · เปิดภาพขนาดเต็ม
                   <ExternalLink size={16} aria-hidden="true" />
                   <span className="sr-only">(เปิดในแท็บใหม่)</span>

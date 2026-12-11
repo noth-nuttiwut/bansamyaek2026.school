@@ -22,7 +22,7 @@ export default async function Awards() {
       {heroImages.length > 0 ? (
         <AwardsHero images={heroImages} />
       ) : (
-        <div className="h-[400px] flex items-center justify-center bg-stone-100 italic text-stone-400">
+        <div className="h-[400px] flex items-center justify-center bg-surface-sunken text-fg-muted">
           กำลังโหลดรูปภาพกิจกรรม...
         </div>
       )}

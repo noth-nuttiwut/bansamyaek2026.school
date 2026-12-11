@@ -12,7 +12,7 @@ export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#FFFDF9]">
+    <div className="min-h-screen bg-surface">
       <ActivityCarousel /> 
       <Hero />
       <Director />

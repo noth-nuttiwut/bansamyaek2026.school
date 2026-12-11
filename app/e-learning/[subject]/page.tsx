@@ -42,7 +42,7 @@ export default async function ELearningRoom({ params } : { params: { subject: st
         ) : (
           <div className="p-20 text-center">
             <h2 className="text-xl font-bold">ไม่พบวิชาที่ต้องการ</h2>
-            <p className="text-gray-500">กรุณากลับไปเลือกวิชาใหม่อีกครั้ง</p>
+            <p className="text-fg-muted">กรุณากลับไปเลือกวิชาใหม่อีกครั้ง</p>
           </div>
         )}
       </>
