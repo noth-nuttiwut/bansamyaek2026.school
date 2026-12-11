@@ -1,7 +1,6 @@
 import { getAwardsUrls } from '@/libs/getGoogleDriveData';
 import { transformItaToHero } from '@/libs/utils';
 import AwardsHero from '@/components/GeminiGen/Homepage/AwardsHero';
-import Image from 'next/image';
 import { ITAFile } from '@/types/ita';
 
 export default async function Awards() {

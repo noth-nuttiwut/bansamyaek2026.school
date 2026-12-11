@@ -2,8 +2,9 @@
 import { useState, useMemo } from 'react';
 import ItaCard from '@/components/GeminiGen/Ita/ItaCard';
 import { ITA_SECTIONS, sectionItems, getItaTitle } from '@/libs/constants';
+import type { ITAGroup } from '@/types/ita';
 
-export default function ItaSearchFilter({ data }: { data: any[] }) {
+export default function ItaSearchFilter({ data }: { data: ITAGroup[] }) {
   const [searchTerm, setSearchTerm] = useState("");
 
   const filteredData = useMemo(() => {
@@ -15,7 +16,7 @@ export default function ItaSearchFilter({ data }: { data: any[] }) {
   }, [searchTerm, data]);
 
   const groupedData = useMemo(() => {
-    const groups: Record<string, any[]> = {};
+    const groups: Record<string, ITAGroup[]> = {};
     Object.keys(sectionItems).forEach(key => {
       const codes = sectionItems[key].map(s => s.code);
       const matches = filteredData.filter(d => codes.includes(d.folder_name));

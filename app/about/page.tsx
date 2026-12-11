@@ -43,7 +43,7 @@ const AboutPage = () => {
             </div>
             <h2 className="text-3xl font-bold text-slate-800 mb-6 font-kanit">ปรัชญาโรงเรียน</h2>
             <p className="text-2xl text-slate-600 italic leading-relaxed font-light">
-              "ปญฺญา นรนํ รตนํ : ปัญญาเป็นแก้วของนรชน"
+              “ปญฺญา นรนํ รตนํ : ปัญญาเป็นแก้วของนรชน”
             </p>
           </div>
         </div>

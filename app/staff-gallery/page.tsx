@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import { getBoardImage } from "@/libs/getGoogleDriveData";
-import ImageCard from "@/components/GeminiGen/ImageCard";
 import { ImageInfo } from "@/types/ita";
 import { getDisplayUrl } from "@/libs/utils";
 import { pageMetadata } from '@/libs/seo';
@@ -46,7 +45,7 @@ export default async function SGPage() {
               />
             {/* Overlay ตกแต่งจางๆ */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-12">
-              <p className="text-white text-2xl font-bold italic">"ร่วมแรง ร่วมใจ เพื่ออนาคตของศิษย์ บ้านสามแยก"</p>
+              <p className="text-white text-2xl font-bold italic">“ร่วมแรง ร่วมใจ เพื่ออนาคตของศิษย์ บ้านสามแยก”</p>
             </div>
           </div>
       </div>

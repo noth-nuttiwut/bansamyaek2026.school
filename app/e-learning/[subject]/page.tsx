@@ -1,5 +1,4 @@
 
-import { getEmbedUrl } from '@/libs/utils';
 import { getELearningData } from "@/libs/getGoogleDriveData";
 import MultiVideoPlayer from "@/components/GeminiGen/Elearning/VideoPlayerCard";
 import { Metadata } from 'next';

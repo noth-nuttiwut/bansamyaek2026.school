@@ -1,4 +1,3 @@
-import { MapPin, Phone, Mail, Facebook, Youtube, Share2, Globe } from 'lucide-react';
 import Link from 'next/link';
 import { SITE_CONFIG } from '@/libs/siteConfig';
 import { itaMetadata } from '@/libs/seo';

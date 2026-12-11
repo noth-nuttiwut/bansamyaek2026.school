@@ -1,5 +1,5 @@
 import { SITE_CONFIG } from '@/libs/siteConfig';
-import { MapPin, Phone, Mail, Globe, Facebook, MessageCircle } from 'lucide-react';
+import { MapPin, Phone, Mail, Globe, Facebook } from 'lucide-react';
 import Link from 'next/link';
 import { itaMetadata } from '@/libs/seo';
 

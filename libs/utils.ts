@@ -35,9 +35,6 @@ export const transformItaToHero = (files: ITAFile[]) => {
   );
 
   return imageFiles.map((file) => {
-    // ดึงเฉพาะ ID ของไฟล์ออกมาจาก URL
-    const fileId = file.url.match(/[-\w]{25,}/); 
-
     const directUrl = getDisplayUrl(file.url)
     
     return {

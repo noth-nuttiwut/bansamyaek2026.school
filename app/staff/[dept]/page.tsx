@@ -120,7 +120,7 @@ export default async function StaffDeptPage({ params } : { params: { dept: strin
                   <p className="text-xl text-orange-600 font-bold">หัวหน้า{targetDeptName}</p>
                 </div>
                 <p className="text-gray-500 leading-relaxed text-lg max-w-2xl italic">
-                  "ปฏิบัติหน้าที่ด้วยความมุ่งมั่น เพื่อพัฒนาคุณภาพการศึกษาของโรงเรียนบ้านสามแยกอย่างยั่งยืน"
+                  “ปฏิบัติหน้าที่ด้วยความมุ่งมั่น เพื่อพัฒนาคุณภาพการศึกษาของโรงเรียนบ้านสามแยกอย่างยั่งยืน”
                 </p>
               </div>
             </div>

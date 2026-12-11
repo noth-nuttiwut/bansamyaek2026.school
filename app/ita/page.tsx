@@ -1,7 +1,5 @@
 import { getItaData } from '@/libs/getGoogleDriveData';
-import Image from 'next/image';
 import ItaSearchFilter from '@/components/GeminiGen/Ita/GetItaSearchFilter';
-import ITAbanner from '@/public/Banner-ITA.jpg';
 import { pageMetadata } from '@/libs/seo';
 
 export const metadata = pageMetadata({

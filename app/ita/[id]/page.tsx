@@ -39,14 +39,6 @@ export default async function ItaDetailPage({ params }: { params: { id: string }
     notFound();
   }
 
-  // 🛠 ตรรกะการจัดกลุ่มไฟล์ตาม folder_name ย่อยภายใน Ox นั้นๆ
-  const filesBySubGroup = group.files.reduce((acc, file) => {
-    const subGroupName = file.folder_name || "เอกสารเผยแพร่";
-    if (!acc[subGroupName]) acc[subGroupName] = [];
-    acc[subGroupName].push(file);
-    return acc;
-  }, {} as Record<string, any[]>);
-
   const title = getItaTitle(id);
 
   return (
