@@ -261,8 +261,6 @@ function Scenery() {
       <rect x={521} y={398} width={20} height={5} fill="#241e4e" />
       <rect x={521} y={403} width={20} height={3} fill="#fff" />
       <rect x={521} y={406} width={20} height={3} fill="#c8102e" />
-      {/* Small structure beside place 14 (no number of its own in the original plan) */}
-      <rect x={264} y={508} width={30} height={52} rx={3} {...s.bldg} />
       {/* Trees */}
       {[838, 862, 886, 910, 934].map((x) => (
         <g key={x}>

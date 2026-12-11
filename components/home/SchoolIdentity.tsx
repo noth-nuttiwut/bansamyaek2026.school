@@ -1,12 +1,8 @@
 import Link from 'next/link';
-import { BookOpen, Building2, Eye, FileText, GraduationCap, Users, Wallet, type LucideIcon } from 'lucide-react';
+import { ArrowRight, BookOpen, Building2, Eye, FileText, GraduationCap, Users, Wallet, type LucideIcon } from 'lucide-react';
 import SectionHeading from '@/components/home/SectionHeading';
 import type { Dictionary } from '@/dictionaries';
-import { ABOUT_PDFS } from '@/lib/about';
 import { localizePath, type Locale } from '@/lib/i18n';
-
-// Official documents, also linked from /about.
-const { history: HISTORY_PDF, vision: VISION_PDF } = ABOUT_PDFS;
 
 type DeptKey = keyof Dictionary['home']['about']['departments'];
 const DEPARTMENTS: { key: DeptKey; Icon: LucideIcon; slug: string }[] = [
@@ -22,8 +18,8 @@ const iconBox = 'flex h-11 w-11 items-center justify-center rounded-xl bg-brand-
 export default function SchoolIdentity({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const { about } = dict.home;
   const docs = [
-    { title: about.visionTitle, text: about.visionText, url: VISION_PDF, Icon: Eye },
-    { title: about.historyTitle, text: about.historyText, url: HISTORY_PDF, Icon: FileText },
+    { title: about.visionTitle, text: about.visionText, href: localizePath(lang, '/about#vision'), Icon: Eye },
+    { title: about.historyTitle, text: about.historyText, href: localizePath(lang, '/about#history'), Icon: FileText },
   ];
 
   return (
@@ -40,25 +36,21 @@ export default function SchoolIdentity({ lang, dict }: { lang: Locale; dict: Dic
           <p className="mt-1 text-fg-muted">{about.levelsText}</p>
         </article>
 
-        {docs.map(({ title, text, url, Icon }) => (
-          <article key={url} className={card}>
+        {docs.map(({ title, text, href, Icon }) => (
+          <article key={href} className={card}>
             <span className={iconBox}>
               <Icon className="h-5 w-5" aria-hidden="true" />
             </span>
             <h3 className="mt-4 text-lg font-bold text-heading">{title}</h3>
             <p className="mt-1 flex-1 text-fg-muted">{text}</p>
-            <a
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex min-h-11 items-center gap-2 self-start rounded-lg border border-border-strong bg-surface-raised px-4 py-2 font-heading text-sm font-semibold text-brand transition-colors hover:bg-brand-soft"
+            <Link
+              href={href}
+              className="group mt-5 inline-flex min-h-11 items-center gap-2 self-start rounded-lg border border-border-strong bg-surface-raised px-4 py-2 font-heading text-sm font-semibold text-brand transition-colors hover:bg-brand-soft"
             >
-              <FileText className="h-4 w-4" aria-hidden="true" />
-              {about.openPdf}
-              <span className="sr-only">
-                {title} {dict.common.newTab}
-              </span>
-            </a>
+              {about.readMore}
+              <span className="sr-only">: {title}</span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+            </Link>
           </article>
         ))}
       </div>

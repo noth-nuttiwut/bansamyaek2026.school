@@ -100,8 +100,6 @@ const en: Dictionary = {
       publishedOn: 'Published',
       page: 'Page',
       of: 'of',
-      itaTitle: (beYear: string) => `ITA public information ${Number(beYear) - 543} (B.E. ${beYear})`,
-      itaMeta: (sections: number, items: number) => `${sections} sections, ${items} items (Thai documents)`,
       empty: 'No news yet.',
       facebookTitle: 'Latest posts on Facebook',
       facebookText: 'News and photos the school posts on its Facebook page (Thai).',
@@ -130,7 +128,7 @@ const en: Dictionary = {
       visionText: 'The school’s goals and direction for sustainable educational success (PDF in Thai).',
       historyTitle: 'School history',
       historyText: 'How Bansamyaek School began and grew to the present day (PDF in Thai).',
-      openPdf: 'Open PDF',
+      readMore: 'Read more (in Thai)',
       departmentsTitle: 'Administration',
       departments: {
         academic: { title: 'Academic Administration', text: 'Teaching, learning and curriculum' },
@@ -152,8 +150,8 @@ const en: Dictionary = {
     },
     video: {
       kicker: 'School video',
-      // Draft for owner review: "โรงเรียนคุณธรรม สพฐ" is an OBEC programme name; the Thai title is shown with it.
-      title: 'Video presentation: OBEC Moral School, 2-star level',
+      // Draft for owner review: "คีตะมวยไทย" is Muay Thai performed to music; the Thai title is shown with it.
+      title: 'Khita Muay Thai: Muay Thai to music (Soft Power)',
       text: 'A video presentation of Bansamyaek School, in Thai. More videos are on the school’s YouTube channel.',
       channel: 'School YouTube channel',
       play: 'Play video',

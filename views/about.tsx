@@ -6,7 +6,6 @@ import {
   Baby,
   CalendarDays,
   Coins,
-  DoorOpen,
   ExternalLink,
   GraduationCap,
   HeartHandshake,
@@ -46,7 +45,6 @@ const thCommon = getDictionary('th').common;
 const FACT_CARDS: { fact: { value: string; label: string }; Icon: LucideIcon }[] = [
   { fact: FACTS.founded, Icon: CalendarDays },
   { fact: FACTS.levels, Icon: GraduationCap },
-  { fact: FACTS.classrooms, Icon: DoorOpen },
   { fact: FACTS.area, Icon: LandPlot },
 ];
 
@@ -132,9 +130,9 @@ export default async function AboutPage({ lang }: { lang: Locale }) {
 
       {/* Key facts */}
       <div className={`${wrap} relative z-10 -mt-18`}>
-        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:gap-4">
           {FACT_CARDS.map(({ fact, Icon }) => (
-            <li key={fact.value} className={`${card} flex flex-col gap-1 p-4 sm:p-5`}>
+            <li key={fact.value} className={`${card} flex flex-col gap-1 p-4 last:col-span-2 sm:p-5 sm:last:col-span-1`}>
               <span className="mb-1.5 flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>

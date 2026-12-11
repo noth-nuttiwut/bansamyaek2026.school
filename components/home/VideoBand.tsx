@@ -4,10 +4,13 @@ import type { Dictionary } from '@/dictionaries';
 import type { Locale } from '@/lib/i18n';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 
-/** The video the owner chose as the school's presentation (2026-12-11), with its title on YouTube. */
+/**
+ * The school's presentation video, with its title on YouTube. The owner kept the original video
+ * (2026-12-11): the other candidate shows a former director.
+ */
 const VIDEO = {
-  id: '3qXQ8YKVGqc',
-  youtubeTitle: 'VTR โรงเรียนคุณธรรม สพฐ ระดับ 2 ดาว โรงเรียนบ้านสามแยก',
+  id: 'c7u-j6fPDws',
+  youtubeTitle: 'คีตะมวยไทย【SOFT POWER】โรงเรียนบ้านสามแยก',
 };
 
 export default function VideoBand({ lang, dict }: { lang: Locale; dict: Dictionary }) {

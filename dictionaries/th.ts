@@ -99,8 +99,6 @@ const th = {
       publishedOn: 'ประกาศ ณ วันที่',
       page: 'หน้า',
       of: 'จาก',
-      itaTitle: (beYear: string) => `ข้อมูลสาธารณะ ITA ปี ${beYear}`,
-      itaMeta: (sections: number, items: number) => `${sections} หมวด ${items} หัวข้อ`,
       empty: 'ยังไม่มีข่าวในขณะนี้',
       facebookTitle: 'โพสต์ล่าสุดจาก Facebook',
       facebookText: 'ข่าวและภาพกิจกรรมที่โรงเรียนโพสต์บนเพจ Facebook',
@@ -129,7 +127,7 @@ const th = {
       visionText: 'เป้าหมายและแนวทางการดำเนินงานเพื่อมุ่งสู่ความสำเร็จทางการศึกษาอย่างยั่งยืน',
       historyTitle: 'ประวัติโรงเรียน',
       historyText: 'ความเป็นมาและรากฐานของโรงเรียนบ้านสามแยก จากอดีตจนถึงปัจจุบัน',
-      openPdf: 'เปิดเอกสาร PDF',
+      readMore: 'อ่านเพิ่มเติม',
       departmentsTitle: 'โครงสร้างการบริหารงาน',
       departments: {
         academic: { title: 'งานวิชาการ', text: 'พัฒนาการเรียนการสอนและหลักสูตร' },
@@ -152,7 +150,7 @@ const th = {
     video: {
       kicker: 'วิดีโอนำเสนอโรงเรียน',
       /** The video's own title on YouTube, without the school name. */
-      title: 'VTR โรงเรียนคุณธรรม สพฐ ระดับ 2 ดาว',
+      title: 'คีตะมวยไทย (Soft Power)',
       text: 'ชมวิดีโอนำเสนอโรงเรียนบ้านสามแยก และวิดีโออื่น ๆ ของโรงเรียนได้ที่ช่อง YouTube ของโรงเรียน',
       channel: 'ช่อง YouTube ของโรงเรียน',
       play: 'เล่นวิดีโอ',
