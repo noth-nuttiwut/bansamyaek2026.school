@@ -3,13 +3,6 @@ import { getEmbedUrl } from '@/libs/utils';
 import { getELearningData } from "@/libs/getGoogleDriveData";
 import MultiVideoPlayer from "@/components/GeminiGen/Elearning/VideoPlayerCard";
 import { Metadata } from 'next';
-import type { Viewport } from 'next'
-
-
-export const viewport : Viewport = {
-  width: "device-width",
-  initialScale: 1,
-};
 
 export async function generateMetadata({ params }: { params: { subject: string } }): Promise<Metadata> {
   const { subject } = await params;

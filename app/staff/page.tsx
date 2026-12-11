@@ -81,6 +81,7 @@ export default async function DepartmentStaff() {
   
   return (
     <section className="py-24 max-w-7xl mx-auto px-6 space-y-20">
+      <h1 className="sr-only">บุคลากรแยกตามกลุ่มงาน</h1>
       {deptsInfo.map((dept, idx) => (
         <div key={idx} className="space-y-10 animate-in fade-in slide-in-from-bottom-8 duration-1000">
           
@@ -89,7 +90,7 @@ export default async function DepartmentStaff() {
             <div className={`w-14 h-14 ${dept.color} rounded-2xl flex items-center justify-center text-white shadow-lg`}>
               <ShieldCheck className="w-8 h-8" />
             </div>
-            <h3 className="text-3xl font-black text-gray-900">{dept.name}</h3>
+            <h2 className="text-3xl font-black text-gray-900">{dept.name}</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -102,7 +103,7 @@ export default async function DepartmentStaff() {
                 {/* ใส่ Image จริงที่นี่ */}
                 <div className="w-full h-full flex items-center justify-center text-orange-200"><User size={64} /></div>
               </div>
-              <h4 className="text-xl font-black text-center text-gray-900">{dept.head}</h4>
+              <h3 className="text-xl font-black text-center text-gray-900">{dept.head}</h3>
               <p className="text-center text-orange-600 font-bold text-sm mt-2">ตำแหน่ง {dept.position}</p>
               <p className="text-center text-orange-600 font-bold text-sm mt-2">หัวหน้า{dept.name}</p>
             </div>
@@ -115,7 +116,7 @@ export default async function DepartmentStaff() {
                     <Users className="w-7 h-7" />
                   </div>
                   <div>
-                    <h5 className="font-bold text-gray-800">{ast.name}</h5>
+                    <h4 className="font-bold text-gray-800">{ast.name}</h4>
                     <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mt-1">ตำแหน่ง {ast.position}</p>
                     <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mt-1">ผู้ช่วยงาน{dept.name}</p>
                   </div>

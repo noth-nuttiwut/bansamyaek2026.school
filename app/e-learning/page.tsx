@@ -7,7 +7,7 @@ export default async function ELearningDashboard() {
   
   if (!data) {
     return (
-      <main className="min-h-screen bg-[#FDFBF7] pb-24">
+      <div className="min-h-screen bg-[#FDFBF7] pb-24">
         <header className="bg-white border-b border-orange-100 py-20 shadow-sm text-center">
           <div className="max-w-4xl mx-auto px-6">
             <span className="text-orange-600 font-black tracking-widest uppercase text-sm">Online Learning</span>
@@ -25,12 +25,12 @@ export default async function ELearningDashboard() {
             <p className="text-gray-500">ไม่พบข้อมูล</p>
           </div>
         </div>
-      </main>
+      </div>
     );
   }
   
   return (
-    <main className="min-h-screen bg-[#FDFBF7] pb-24">
+    <div className="min-h-screen bg-[#FDFBF7] pb-24">
       <header className="bg-white border-b border-orange-100 py-20 shadow-sm text-center">
         <div className="max-w-4xl mx-auto px-6">
           <span className="text-orange-600 font-black tracking-widest uppercase text-sm">Online Learning</span>
@@ -79,6 +79,6 @@ export default async function ELearningDashboard() {
           </Link>
         ))}
       </div>
-    </main>
+    </div>
   );
 }

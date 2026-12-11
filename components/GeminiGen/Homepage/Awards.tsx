@@ -19,7 +19,7 @@ export default async function Awards() {
   const heroImages = allData ? transformItaToHero(allImages) : [];
 
   return (
-    <main>
+    <div>
       {heroImages.length > 0 ? (
         <AwardsHero images={heroImages} />
       ) : (
@@ -27,6 +27,6 @@ export default async function Awards() {
           กำลังโหลดรูปภาพกิจกรรม...
         </div>
       )}
-    </main>
+    </div>
     );
 }

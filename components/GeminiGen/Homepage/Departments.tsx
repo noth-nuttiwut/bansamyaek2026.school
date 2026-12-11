@@ -21,7 +21,7 @@ export default function Departments() {
               <div className="w-20 h-20 bg-orange-50 group-hover:bg-orange-600 rounded-3xl flex items-center justify-center mb-8 mx-auto transition-colors duration-500 text-3xl">
                 {dept.icon}
               </div>
-              <h4 className="text-2xl font-bold mb-4 text-gray-900">{dept.title}</h4>
+              <h3 className="text-2xl font-bold mb-4 text-gray-900">{dept.title}</h3>
               <p className="text-gray-500 text-sm leading-relaxed">{dept.desc}</p>
             </div>
           </Link>

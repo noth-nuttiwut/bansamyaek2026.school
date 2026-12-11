@@ -21,7 +21,7 @@ export default function MultiVideoPlayer({ subjectData }: subjectVideoProps) {
   const lessonNumber = subjectData.videos.findIndex((video) => video.id === currentVideo.id) + 1;
 
   return (
-    <main className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-screen bg-slate-50 flex flex-col">
       {/* 🔝 Top Navigation Bar */}
       <nav className="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between sticky top-0 z-30">
         <div className="flex items-center gap-4">
@@ -131,6 +131,6 @@ export default function MultiVideoPlayer({ subjectData }: subjectVideoProps) {
         </div>
   
       </div>
-    </main>
+    </div>
   );
 }

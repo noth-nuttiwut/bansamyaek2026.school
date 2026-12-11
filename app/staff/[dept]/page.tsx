@@ -60,7 +60,7 @@ export default async function StaffDeptPage({ params } : { params: { dept: strin
   const assistants = currentDeptData.files.filter(f => f !== head);
 
   return (
-    <main className="min-h-screen bg-[#FDFBF7] pb-24">
+    <div className="min-h-screen bg-[#FDFBF7] pb-24">
       {/* 🏷️ Header Section */}
       <div className="bg-white border-b border-stone-100 py-6 shadow-sm">
         <div className="max-w-7xl mx-auto px-6">
@@ -170,6 +170,6 @@ export default async function StaffDeptPage({ params } : { params: { dept: strin
         </section>
 
       </div>
-    </main>
+    </div>
   );
 }

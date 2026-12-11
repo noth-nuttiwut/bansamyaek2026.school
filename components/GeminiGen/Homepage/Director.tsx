@@ -32,7 +32,7 @@ export default async function Director() {
              />
           </div>
           <div className="text-center lg:text-left">
-            <h3 className="text-4xl font-bold text-gray-900 mb-3">{cleanFileName(directorData.files[0].file_name)}</h3>
+            <h2 className="text-4xl font-bold text-gray-900 mb-3">{cleanFileName(directorData.files[0].file_name)}</h2>
             <p className="text-2xl text-orange-600 font-bold mb-8 italic">ผู้อำนวยการโรงเรียนบ้านสามแยก</p>
             <div className="relative">  
               <span className="absolute -top-10 -left-8 text-7xl text-orange-100 opacity-50 font-serif">“</span>

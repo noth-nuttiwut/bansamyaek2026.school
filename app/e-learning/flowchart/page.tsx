@@ -67,7 +67,7 @@ export default function FlashPlayerPage() {
   }, []);
 
   return (
-    <main className="min-h-[80vh] bg-slate-50 pb-12">
+    <div className="min-h-[80vh] bg-slate-50 pb-12">
       {/* ส่วนหัว */}
       <div className="bg-white border-b border-slate-200 py-8 shadow-sm">
         <div className="max-w-5xl mx-auto px-6">
@@ -105,6 +105,6 @@ export default function FlashPlayerPage() {
           </ul>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

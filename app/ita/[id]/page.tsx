@@ -57,7 +57,7 @@ export default async function ItaDetailPage({ params }: { params: { id: string }
   const title = getItaTitle(id);
 
   return (
-    <main className="min-h-[80vh] bg-[#FDFBF7] pb-16">
+    <div className="min-h-[80vh] bg-[#FDFBF7] pb-16">
       {/* 🚩 Banner ส่วนหัวแบบ Full Width */}
       {/*<div className="w-full bg-[#8B0000] flex justify-center overflow-hidden shadow-lg">
         <img 
@@ -89,6 +89,6 @@ export default async function ItaDetailPage({ params }: { params: { id: string }
         
 
       </div>
-    </main>
+    </div>
   );
 }

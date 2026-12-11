@@ -37,7 +37,7 @@ const QuickServices = () => {
   return (
     <section className="py-20 bg-[#FFFDF9]">
       <div className="max-w-7xl mx-auto px-6 text-center">
-        <h3 className="text-3xl font-extrabold text-gray-900 mb-4">บริการออนไลน์</h3>
+        <h2 className="text-3xl font-extrabold text-gray-900 mb-4">บริการออนไลน์</h2>
         <p className="text-gray-500 mb-16 max-w-2xl mx-auto">
           เข้าถึงระบบงานและข้อมูลต่างๆ ของโรงเรียนบ้านสามแยกได้อย่างรวดเร็วผ่านระบบอิเล็กทรอนิกส์
         </p>
@@ -54,7 +54,7 @@ const QuickServices = () => {
                 <div className="w-20 h-20 bg-stone-50 rounded-[2rem] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                   {service.icon}
                 </div>
-                <h4 className="text-xl font-bold text-gray-900 mb-2">{service.title}</h4>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">{service.title}</h3>
                 <p className="text-sm text-gray-400 font-medium leading-relaxed italic">
                   {service.desc}
                 </p>

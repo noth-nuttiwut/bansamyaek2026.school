@@ -42,7 +42,7 @@ export default function Header() {
               alt="Logo" width={48} height={48} className="object-contain" 
             />
             <div>
-              <h1 className="text-xl font-bold text-gray-900 leading-none">โรงเรียนบ้านสามแยก</h1>
+              <p className="text-xl font-bold text-gray-900 leading-none">โรงเรียนบ้านสามแยก</p>
               <p className="text-[10px] text-orange-600 font-bold tracking-[0.2em] uppercase mt-1">Bansamyaek School</p>
             </div>
           </Link>

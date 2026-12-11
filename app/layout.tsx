@@ -43,11 +43,10 @@ export const metadata: Metadata = {
   },
 };
  
+// Do not set maximumScale / userScalable: blocking pinch-zoom fails WCAG 1.4.4.
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 }
 
 export default function RootLayout({
@@ -58,8 +57,14 @@ export default function RootLayout({
   return (
     <html lang="th">
       <body className="text-gray-800" style={{ fontFamily: sarabun.style.fontFamily }}>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-5 focus:py-3 focus:rounded-xl focus:bg-white focus:text-orange-800 focus:font-bold focus:shadow-xl focus:ring-4 focus:ring-orange-500/50"
+        >
+          ข้ามไปยังเนื้อหาหลัก
+        </a>
         <Header />
-        <main>
+        <main id="main-content" tabIndex={-1} className="focus:outline-none">
           {children}
         </main>
         <Footer />

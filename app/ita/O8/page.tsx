@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 export default function O8Page() {
   return (
-  <main className="bg-[#FDFBF7]">
+  <div className="bg-[#FDFBF7]">
     <div className="max-w-5xl mx-auto px-6 mt-12">
       <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-orange-100 pb-8">
         <div>
@@ -60,7 +60,7 @@ export default function O8Page() {
       </div>
     </section>
     </div>
-  </main>
+  </div>
   );
 };
 

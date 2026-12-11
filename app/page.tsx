@@ -9,7 +9,7 @@ import ProcurementAnnouncement from '@/components/GeminiGen/Homepage/Procurement
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#FFFDF9]">
+    <div className="min-h-screen bg-[#FFFDF9]">
       <ActivityCarousel /> 
       <Hero />
       <Director />
@@ -18,6 +18,6 @@ export default function Home() {
       <VideoAndLocation />
       <ProcurementAnnouncement />
       <Services />
-    </main>
+    </div>
   );
 }
