@@ -13,7 +13,7 @@ Approved by the owner. Verified against a local production build in headless Chr
 - Emoji icons replaced with Lucide. Hover lift/scale and pulsing effects removed. Very large radii reduced.
 - Shared `ItaPageHeader` (6 ITA pages) and `buttonStyles`.
 - Footer: computed year, links to ITA and the privacy policy (O10), "E-Leaning" typo fixed. Header: "ทำเนียบบุคคลากร" typo fixed.
-- Heading order fixed on `/ita` (h2 sections, h3 cards), the O5/O8/O18 pages and the homepage.
+- Heading order fixed on `/ita` (h2 sections, h3 cards), and the O5/O8/O18 pages.
 
 ### Structure
 - `components/GeminiGen/` split into `components/{layout,home,ita,gallery,e-learning,ui}`; `libs/` → `lib/`; hooks moved to `hooks/`; unclear names fixed (`GetItaSearchFilter` → `ItaSearchFilter`, `Services` → `OnlineServices`). No route or public URL changed. README documents the structure.
