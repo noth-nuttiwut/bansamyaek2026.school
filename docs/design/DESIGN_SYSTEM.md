@@ -156,7 +156,7 @@ Tailwind v4 token sketch:
 }
 ```
 
-Exact OKLCH values come from the same script that produced §1.1 (ink-50 is the one hand-tuned step), so the hex values in this document and the CSS stay identical.
+Exact OKLCH values come from `scripts/design-tokens/build.mjs`, the script that produced §1.1 (ink-50 is the one hand-tuned step), so the hex values in this document and the CSS stay identical.
 
 ## 7. Open questions for the owner
 
