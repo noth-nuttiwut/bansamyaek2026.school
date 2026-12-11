@@ -22,7 +22,7 @@ See the detailed findings in the other reports in this folder.
 | # | Answer | Consequence |
 |---|---|---|
 | Q1 | Use **`bansamyaek68.school@gmail.com`** | Applied in `libs/siteConfig.ts`; footer now reads from `SITE_CONFIG` (branch `feat/procurement-announcement`) |
-| Q2 | School colors are **pink and light blue** | Design system palette must be built on pink + light blue (replaces the orange/navy proposal in §2 Phase 2) |
+| Q2 | School colors are **navy blue and pink** (corrected by the owner on 2026-12-11; an earlier answer said pink + light blue) | Design system palette must be built on navy blue + pink (replaces the orange accent proposal in §2 Phase 2) |
 | Q3 | No official domain | Production URL needs confirming: `og:url` uses `bansamyaek2026-school.vercel.app`, the owner referenced `bansamyaek-school.vercel.app` |
 | Q4 | Do not delete `public/flash-player/` (needed by `/e-learning/flowchart`) | Keep all files. Note: the page loads only `ตัวเปิด.swf`; `.exe`/`.fla` are not loaded by the site. Revisit only with owner agreement |
 | Q5 | `/staff` is still in use | Keep the route; treat its hard-coded data as content to maintain |

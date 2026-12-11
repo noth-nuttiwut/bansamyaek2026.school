@@ -37,5 +37,5 @@ All changes were verified against a local production build (`next build` + `next
 
 ### Not changed / deferred
 - `public/flash-player/` and other unused `public/` assets kept (owner decision Q4).
-- framer-motion removal, hero LCP work, design system (pink + light blue), bilingual routing → later phases.
+- framer-motion removal, hero LCP work, design system (navy blue + pink), bilingual routing → later phases.
 - Lighthouse / Core Web Vitals not yet measured.
