@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design System Proposal — Bansamyaek School (Phase 2 preview)</title>
+<!-- Local review file only. The real site will load fonts through next/font (self-hosted), not this link. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Brand: navy (from the logo's blue ring, oklch hue 264) */
+    --navy-50:#f4f7fe; --navy-100:#e5edff; --navy-200:#c8d9fe; --navy-300:#a0bdff; --navy-400:#759bf5;
+    --navy-500:#4d77ea; --navy-600:#3057d6; --navy-700:#1c3dbb; --navy-800:#132d94; --navy-900:#0c206d; --navy-950:#061348;
+    /* Brand: pink (from the logo's magenta ring, shifted slightly toward pink, hue 345) */
+    --pink-50:#fff3f9; --pink-100:#ffe4f2; --pink-200:#ffc6e5; --pink-300:#fc99d2; --pink-400:#e96ab7;
+    --pink-500:#d0399c; --pink-600:#b00e81; --pink-700:#8d0366; --pink-800:#6e014f; --pink-900:#510139; --pink-950:#350024;
+    /* Support: gold (from the logo's yellow ring) — highlights and awards only */
+    --gold-50:#fcf6e9; --gold-100:#f7ecd3; --gold-200:#ecd7a7; --gold-300:#daba6c; --gold-400:#c2981d;
+    --gold-500:#9e7b03; --gold-600:#7f6201; --gold-700:#644c01;
+    /* Neutral: navy-tinted gray */
+    --ink-50:#f6f7fa; --ink-100:#e9edf6; --ink-200:#d4d9e3; --ink-300:#b8bec9; --ink-400:#999eab;
+    --ink-500:#7a808e; --ink-600:#5f6675; --ink-700:#49505e; --ink-800:#373d4b; --ink-900:#252b38; --ink-950:#151a26;
+    --ivory:#fbfaf7; --white:#fff;
+
+    --font-heading:"IBM Plex Sans Thai", system-ui, sans-serif;
+    --font-body:"Sarabun", system-ui, sans-serif;
+    --radius-sm:6px; --radius-md:10px; --radius-lg:16px; --radius-xl:24px;
+    --shadow-card:0 1px 2px rgb(12 32 109 / .06), 0 4px 16px rgb(12 32 109 / .06);
+    --shadow-raised:0 2px 4px rgb(12 32 109 / .08), 0 12px 32px rgb(12 32 109 / .10);
+    --container:1200px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ivory);color:var(--ink-900);font-family:var(--font-body);font-size:1.0625rem;line-height:1.75}
+  h1,h2,h3,h4{font-family:var(--font-heading);color:var(--navy-900);margin:0;line-height:1.3}
+  a{color:var(--navy-700)}
+  .container{max-width:var(--container);margin:0 auto;padding:0 20px}
+  @media(min-width:768px){.container{padding:0 32px}}
+  section.block{padding:56px 0;border-bottom:1px solid var(--ink-200)}
+  .eyebrow{font-family:var(--font-heading);font-weight:600;font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pink-600);margin-bottom:6px}
+  .lead{color:var(--ink-700);max-width:68ch}
+  .doc-note{background:var(--gold-50);border:1px solid var(--gold-200);border-radius:var(--radius-md);padding:12px 16px;color:var(--ink-800);font-size:.9375rem}
+
+  /* Header */
+  .topbar{background:var(--navy-950);color:var(--navy-100);font-size:.875rem}
+  .topbar .container{display:flex;justify-content:space-between;align-items:center;min-height:40px;gap:12px;flex-wrap:wrap}
+  .lang{display:flex;gap:2px;border:1px solid rgb(255 255 255 / .25);border-radius:999px;padding:2px}
+  .lang a{color:var(--navy-100);text-decoration:none;padding:2px 12px;border-radius:999px;font-weight:600}
+  .lang a[aria-current]{background:var(--white);color:var(--navy-900)}
+  .header{background:var(--white);border-bottom:1px solid var(--ink-200);position:sticky;top:0;z-index:5}
+  .header .container{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand img{width:52px;height:52px}
+  .brand .th{font-family:var(--font-heading);font-weight:700;color:var(--navy-900);font-size:1.125rem;line-height:1.2;display:block}
+  .brand .en{font-size:.8125rem;color:var(--ink-600);display:block}
+  .nav{display:none;gap:4px}
+  .nav a{font-family:var(--font-heading);font-weight:600;font-size:.9375rem;color:var(--ink-800);text-decoration:none;padding:10px 14px;border-radius:var(--radius-md)}
+  .nav a:hover{background:var(--navy-50);color:var(--navy-800)}
+  .nav a[aria-current]{color:var(--navy-800);box-shadow:inset 0 -3px 0 var(--pink-500);border-radius:0}
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--ink-200);border-radius:var(--radius-md);background:var(--white)}
+  @media(min-width:1024px){.nav{display:flex}.menu-btn{display:none}}
+
+  /* Swatches */
+  .swatch-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:12px 0 28px}
+  .sw{border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--ink-200);background:var(--white);font-size:.75rem;line-height:1.4}
+  .sw i{display:block;height:56px}
+  .sw span{display:block;padding:6px 8px}
+  .sw b{font-family:var(--font-heading)}
+  .contrast-table{width:100%;border-collapse:collapse;font-size:.9375rem;background:var(--white);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-card)}
+  .contrast-table th,.contrast-table td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--ink-100)}
+  .contrast-table th{background:var(--navy-50);font-family:var(--font-heading);color:var(--navy-900);font-weight:600}
+  .chip{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:600;font-size:.8125rem}
+
+  /* Type */
+  .type-grid{display:grid;gap:24px}
+  @media(min-width:900px){.type-grid{grid-template-columns:1fr 1fr}}
+  .type-card{background:var(--white);border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow-card)}
+  .t-display{font-size:clamp(2rem,1.4rem + 2.6vw,3.25rem);font-weight:700;letter-spacing:-.01em}
+  .t-h1{font-size:clamp(1.75rem,1.35rem + 1.6vw,2.5rem);font-weight:700}
+  .t-h2{font-size:clamp(1.5rem,1.25rem + 1vw,2rem);font-weight:700}
+  .t-h3{font-size:1.25rem;font-weight:600}
+  .t-meta{font-size:.875rem;color:var(--ink-600)}
+  .spec{font-family:ui-monospace,monospace;font-size:.75rem;color:var(--ink-600);display:block;margin-top:2px}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:var(--radius-md);font-family:var(--font-heading);font-weight:600;font-size:.9375rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s,box-shadow .15s}
+  .btn:focus-visible,.nav a:focus-visible,.field input:focus-visible,.field select:focus-visible,.doc-row a:focus-visible{outline:3px solid var(--pink-500);outline-offset:2px}
+  .btn-primary{background:var(--navy-800);color:var(--white)}
+  .btn-primary:hover{background:var(--navy-900)}
+  .btn-accent{background:var(--pink-600);color:var(--white)}
+  .btn-accent:hover{background:var(--pink-700)}
+  .btn-outline{background:var(--white);color:var(--navy-800);border-color:var(--navy-200)}
+  .btn-outline:hover{background:var(--navy-50);border-color:var(--navy-300)}
+  .btn-ghost{background:transparent;color:var(--navy-700);padding-inline:8px}
+  .btn-ghost:hover{text-decoration:underline}
+  .btn-on-dark{background:var(--white);color:var(--navy-900)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}
+  .dark-panel{background:var(--navy-900);border-radius:var(--radius-lg);padding:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .dark-panel .btn-outline-dark{background:transparent;color:var(--white);border-color:rgb(255 255 255 / .45)}
+
+  /* Cards */
+  .grid-3{display:grid;gap:20px}
+  @media(min-width:640px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1024px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+  .card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--ink-100)}
+  .card:hover{box-shadow:var(--shadow-raised)}
+  .card .media{aspect-ratio:16/10;background:linear-gradient(135deg,var(--navy-100),var(--pink-100));display:flex;align-items:center;justify-content:center;color:var(--navy-700);font-size:.875rem}
+  .card .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-family:var(--font-heading);font-weight:600;font-size:.75rem;width:fit-content}
+  .badge-procure{background:var(--gold-100);color:var(--gold-700)}
+  .badge-news{background:var(--navy-100);color:var(--navy-800)}
+  .badge-academic{background:var(--pink-100);color:var(--pink-700)}
+  .service{flex-direction:row;align-items:flex-start;gap:16px;padding:20px}
+  .service .icon{flex:none;width:48px;height:48px;border-radius:var(--radius-md);background:var(--navy-50);color:var(--navy-700);display:flex;align-items:center;justify-content:center}
+  .stat{padding:24px;text-align:left}
+  .stat b{font-family:var(--font-heading);font-size:2rem;color:var(--navy-900);display:block;line-height:1.1}
+
+  /* Documents */
+  .doc-list{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);border:1px solid var(--ink-100)}
+  .doc-row{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:16px 20px;border-bottom:1px solid var(--ink-100);align-items:center}
+  .doc-row:last-child{border-bottom:0}
+  .code{font-family:var(--font-heading);font-weight:700;font-size:.8125rem;color:var(--navy-800);background:var(--navy-50);border:1px solid var(--navy-200);border-radius:var(--radius-sm);padding:4px 8px;grid-row:span 2;align-self:start;min-width:3.5rem;text-align:center}
+  .doc-title{font-weight:600;color:var(--ink-900)}
+  .doc-meta{font-size:.875rem;color:var(--ink-600);display:flex;flex-wrap:wrap;gap:4px 14px}
+  .doc-actions{grid-column:2;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .doc-actions a{font-family:var(--font-heading);font-weight:600;font-size:.875rem;display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:var(--radius-sm);text-decoration:none;border:1px solid var(--navy-200);color:var(--navy-800)}
+  @media(min-width:768px){.doc-row{grid-template-columns:auto 1fr auto}.doc-actions{grid-column:3;grid-row:1/span 2;margin:0}}
+
+  /* Forms */
+  .form-grid{display:grid;gap:16px;max-width:720px}
+  @media(min-width:640px){.form-grid{grid-template-columns:2fr 1fr}}
+  .field label{display:block;font-family:var(--font-heading);font-weight:600;font-size:.9375rem;color:var(--ink-900);margin-bottom:6px}
+  .field input,.field select{width:100%;min-height:44px;padding:8px 14px;border:1px solid var(--ink-300);border-radius:var(--radius-md);font:inherit;background:var(--white);color:var(--ink-900)}
+  .field .hint{font-size:.8125rem;color:var(--ink-600);margin-top:4px}
+
+  /* Footer */
+  .footer{background:var(--navy-950);color:var(--navy-100);padding:48px 0 24px}
+  .footer h2{color:var(--white);font-size:1rem;margin-bottom:12px}
+  .footer a{color:var(--navy-100)}
+  .footer .cols{display:grid;gap:32px}
+  @media(min-width:768px){.footer .cols{grid-template-columns:2fr 1fr 1fr}}
+  .footer .rule{height:3px;background:linear-gradient(90deg,var(--navy-500),var(--pink-500));border-radius:3px;margin:32px 0 16px}
+  .sample{font-size:.75rem;color:var(--ink-600);font-style:italic}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="container">
+  <span>สพป.ชลบุรี เขต 2 · โทร 038 209 086</span>
+  <nav class="lang" aria-label="เลือกภาษา"><a href="#" aria-current="true" lang="th">ไทย</a><a href="#" lang="en">EN</a></nav>
+</div></div>
+<header class="header"><div class="container">
+  <a class="brand" href="#"><img src="../../public/logo.png" alt="ตราโรงเรียนบ้านสามแยก"><span><span class="th">โรงเรียนบ้านสามแยก</span><span class="en">Bansamyaek School</span></span></a>
+  <nav class="nav" aria-label="เมนูหลัก">
+    <a href="#" aria-current="page">หน้าแรก</a><a href="#">เกี่ยวกับโรงเรียน</a><a href="#">ข่าวสาร</a><a href="#">ITA</a><a href="#">บริการ</a><a href="#">ภาพกิจกรรม</a><a href="#">ติดต่อ</a>
+  </nav>
+  <button class="menu-btn" aria-label="เปิดเมนู" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</div></header>
+
+<main>
+<section class="block"><div class="container">
+  <p class="eyebrow">Phase 2 · Design System Proposal</p>
+  <h1 class="t-h1">ระบบการออกแบบ โรงเรียนบ้านสามแยก</h1>
+  <p class="lead">หน้านี้เป็นตัวอย่างสำหรับพิจารณาเท่านั้น สีหลักมาจากตราโรงเรียน คือน้ำเงินจากวงแหวนชั้นใน และชมพูจากวงแหวนสีชมพู ส่วนสีทองจากวงแหวนชั้นนอกใช้เป็นสีเสริมเล็กน้อย</p>
+  <p class="doc-note">ข้อความที่มีป้าย <span class="sample">ตัวอย่าง</span> เป็นข้อความสมมุติสำหรับดูรูปแบบเท่านั้น ไม่ใช่ข้อมูลจริงของโรงเรียน เมนูภาษาอังกฤษและเมนูใหม่เป็นข้อเสนอที่ยังรออนุมัติ</p>
+</div></section>
+
+<section class="block"><div class="container">
+  <p class="eyebrow">1 · Color</p>
+  <h2 class="t-h2">ชุดสี</h2>
+  <h3 class="t-h3" style="margin-top:20px">Navy · น้ำเงิน (สีหลัก)</h3>
+  <div class="swatch-row" id="sw-navy"></div>
+  <h3 class="t-h3">Pink · ชมพู (สีเน้น)</h3>
+  <div class="swatch-row" id="sw-pink"></div>
+  <h3 class="t-h3">Gold · ทอง (สีเสริม ใช้น้อย)</h3>
+  <div class="swatch-row" id="sw-gold"></div>
+  <h3 class="t-h3">Ink · เทา (ตัวอักษรและเส้น)</h3>
+  <div class="swatch-row" id="sw-ink"></div>
+
+  <h3 class="t-h3" style="margin:8px 0 12px">ค่าความต่างสี (WCAG 2.2) ของคู่สีที่จะใช้จริง</h3>
+  <table class="contrast-table">
+    <thead><tr><th>คู่สี</th><th>ใช้กับ</th><th>อัตราส่วน</th><th>ผล</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip" style="background:var(--ivory);color:var(--ink-900);border:1px solid var(--ink-200)">ink-900 / ivory</span></td><td>เนื้อหาหลัก</td><td>13.58 : 1</td><td>AAA</td></tr>
+      <tr><td><span class="chip" style="background:var(--white);color:var(--ink-600);border:1px solid var(--ink-200)">ink-600 / white</span></td><td>ข้อความรอง วันที่</td><td>5.76 : 1</td><td>AA</td></tr>
+      <tr><td><span class="chip" style="background:var(--navy-800);color:var(--white)">white / navy-800</span></td><td>ปุ่มหลัก</td><td>11.47 : 1</td><td>AAA</td></tr>
+      <tr><td><span class="chip" style="background:var(--pink-600);color:var(--white)">white / pink-600</span></td><td>ปุ่มเน้น</td><td>6.51 : 1</td><td>AA</td></tr>
+      <tr><td><span class="chip" style="background:var(--white);color:var(--pink-700);border:1px solid var(--ink-200)">pink-700 / white</span></td><td>ข้อความสีชมพู</td><td>8.98 : 1</td><td>AAA</td></tr>
+      <tr><td><span class="chip" style="background:var(--navy-900);color:var(--pink-300)">pink-300 / navy-900</span></td><td>ไฮไลต์บนพื้นเข้ม</td><td>7.36 : 1</td><td>AAA</td></tr>
+      <tr><td><span class="chip" style="background:var(--navy-900);color:var(--gold-300)">gold-300 / navy-900</span></td><td>ป้ายรางวัลบนพื้นเข้ม</td><td>7.78 : 1</td><td>AAA</td></tr>
+      <tr><td><span class="chip" style="background:var(--white);color:var(--ink-500);border:1px solid var(--ink-200)">ink-500 / white</span></td><td>ห้ามใช้กับตัวอักษร ใช้กับเส้นหรือไอคอนเท่านั้น</td><td>3.96 : 1</td><td>เส้น/ไอคอนเท่านั้น</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="block"><div class="container">
+  <p class="eyebrow">2 · Typography</p>
+  <h2 class="t-h2">ตัวอักษร</h2>
+  <div class="type-grid" style="margin-top:20px">
+    <div class="type-card">
+      <span class="spec">Heading — IBM Plex Sans Thai 600/700</span>
+      <p class="t-display" style="font-family:var(--font-heading);color:var(--navy-900);margin:8px 0">ทำโรงเรียนให้เหมือนบ้าน</p>
+      <span class="spec">display · clamp(32px → 52px)</span>
+      <p class="t-h1" style="font-family:var(--font-heading);color:var(--navy-900);margin:16px 0 0">ประกาศและเอกสารทางราชการ</p>
+      <span class="spec">h1 · clamp(28px → 40px)</span>
+      <p class="t-h2" style="font-family:var(--font-heading);color:var(--navy-900);margin:16px 0 0">Official Announcements</p>
+      <span class="spec">h2 · clamp(24px → 32px)</span>
+      <p class="t-h3" style="font-family:var(--font-heading);color:var(--navy-900);margin:16px 0 0">บริการออนไลน์ · Online Services</p>
+      <span class="spec">h3 · 20px / 600</span>
+    </div>
+    <div class="type-card">
+      <span class="spec">Body — Sarabun 400/500/600 (Thai + Latin)</span>
+      <p style="margin:8px 0 0">โรงเรียนบ้านสามแยก อำเภอเกาะจันทร์ จังหวัดชลบุรี สังกัดสำนักงานเขตพื้นที่การศึกษาประถมศึกษาชลบุรี เขต 2 เนื้อหาใช้ขนาด 17px ระยะบรรทัด 1.75 เพื่อให้สระและวรรณยุกต์ภาษาไทยไม่ชนกัน</p>
+      <p lang="en" style="margin:12px 0 0">Bansamyaek School, Ko Chan District, Chon Buri. English text uses the same body face so both languages share one rhythm.</p>
+      <p class="t-meta" style="margin:12px 0 0">เผยแพร่ 9 ธันวาคม 2569 · ข้อความรอง 14px ink-600</p>
+      <span class="spec">body 17px/1.75 · small 15px · meta 14px</span>
+    </div>
+  </div>
+</div></section>
+
+<section class="block"><div class="container">
+  <p class="eyebrow">3 · Buttons</p>
+  <h2 class="t-h2">ปุ่ม</h2>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="#">ดูเอกสาร ITA</a>
+    <a class="btn btn-accent" href="#">สมัครเรียน <span class="sample" style="color:inherit">(ตัวอย่าง)</span></a>
+    <a class="btn btn-outline" href="#">เกี่ยวกับโรงเรียน</a>
+    <a class="btn btn-ghost" href="#">ดูทั้งหมด →</a>
+  </div>
+  <p class="t-meta">สูงอย่างน้อย 44px · กด Tab เพื่อดูกรอบโฟกัสสีชมพู · ปุ่มสีชมพูใช้ไม่เกิน 1 ปุ่มต่อส่วน</p>
+  <div class="dark-panel">
+    <a class="btn btn-on-dark" href="#">ปุ่มหลักบนพื้นเข้ม</a>
+    <a class="btn btn-outline-dark" href="#">ปุ่มรองบนพื้นเข้ม</a>
+  </div>
+</div></section>
+
+<section class="block"><div class="container">
+  <p class="eyebrow">4 · Cards &amp; News</p>
+  <h2 class="t-h2">การ์ดข่าวและประกาศ</h2>
+  <div class="grid-3" style="margin-top:20px">
+    <article class="card">
+      <div class="media">ภาพประกาศ</div>
+      <div class="body">
+        <span class="badge badge-procure">จัดซื้อจัดจ้าง</span>
+        <h3 class="t-h3">ประกาศโรงเรียนบ้านสามแยก เรื่อง เผยแพร่แผนการจัดซื้อจัดจ้าง ประจำปีงบประมาณ พ.ศ. 2570</h3>
+        <p class="t-meta" style="margin:auto 0 0"><time datetime="2026-12-09">9 ธันวาคม 2569</time></p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="media">ภาพข่าว</div>
+      <div class="body">
+        <span class="badge badge-news">สารบ้านสามแยก</span>
+        <h3 class="t-h3">หัวข้อข่าวประชาสัมพันธ์ <span class="sample">(ตัวอย่าง)</span></h3>
+        <p class="t-meta" style="margin:auto 0 0">วันที่เผยแพร่ <span class="sample">(ตัวอย่าง)</span></p>
+      </div>
+    </article>
+    <article class="card">
+      <div class="media">ภาพกิจกรรม</div>
+      <div class="body">
+        <span class="badge badge-academic">วิชาการ</span>
+        <h3 class="t-h3">หัวข้อกิจกรรมทางวิชาการ <span class="sample">(ตัวอย่าง)</span></h3>
+        <p class="t-meta" style="margin:auto 0 0">วันที่เผยแพร่ <span class="sample">(ตัวอย่าง)</span></p>
+      </div>
+    </article>
+  </div>
+
+  <h3 class="t-h3" style="margin:36px 0 12px">การ์ดบริการ</h3>
+  <div class="grid-3">
+    <a class="card service" href="#" style="text-decoration:none;color:inherit">
+      <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg></span>
+      <span><b style="font-family:var(--font-heading);color:var(--navy-900);display:block">E-learning</b><span class="t-meta">บทเรียนออนไลน์แยกตามรายวิชา</span></span>
+    </a>
+    <a class="card service" href="#" style="text-decoration:none;color:inherit">
+      <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+      <span><b style="font-family:var(--font-heading);color:var(--navy-900);display:block">ITA / OIT</b><span class="t-meta">ข้อมูลสาธารณะ O1–O43</span></span>
+    </a>
+    <div class="card stat">
+      <b>43</b><span class="t-meta">หัวข้อข้อมูลสาธารณะ ITA ปี 2569</span>
+    </div>
+  </div>
+</div></section>
+
+<section class="block"><div class="container">
+  <p class="eyebrow">5 · Documents</p>
+  <h2 class="t-h2">รายการเอกสารทางราชการ</h2>
+  <p class="lead">แสดงรหัส ชื่อเอกสาร วันที่ และประเภทไฟล์ให้ชัดเจน มีปุ่มดูและดาวน์โหลดแยกกัน บนมือถือปุ่มจะย้ายลงไปอยู่ใต้ชื่อเอกสาร</p>
+  <div class="doc-list" style="margin-top:16px">
+    <div class="doc-row">
+      <span class="code">O19</span>
+      <span class="doc-title">แผนการจัดซื้อจัดจ้าง ประจำปีงบประมาณ พ.ศ. 2570</span>
+      <span class="doc-meta"><span>JPG · 2 หน้า</span><time datetime="2026-12-09">9 ธ.ค. 2569</time></span>
+      <span class="doc-actions"><a href="#">ดูเอกสาร</a><a href="#">ดาวน์โหลด</a></span>
+    </div>
+    <div class="doc-row">
+      <span class="code">O1</span>
+      <span class="doc-title">โครงสร้าง</span>
+      <span class="doc-meta"><span>PDF · ขนาดไฟล์ <span class="sample">(ตัวอย่าง)</span></span><span>วันที่ <span class="sample">(ตัวอย่าง)</span></span></span>
+      <span class="doc-actions"><a href="#">ดูเอกสาร</a><a href="#">ดาวน์โหลด</a></span>
+    </div>
+    <div class="doc-row">
+      <span class="code">O7</span>
+      <span class="doc-title">สารบ้านสามแยก</span>
+      <span class="doc-meta"><span>142 ไฟล์</span></span>
+      <span class="doc-actions"><a href="#">เปิดหมวด</a></span>
+    </div>
+  </div>
+</div></section>
+
+<section class="block"><div class="container">
+  <p class="eyebrow">6 · Forms</p>
+  <h2 class="t-h2">ช่องค้นหาและฟอร์ม</h2>
+  <div class="form-grid" style="margin-top:16px">
+    <div class="field"><label for="q">ค้นหาเอกสาร ITA</label><input id="q" type="search" placeholder="เช่น แผนการจัดซื้อจัดจ้าง หรือ O19"><p class="hint">ค้นหาจากชื่อหัวข้อหรือรหัส O</p></div>
+    <div class="field"><label for="cat">หมวด</label><select id="cat"><option>ทั้งหมด</option><option>การจัดซื้อจัดจ้าง</option><option>ข้อมูลพื้นฐาน</option></select></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="footer"><div class="container">
+  <div class="cols">
+    <div><h2>โรงเรียนบ้านสามแยก</h2><p style="margin:0">เลขที่ 40 หมู่ 5 ตำบลท่าบุญมี อำเภอเกาะจันทร์ จังหวัดชลบุรี 20240<br>โทร 038 209 086 · bansamyaek68.school@gmail.com</p></div>
+    <div><h2>ข้อมูลสาธารณะ</h2><p style="margin:0"><a href="#">ITA / OIT</a><br><a href="#">นโยบายคุ้มครองข้อมูลส่วนบุคคล</a></p></div>
+    <div><h2>หน่วยงานต้นสังกัด</h2><p style="margin:0"><a href="#">สพป.ชลบุรี เขต 2</a></p></div>
+  </div>
+  <div class="rule" aria-hidden="true"></div>
+  <p style="margin:0;font-size:.875rem">© 2569 โรงเรียนบ้านสามแยก</p>
+</div></footer>
+
+<script>
+  const scales = {
+    navy:[50,100,200,300,400,500,600,700,800,900,950],
+    pink:[50,100,200,300,400,500,600,700,800,900,950],
+    gold:[50,100,200,300,400,500,600,700],
+    ink:[50,100,200,300,400,500,600,700,800,900,950],
+  };
+  const css = getComputedStyle(document.documentElement);
+  for (const [name, steps] of Object.entries(scales)) {
+    const row = document.getElementById('sw-' + name);
+    for (const s of steps) {
+      const hex = css.getPropertyValue(`--${name}-${s}`).trim();
+      row.insertAdjacentHTML('beforeend', `<div class="sw"><i style="background:${hex}"></i><span><b>${name}-${s}</b><br>${hex}</span></div>`);
+    }
+  }
+</script>
+</body>
+</html>

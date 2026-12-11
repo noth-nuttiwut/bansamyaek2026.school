@@ -1,0 +1,167 @@
+# Design System — Phase 2 Proposal
+
+**Status:** AWAITING OWNER APPROVAL. Nothing in this document is implemented in the app yet.
+**Date:** 2026-12-11
+**Visual preview:** open [`design-system-preview.html`](design-system-preview.html) in a browser. It is a standalone review file. It loads fonts from Google Fonts for convenience only; the site itself will self-host fonts via `next/font`.
+
+## 0. Inputs and constraints
+
+| Input | Source |
+|---|---|
+| School colors: **navy blue + pink** | Owner, 2026-12-11 (corrects an earlier "pink + light blue" answer) |
+| Logo colors (sampled from `public/logo.png`) | blue ring `#0107FE` = `oklch(0.453 0.311 264)`, pink ring `#FF00F7` = `oklch(0.697 0.318 330)`, yellow ring `#FED601` = `oklch(0.884 0.181 95)`, orange ring, OBEC emblem |
+| Current UI (UI_UX_AUDIT.md) | orange-600/amber everywhere (≈170 class uses), radii up to 4rem, `font-black` (900) used 50× but never loaded, emoji icons, rainbow section colors on `/ita` |
+| Accessibility target | WCAG 2.2 AA |
+| Stack | Tailwind CSS v4 (CSS-first `@theme`, no config file), Next 16 `next/font` |
+
+Design intent: "modern institutional". Navy carries trust and structure. Pink is the school's own accent and is used sparingly, for emphasis, focus and the single most important action. Gold from the logo's outer ring is kept as a small support color for awards and procurement badges. The current orange is retired. It also appears in the logo, but it is not one of the school colors the owner named.
+
+## 1. Color
+
+The logo's colors are fully saturated print colors. They are too loud for large UI areas and fail contrast as text. Each brand scale keeps the logo's **hue** and varies lightness and chroma in OKLCH, so every step reads as "the same color". The pink hue is moved from the logo's 330° (magenta) to 345°, so that it reads as ชมพู rather than purple. The darker steps stay recognisably related to the logo.
+
+### 1.1 Scales
+
+| Step | navy (H 266) | pink (H 345) | gold (H 88) | ink (neutral, H 266) |
+|---|---|---|---|---|
+| 50 | `#f4f7fe` | `#fff3f9` | `#fcf6e9` | `#f6f7fa` |
+| 100 | `#e5edff` | `#ffe4f2` | `#f7ecd3` | `#e9edf6` |
+| 200 | `#c8d9fe` | `#ffc6e5` | `#ecd7a7` | `#d4d9e3` |
+| 300 | `#a0bdff` | `#fc99d2` | `#daba6c` | `#b8bec9` |
+| 400 | `#759bf5` | `#e96ab7` | `#c2981d` | `#999eab` |
+| 500 | `#4d77ea` | `#d0399c` | `#9e7b03` | `#7a808e` |
+| 600 | `#3057d6` | `#b00e81` | `#7f6201` | `#5f6675` |
+| 700 | `#1c3dbb` | `#8d0366` | `#644c01` | `#49505e` |
+| 800 | `#132d94` | `#6e014f` | — | `#373d4b` |
+| 900 | `#0c206d` | `#510139` | — | `#252b38` |
+| 950 | `#061348` | `#350024` | — | `#151a26` |
+
+Surfaces: `ivory #fbfaf7` (page background, close to the current `#FDFBF7`), `white` (cards).
+
+### 1.2 Semantic roles
+
+| Role | Token |
+|---|---|
+| Body text | `ink-900` on ivory/white |
+| Secondary text, dates, captions | `ink-600` (minimum for any text) |
+| Headings | `navy-900` |
+| Links | `navy-700`, underline on hover |
+| Primary action | `navy-800` bg / white text |
+| Accent action (max one per section) | `pink-600` bg / white text |
+| Focus ring | `pink-500`, 3px outline, 2px offset |
+| Active nav indicator | `pink-500` 3px underline |
+| Dark surfaces (footer, top bar, hero overlay) | `navy-900` / `navy-950` |
+| Category badges | procurement = gold-100/gold-700, news = navy-100/navy-800, academic = pink-100/pink-700 |
+| Borders, dividers | `ink-100` / `ink-200` |
+
+### 1.3 Contrast (computed with the WCAG 2.x relative-luminance formula)
+
+| Pair | Ratio | Result |
+|---|---|---|
+| ink-900 on ivory | 13.58 | AAA |
+| ink-700 on ivory | 7.76 | AAA |
+| ink-600 on white | 5.76 | AA |
+| white on navy-800 | 11.47 | AAA |
+| white on navy-700 | 8.63 | AAA |
+| navy-600 on white | 6.07 | AA |
+| white on pink-600 | 6.51 | AA |
+| pink-700 on white | 8.98 | AAA |
+| pink-700 on pink-50 | 8.32 | AAA |
+| pink-300 on navy-900 | 7.36 | AAA |
+| gold-300 on navy-900 | 7.78 | AAA |
+| pink-500 (focus ring) on white | 4.42 | ≥ 3:1 non-text ✓ |
+| ink-500 on white | 3.96 | **not for text**: icons/borders only |
+
+## 2. Typography
+
+| Use | Font | Weights | Notes |
+|---|---|---|---|
+| Headings, nav, buttons, badges | **IBM Plex Sans Thai** | 600, 700 | Modern, structured, with matching Thai and Latin glyphs. Gives headings an institutional voice distinct from body text |
+| Body, long text, documents | **Sarabun** | 400, 500, 600 | Kept from the current site. It is the Thai-government standard family and highly readable |
+
+Changes vs. today:
+- Sarabun is currently loaded with the `thai` subset only, so Latin text falls back to a system font. Add the `latin` subset.
+- Drop weight 700 and italic from Sarabun (italic is used in 8 files and can be replaced by weight/color). Headings move to Plex.
+- Remove `font-black` (900, used 50×). It is not loaded, so browsers synthesize a fake bold. Map it to Plex 700.
+- Font payload must be measured before and after (Network panel, woff2 bytes). It is **not measured yet**. Budget: no more than 5 font files on first load.
+
+Type scale (fluid with `clamp`, Thai needs generous line-height for stacked vowels and tone marks):
+
+| Token | Size | Line height | Weight |
+|---|---|---|---|
+| display | clamp(2rem → 3.25rem) | 1.25 | Plex 700 |
+| h1 | clamp(1.75rem → 2.5rem) | 1.3 | Plex 700 |
+| h2 | clamp(1.5rem → 2rem) | 1.3 | Plex 700 |
+| h3 | 1.25rem | 1.4 | Plex 600 |
+| body | 1.0625rem (17px) | 1.75 | Sarabun 400 |
+| small | 0.9375rem | 1.6 | Sarabun 400 |
+| meta / caption | 0.875rem | 1.5 | Sarabun 400, ink-600 |
+
+Body measure: max 68ch.
+
+## 3. Layout, spacing, breakpoints
+
+- **Container:** max-width 1200px. Side padding is 20px (mobile) and 32px from 768px up. One container component replaces today's mix of `max-w-6xl/7xl` values.
+- **Grid:** 4 columns on mobile, 8 on tablet, 12 on desktop. Card grids use 1 → 2 (≥640px) → 3 (≥1024px) columns.
+- **Spacing:** Tailwind's 4px base. Section rhythm is `py-14` on mobile and `py-20` from 1024px up. Card padding is 20px; gaps are 20–24px.
+- **Breakpoints:** keep Tailwind defaults (sm 640, md 768, lg 1024, xl 1280). Test at 360/390/768/1024/1440 as CLAUDE.md requires.
+- **Radius:** sm 6px (badges, codes), md 10px (buttons, inputs), lg 16px (cards), xl 24px (hero media only). This replaces today's 2.5–4rem radii.
+- **Elevation:** two navy-tinted shadows: `card` (resting) and `raised` (hover, menus). No heavy drop shadows.
+
+## 4. Components
+
+| Component | Spec |
+|---|---|
+| **Top bar** | navy-950. Shows the affiliation (สพป.ชลบุรี เขต 2), phone and the TH/EN switch (`aria-current` on the active language). The switch ships with the bilingual phase |
+| **Header / navigation** | White and sticky, with logo + Thai name and the English name below. Desktop nav (≥1024px) uses Plex 600 and a pink-500 3px underline for the current page. Mobile has a 44×44 menu button with `aria-expanded`, opening a full-width panel. Proposed IA (needs approval, Phase 3/4): หน้าแรก · เกี่ยวกับโรงเรียน · ข่าวสาร · ITA · บริการ · ภาพกิจกรรม · ติดต่อ |
+| **Button** | Variants: `primary` (navy-800), `accent` (pink-600), `outline` (white, navy-200 border), `ghost` (link style), plus on-dark versions. Min height 44px, Plex 600, radius md, focus ring pink-500. Renders as `<a>` for navigation and `<button>` for actions; never nested |
+| **Card** | White, radius lg, `card` shadow, ink-100 border. Media is 16:10 and uses `next/image`. Variants: news, service (icon + title + description), stat |
+| **Badge** | Pill, Plex 600 12px, category colors from §1.2 |
+| **News / announcement item** | Badge, title (h3, 2–3 lines), `<time datetime>` formatted with `Intl.DateTimeFormat('th-TH')`. The whole card is clickable via one link on the title (stretched link), so screen readers hear the title once |
+| **Document row** (ITA/OIT, official documents) | O-code chip, title, meta line (file type, page count or size, publication date), and separate "ดูเอกสาร" and "ดาวน์โหลด" actions. Actions sit on the right on desktop and wrap below the title on mobile. Dates and file data are shown only when the Drive data actually provides them; nothing is invented |
+| **Page header** | Breadcrumb, h1, optional lead paragraph. Replaces per-page ad-hoc banners |
+| **Form field** | Visible label (Plex 600), 44px input, ink-300 border, hint text in ink-600, error text in pink-700 with `aria-describedby` |
+| **Footer** | navy-950 with a navy→pink 3px rule (the only gradient in the system). Contains address, phone, email from `SITE_CONFIG`, ITA link, privacy policy link (O10) and the affiliation link. Copyright year is computed |
+| **Icons** | Lucide only, 20–24px, `aria-hidden` when decorative. Replaces emoji icons |
+
+## 5. Motion
+
+- Durations of 150–250ms, ease-out, used for hover, focus and menu open.
+- Allowed: fade/slide-in of the mobile menu, image reveal on load, card shadow on hover.
+- Removed: Ken Burns zoom, hover scale/translate on every card, pulsing icons.
+- `prefers-reduced-motion` is already honored globally (Phase 1). Carousels already respect it.
+- Goal: remove `framer-motion` in Phase 3 if the landing page no longer needs it, which saves client JS (size to be measured).
+
+## 6. Implementation plan (after approval)
+
+1. `style:` add tokens to `app/globals.css` under `@theme` (colors, fonts, radius, shadows). Additive: existing classes keep working.
+2. `perf:`/`style:` fonts via `next/font`: Sarabun (thai + latin, 400/500/600) and IBM Plex Sans Thai (600/700) as CSS variables. Measure woff2 bytes before and after.
+3. `feat:` primitives in `components/ui/`: `Container`, `Section`, `Button`, `Card`, `Badge`, `PageHeader`, `DocumentRow`. Server Components, no new dependencies (no shadcn/Radix needed for these).
+4. `style:` migrate shared chrome first (Header, Footer, skip link, 404, loading), then verify screenshots at 5 widths.
+5. Phase 3 (landing page) and Phase 4 (ITA, gallery, staff, about) consume the primitives. Orange classes are removed page by page.
+
+Tailwind v4 token sketch:
+
+```css
+@theme {
+  --color-navy-50: oklch(0.975 0.020 266); /* … through navy-950 */
+  --color-pink-50: oklch(0.975 0.025 345); /* … through pink-950 */
+  --color-gold-50: oklch(0.975 0.019 88);  /* … */
+  --color-ink-50: oklch(0.976 0.004 271);  /* hand-tuned (#f6f7fa) so it differs from navy-50; … */
+  --color-ivory: #fbfaf7;
+  --font-heading: var(--font-plex-thai), system-ui, sans-serif;
+  --font-sans: var(--font-sarabun), system-ui, sans-serif;
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgb(12 32 109 / .06), 0 4px 16px rgb(12 32 109 / .06);
+}
+```
+
+Exact OKLCH values come from the same script that produced §1.1 (ink-50 is the one hand-tuned step), so the hex values in this document and the CSS stay identical.
+
+## 7. Open questions for the owner
+
+1. Approve navy + pink scales as shown, with pink shifted to hue 345° (more pink, less purple than the logo ring)? The alternative is to keep the logo's exact magenta hue of 330°.
+2. Retire orange entirely and keep gold only as a small support color?
+3. Approve IBM Plex Sans Thai (headings) + Sarabun (body)?
+4. Is "Bansamyaek School" the official English name? It is used in `SITE_CONFIG`. Verify the spelling (บ้านสามแยก is also romanized "Ban Sam Yaek" on Google Maps).
+5. The proposed main navigation (adding เกี่ยวกับโรงเรียน, ข่าวสาร, บริการ, ติดต่อ) is decided in Phase 3.
