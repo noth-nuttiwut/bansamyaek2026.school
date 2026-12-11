@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 4 follow-up (branch `design/phase-4-about`, 2026-12-11)
+
+- Video band back to the original school video (the other one shows a former director).
+- `/about`: classroom count and the unnumbered structure on the site plan removed (owner: no current data / not needed).
+- Homepage vision and history cards now link to the matching `/about` sections.
+- Homepage notices: ITA entry removed; procurement document pages shown as large previews.
+
 ## Phase 4 — About page, video and contact (branch `design/phase-4-about`, 2026-12-11)
 
 Approved by the owner; answers and verification in `docs/design/PHASE4_ABOUT_CONTACT_PROPOSAL.md` §6.

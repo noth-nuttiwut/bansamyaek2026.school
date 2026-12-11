@@ -58,15 +58,15 @@ Mission text is copied word for word. Only the Thai numerals are shown as Arabic
 
 ### 6.2 What was built
 - `lib/about.ts`: official Thai content (facts, missions, history, service area, plan places, PDF links), with the differences from the PDFs listed at the top. Philosophy and vision text stay in `dictionaries/th.ts` and are shared with the homepage.
-- `views/about.tsx`: photo hero with breadcrumb, 4 fact cards, sticky in-page navigation, philosophy/colours/address, vision band, 9 mission cards, history timeline with land/area/service-area card, site plan, director card (from the Drive staff folder via `lib/director.ts`, also used by the homepage) and the two original PDFs. The English `/en/about` shows the same Thai content (still in `(thai-content)`, `noindex`).
-- `components/about/SiteMap.tsx`: SVG redraw of the plan following the original layout (front road on top, field in the middle, north to the left). Hover or click a place, or use the numbered list (toggle buttons with `aria-pressed`), to highlight it and show its name; other places dim. Below 768px the plan scrolls sideways (focusable region) and the chosen place is scrolled into view. Colours are the `--map-*` variables in `globals.css` (light and dark). The drawing is not to scale; unnumbered items of the original (water tower, flagpole, trees, a small structure beside place 14) are decoration.
+- `views/about.tsx`: photo hero with breadcrumb, fact cards, sticky in-page navigation, philosophy/colours/address, vision band, 9 mission cards, history timeline with land/area/service-area card, site plan, director card (from the Drive staff folder via `lib/director.ts`, also used by the homepage) and the two original PDFs. The English `/en/about` shows the same Thai content (still in `(thai-content)`, `noindex`).
+- `components/about/SiteMap.tsx`: SVG redraw of the plan following the original layout (front road on top, field in the middle, north to the left). Hover or click a place, or use the numbered list (toggle buttons with `aria-pressed`), to highlight it and show its name; other places dim. Below 768px the plan scrolls sideways (focusable region) and the chosen place is scrolled into view. Colours are the `--map-*` variables in `globals.css` (light and dark). The drawing is not to scale; unnumbered items of the original (water tower, flagpole, trees) are decoration.
 - Homepage: `VideoBand` (navy band, video title, YouTube channel link, pink play button) and a redesigned `VisitContact` (navy panel with address, call / e-mail / directions tiles and Facebook / YouTube; decorative map card whose button loads the real Google map). The video facade is only rendered when the section nears the viewport, so its 150 KB thumbnail is not part of the first load.
 - Hero photo: `public/about/students-corridor.jpg` (Drive gallery file `1jBmc8GkmUl0tzCVzYLowQlTteeh-9aIu`, PDPA consent confirmed by the owner).
 
 ### 6.3 English drafts for owner review
 | Key | Draft |
 | --- | --- |
-| `home.video.title` | Video presentation: OBEC Moral School, 2-star level |
+| `home.video.title` | Khita Muay Thai: Muay Thai to music (Soft Power) |
 | `home.video.text` | A video presentation of Bansamyaek School, in Thai. More videos are on the school’s YouTube channel. |
 | `home.visit.mapPlace` | Ban Sam Yaek, Tha Bun Mi, Ko Chan |
 | `home.visit.directionsLabel` / `directionsAction` | Getting here / Directions in Google Maps |
@@ -79,8 +79,14 @@ Mission text is copied word for word. Only the Thai numerals are shown as Arabic
 - Keyboard (1440px): skip link, header, in-page navigation, plan region and the 14 list buttons in order, focus ring on every stop.
 - Lab performance (local, no throttling): /about LCP ~184–208 ms, CLS 0, JS 164/171 KB, images 38/179 KB (390/1440px). Homepage LCP ~188–216 ms after warm-up, CLS 0, images 86/190 KB (unchanged from Phase 3), JS 167/170 KB (+6/+5 KB).
 
-### 6.5 Open points
-- The video thumbnail shows "นางสาวสวิตตา ประเสริฐสาร" as director; the current director is นางสาวอัญสุรียา นามเหลา. Confirm the video is still suitable.
-- The original plan has a second pin "4" on the small structure beside place 14; it is drawn without a number. Confirm what it is.
-- "8 ห้องเรียน" is from the same 2566 document; confirm it is still current.
+### 6.5 Open points (resolved 2026-12-11)
+- Video: the owner went back to the original video (`c7u-j6fPDws`), because the other one shows a former director.
+- The second pin "4" beside place 14: not to be shown; the small structure was removed from the drawing.
+- "8 ห้องเรียน": no current figure, so the classroom fact card and the "รวมทั้งสิ้น 8 ห้องเรียน" phrase in the history text are not shown.
 
+### 6.6 Follow-up changes (2026-12-11)
+- Video band: original video "คีตะมวยไทย【SOFT POWER】โรงเรียนบ้านสามแยก" (title from YouTube oEmbed). The heading shows "คีตะมวยไทย (Soft Power)"; the full YouTube title names the player.
+- `/about`: three fact cards (founded, grade levels, area); on phones the area card spans both columns.
+- Homepage vision and history cards link to `/about#vision` and `/about#history` (localized) instead of the PDFs; the PDFs stay linked from `/about`.
+- Homepage notices card: the ITA entry is removed and the two procurement document pages are shown as large A4 previews (two columns, about 190px wide at 1440px), each opening the full page.
+- Verified on a local production build: typecheck, lint, build, route check 128/0; no horizontal overflow at 360/390/768/1024/1440 on `/`, `/about`, `/en`; anchors land below the sticky header; the video loads `c7u-j6fPDws` on play and nothing from YouTube before; homepage LCP 216–232 ms, CLS 0, images 90 KB at 390px.
