@@ -20,16 +20,20 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck, build and `npm audit` on p
 ## Project structure
 
 ```
-app/                  Routes (App Router). URLs are public: do not rename route folders without redirects.
+app/(th)/             Thai routes at the original unprefixed URLs. URLs are public: do not rename route
+                      folders without redirects.
+app/(en)/en/          English routes (/en/...). Pages under (thai-content)/ have English chrome and Thai content.
+views/                Page implementations shared by both languages (route files only import them)
+dictionaries/         UI strings: th.ts (defines the Dictionary type) and en.ts
 components/
-  layout/             Header, Footer (every page)
+  layout/             Top bar, header, footer (every page)
+  i18n/               Language switch, useLocale, "available in Thai" notice
   home/               Homepage sections
   ita/                ITA/OIT list, cards, document viewer, page header
   gallery/            Activity photo gallery and lightbox
   e-learning/         Lesson video player
   ui/                 Generic building blocks (ThemeToggle, buttonStyles)
-hooks/                Client hooks (carousel autoplay, reduced motion)
-lib/                  Data fetching, site config, SEO helpers, constants, utilities
+lib/                  Data fetching, site config, i18n and SEO helpers, constants, utilities
 types/                Shared TypeScript types
 public/               Static files served as-is. Files in public/flash-player/ are loaded by the Flash
                       lesson by their exact (Thai) names: do not rename them.
@@ -43,3 +47,11 @@ Navy blue + pink school colors, light and dark themes, IBM Plex Sans Thai (headi
 See [docs/design/DESIGN_SYSTEM.md](docs/design/DESIGN_SYSTEM.md). Use the semantic token classes
 (`bg-surface`, `text-fg`, `text-heading`, `bg-primary text-primary-fg`, `border-border`, …) rather than raw
 palette colors so that pages keep working in dark mode.
+
+## Languages
+
+Thai is the default at the existing URLs; English is at `/en/...`. Strings live in `dictionaries/`, never inline
+in components. Pages that are not translated yet show Thai content with a notice and are `noindex`.
+To translate a page, see [docs/design/PHASE3_LANDING_PROPOSAL.md §10.2](docs/design/PHASE3_LANDING_PROPOSAL.md).
+Do not machine-translate official names or documents; English drafts need owner review (§10.5).
+

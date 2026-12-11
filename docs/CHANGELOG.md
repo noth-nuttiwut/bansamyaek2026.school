@@ -1,5 +1,28 @@
 # Changelog
 
+## Phase 3 — Homepage redesign and Thai/English (branch `design/phase-3-landing`, 2026-12-11)
+
+Approved by the owner (answers recorded in `docs/design/PHASE3_LANDING_PROPOSAL.md` §10.1). Verified against a local production build in headless Chrome. Details and measurements: §10 of that document.
+
+### Bilingual
+- English at `/en/...`; every existing Thai URL is unchanged. `/th/...` redirects (308) to the unprefixed URL.
+- Two static root layouts (`app/(th)`, `app/(en)`) with page code in `views/`. A first version using `app/[lang]` + rewrites was replaced because Next.js 16.5 client routing looped on 404 prefetches (~1,000 requests each for /gallery and /e-learning).
+- Typed dictionaries (`dictionaries/th.ts`, `en.ts`); locale-aware links, dates (`th-TH` Buddhist calendar / `en-GB`), metadata, `og:locale` and JSON-LD.
+- Homepage translated (hreflang th/en/x-default, both in the sitemap). Other English pages show Thai content with `lang="th"` and an "available in Thai" notice, and are `noindex, follow` until translated.
+- Language switch in the top bar keeps the current page.
+- English drafts for the motto, philosophy, affiliation, departments and footer are listed for owner review (§10.5).
+
+### Homepage
+- New order: top bar, header with 8 items, static hero photo with the school name as `h1`, quick links, latest newsletters (O7) + official notices + Facebook posts, director and philosophy, grade levels (อนุบาล 1 – ป.6) with vision/history and departments, activity mosaic, teacher achievements, contact.
+- Facebook posts via the Page Plugin, loaded only on click (no token, no requests to Facebook before the click). The Google Map also loads only on click. Focus moves into the frame after loading.
+- Mobile menu: Escape closes it and returns focus to the button.
+- One phone format (038 209 086) everywhere; the footer aligns with the page content width.
+- Removed both carousels, `framer-motion` and the carousel hooks.
+
+### Measured (lab, local, no throttling)
+- LCP 1,584 → ~190 ms (390px), 2,136 → ~195 ms (1440px). JS 192 → 161 KB / 201 → 165 KB. Images on first load 220 → 86 KB / 624 → 190 KB. CLS 0.
+- Route check: 128 requests, 0 failures. Lint 0 problems, typecheck and build pass.
+
 ## Phase 2 — Design system and dark mode (branch `design/phase-2-design-system`, 2026-12-11)
 
 Approved by the owner. Verified against a local production build in headless Chrome (light and dark, 390px and 1440px).

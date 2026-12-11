@@ -1,6 +1,6 @@
 # Phase 3 — Landing Page and Bilingual Proposal
 
-Status: **proposal, awaiting owner approval** (2026-12-11).
+Status: **approved and implemented** on branch `design/phase-3-landing` (2026-12-11). Section 10 records the owner's answers, what was built, and where the implementation differs from this proposal: the routing in §6 was replaced, see §10.2.
 Visual mockup: `docs/design/landing-preview.html`. Open it in a browser; the bottom-right controls switch TH/EN, light/dark and the review notes. It uses the school's real photos, newsletter titles, director name and procurement notice from the Drive data. English text in it is a draft, and words that need owner review are flagged.
 
 ## 1. Current landing page (measured 2026-12-11, local production build, headless Chrome, no network throttling)
@@ -61,6 +61,8 @@ Mobile-first. Quick links 2×2 on phones and 4 across from 900px. Hero is bottom
 
 ## 6. Bilingual architecture (recommended: native Next.js, no new dependency)
 
+> Superseded in part: the `app/[lang]` + rewrite routing below was built first and then replaced by two static route trees. See §10.2.
+
 - **Routing:** move pages under `app/[lang]/` (`th`, `en`). A `proxy.ts` **rewrites** unprefixed URLs to `/th/...` internally, so every current Thai URL stays exactly the same (`/`, `/ita/O7`, `/about` …). English lives at `/en/...`. `/th/...` redirects (308) to the unprefixed URL so there is one canonical Thai URL. This follows the bundled Next.js 16 internationalization guide (`app/[lang]` + Proxy).
 - **Strings:** typed dictionaries `dictionaries/th.ts` and `dictionaries/en.ts`, loaded server-side with `getDictionary(lang)`. Components receive strings as props; no scattered conditionals.
 - **`<html lang>`** comes from the `[lang]` root layout. Metadata per locale with `alternates.languages` (hreflang th, en, x-default → Thai) and canonical per locale. Sitemap lists both.
@@ -93,3 +95,92 @@ Mobile-first. Quick links 2×2 on phones and 4 across from 900px. Hero is bottom
 3. **Official English name:** "Bansamyaek School" (current site) or "Ban Sam Yaek School" (Google Maps)?
 4. **Director's message** (optional, 2–3 sentences), or keep only the philosophy.
 5. **Award titles:** rename the Drive files with real titles, or show images without captions.
+
+## 10. Implementation record (2026-12-11)
+
+### 10.1 Owner answers (§9)
+
+1. Hero: the school's own building photo was not suitable; pick from the gallery. Used "เรียน 10" from บรรยากาศการเรียนการสอน (Drive id `1zIq03yg65GbTjPIGNvtXC_QJb5dAE8-r`), stored as `public/hero/classroom.jpg` (1706×960) so it is a static, preloaded LCP image.
+2. Grade levels: **อนุบาล 1 – ประถมศึกษาปีที่ 6** (owner corrected an earlier "ป.1–ป.6").
+3. English name: **Bansamyaek School**.
+4. Director: philosophy only (ปญฺญา นรนํ รตนํ), no personal message.
+5. Awards: images only, no captions. The Drive folder is "ผลงานของครู", so the section is titled ผลงานของครู.
+6. Added during implementation: the owner asked whether Facebook posts can appear on the site, because the Facebook page is updated more often. Implemented as the Facebook Page Plugin behind a click-to-load button (§10.4).
+
+### 10.2 Routing: two static root trees instead of `[lang]` + rewrites
+
+The first build followed §6 (`app/[lang]` with unprefixed URLs rewritten to `/th`). It passed every server-side route check, but in the browser Next.js 16.5's client-side "optimistic routing" broke it: after visiting `/en`, the router learned that `/<segment>` matches `[lang]` and predicted `/gallery` as `[lang]="gallery"`. The prefetch requests for that guess returned 404 and were retried about 1,000 times each for `/gallery` and `/e-learning`.
+
+Final structure, with no rewrites, no proxy and no `[lang]` segment:
+
+```
+app/(th)/layout.tsx              Thai root layout (<html lang="th">), serves the existing unprefixed URLs
+app/(th)/ita/[id]/page.tsx …     thin route files
+app/(en)/layout.tsx              English root layout (<html lang="en">)
+app/(en)/en/page.tsx             English homepage (translated)
+app/(en)/en/(thai-content)/…     English chrome, Thai content: <div lang="th"> + "available in Thai" notice
+views/*.tsx                      the page implementations, shared by both trees; take `lang` as a prop
+dictionaries/th.ts, en.ts        typed UI strings (th.ts defines the Dictionary type)
+lib/i18n.ts                      locales, localizePath, languageAlternates, formatDate
+```
+
+- Route files are generated wrappers (`import View, { metadata } from '@/views/x'`). They contain no logic.
+- `next.config.ts` keeps only the redirects `/th` and `/th/*` → unprefixed (308).
+- Unknown URLs: `[...rest]/page.tsx` in each tree with `generateStaticParams() { return [] }` and `notFound()`, so the response is a real 404 with the localized page. (A dynamic catch-all streamed behind `loading.tsx` and returned 200.)
+- Switching language is a full page load because the two languages use different root layouts. Navigation within one language stays client-side.
+
+**Adding an English translation of a page (Phase 4):** move its route folder from `app/(en)/en/(thai-content)/` to `app/(en)/en/`, put its strings in both dictionaries, and pass `translated: true` to `pageMetadata`. That turns on hreflang and removes `noindex`.
+
+### 10.3 SEO policy
+
+- Canonical is always the URL of the page's own language.
+- The homepage (`/`, `/en`) is translated: hreflang th, en, x-default (→ Thai), and both URLs are in the sitemap.
+- English pages whose content is still Thai only are `noindex, follow` with no hreflang, so search engines do not index a Thai page twice. Their links are still followed.
+- `og:locale` is `th_TH` or `en_GB`. The JSON-LD School name follows the page language.
+
+### 10.4 Homepage as built
+
+Top bar (phone, email, ITA, language switch) → header (8 items, desktop from 1280px, a menu button below that; Escape closes it and returns focus) → hero (static photo, school name, affiliation, motto, 2 CTAs) → 4 quick links → newsletters (newest 4 from O7, sorted by issue number), official notices (procurement + ITA), Facebook posts → director and philosophy → grade levels, vision/history PDFs, 4 departments → activity mosaic (5 chosen photos) → teacher achievements (8 images, no captions) → contact (video, address, phone, email, map).
+
+**Facebook posts:** the official Page Plugin in an iframe, loaded only when the visitor presses "แสดงโพสต์จาก Facebook". No app id, access token or Facebook JavaScript SDK is needed. Nothing is requested from Facebook before the click (no cookies or tracking on page load, PDPA). Width is measured on click (180–500px, the plugin's limits). The Graph API alternative was rejected: it needs a page access token, app review and a server to refresh the token. The Google Map uses the same click-to-load pattern. After either button is pressed, focus moves into the new frame.
+
+Removed: both carousels, `framer-motion`, the carousel hooks.
+
+### 10.5 English text for owner review
+
+Drafted by Claude, not official. Shown on `/en` only. The school's official names are not translated: Thai names stay in Thai with `lang="th"`, and newsletter titles are not translated or romanized.
+
+| Thai source | English draft |
+|---|---|
+| ขับเคลื่อนด้วยนวัตกรรม ทำโรงเรียนให้เหมือนบ้าน ประสานสัมพันธ์ชุมชน ยกระดับผลการเรียนรู้ สู่ทักษะในอนาคต | Driven by innovation, a school that feels like home, united with the community, raising learning outcomes, toward future skills |
+| ปัญญาเป็นแก้วของนรชน | Wisdom is the jewel of humankind. |
+| สพป.ชลบุรี เขต 2 | Chon Buri Primary Educational Service Area Office 2 |
+| ผู้อำนวยการโรงเรียนบ้านสามแยก | Director of Bansamyaek School |
+| งานวิชาการ / งบประมาณ / บุคลากร / บริหารทั่วไป | Academic / Budget / Personnel / General Administration |
+| อนุบาล 1 – ประถมศึกษาปีที่ 6 | Kindergarten 1 – Primary 6 |
+| ผลงานของครู | Teacher achievements |
+| สารบ้านสามแยก (newsletter) | not named in English: "Latest school newsletters" |
+| footer tagline | Quality education that develops learners to international standards, rooted in Thai identity. |
+| อ.เกาะจันทร์ จ.ชลบุรี | Ko Chan District, Chon Buri |
+
+### 10.6 Verification (local production build, headless Chrome)
+
+- `npm run typecheck`, `npm run lint` (0 problems), `next build` (exit 0).
+- Route script: 128 requests, 0 failures. Every existing URL and its `/en` counterpart return 200 with the right `<html lang>`; canonical/noindex/hreflang as in §10.3; `/th…` redirects 308; unknown URLs return 404.
+- Client navigation: no failed requests and no console errors on the homepage, after SPA navigation to /ita and /ita/O7, or on /en/ita/O7. (This test found the optimistic-routing 404 loop in §10.2.)
+- Screenshots: 360 (EN, dark), 390 (TH, light), 768 (TH, light), 1024 (TH, dark), 1440 (EN, light). No horizontal overflow at any width.
+- Keyboard: skip link first, logical Tab order, a visible focus ring on every element tested (26 stops); the mobile menu closes on Escape and focus returns to the button.
+- Facebook and map: 0 requests to Facebook or Google before the click; after the click the frames load at the measured width (Facebook 308px at 390, 500px at 1440) with no errors.
+
+Measured with the method in §1 (lab, local, no throttling, 3 runs each, identical results within ±20 ms):
+
+| | Before (390 / 1440) | After (390 / 1440) |
+|---|---|---|
+| LCP | 1,584 / 2,136 ms | ~190 / ~195 ms (the hero photo) |
+| CLS | 0 / 0.009 | 0 / 0 |
+| JS transferred | 192 / 201 KB | 161 / 165 KB |
+| Images transferred (first load) | 220 / 624 KB | 86 / 190 KB |
+| Fonts | 109 / 109 KB | 109 / 109 KB |
+
+These are lab numbers on a local server without throttling. They show the direction of the change, not what visitors on mobile networks see. Lighthouse mobile and field data (Vercel Speed Insights / CrUX) were not run.
+
