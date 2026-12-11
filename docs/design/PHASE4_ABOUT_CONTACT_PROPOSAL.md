@@ -1,6 +1,6 @@
 # Phase 4 — About page and homepage contact/video proposal
 
-Status: **proposal, awaiting owner approval** (2026-12-11).
+Status: **approved and implemented** on branch `design/phase-4-about` (2026-12-11). Owner answers and the build record: §6.
 Visual mockup: `docs/design/about-contact-preview.html` (open in a browser; bottom-right controls switch light/dark and the review notes).
 
 Requested by the owner: the About page "looks too plain" and should show the content of its two PDFs directly; the homepage contact and video section should be redesigned.
@@ -44,3 +44,43 @@ Mission text is copied word for word. Only the Thai numerals are shown as Arabic
 - The content goes in a typed data module (Thai), the page in `views/about.tsx`, and the site map in `public/about/`.
 - The page stays under `(thai-content)` for English until the content is translated. English drafts of the vision and missions would need owner review.
 - Verify at 360/390/768/1024/1440, light and dark, with keyboard and screen-reader checks (heading order, the legend list).
+
+## 6. Owner answers and implementation (2026-12-11)
+
+### 6.1 Answers
+1. Grade levels: **อนุบาล 1 – ประถมศึกษาปีที่ 6** (the PDF's "อนุบาลปีที่ 2" is out of date). The history text on the page uses อนุบาลปีที่ 1.
+2. The unlabelled 5–9 list in the vision PDF is left out.
+3. Student/staff counts: no current figures yet, so the counts box is not shown.
+4. Use the current e-mail; the PDF's old e-mail and dead BOPP link are not shown.
+5. Video: https://www.youtube.com/watch?v=3qXQ8YKVGqc ("VTR โรงเรียนคุณธรรม สพฐ ระดับ 2 ดาว โรงเรียนบ้านสามแยก", from YouTube oEmbed).
+6. The owner asked for the site plan to be redrawn with simple JavaScript instead of the PDF image.
+7. Place 14 of the plan ("พื้นหญ้า" in the PDF) is now the multipurpose building (dome) where students line up in the morning: shown as "อาคารอเนกประสงค์ (โดม)" with that note. The owner wrote "เอนกประสงค์"; the page uses the standard spelling "อเนกประสงค์".
+
+### 6.2 What was built
+- `lib/about.ts`: official Thai content (facts, missions, history, service area, plan places, PDF links), with the differences from the PDFs listed at the top. Philosophy and vision text stay in `dictionaries/th.ts` and are shared with the homepage.
+- `views/about.tsx`: photo hero with breadcrumb, 4 fact cards, sticky in-page navigation, philosophy/colours/address, vision band, 9 mission cards, history timeline with land/area/service-area card, site plan, director card (from the Drive staff folder via `lib/director.ts`, also used by the homepage) and the two original PDFs. The English `/en/about` shows the same Thai content (still in `(thai-content)`, `noindex`).
+- `components/about/SiteMap.tsx`: SVG redraw of the plan following the original layout (front road on top, field in the middle, north to the left). Hover or click a place, or use the numbered list (toggle buttons with `aria-pressed`), to highlight it and show its name; other places dim. Below 768px the plan scrolls sideways (focusable region) and the chosen place is scrolled into view. Colours are the `--map-*` variables in `globals.css` (light and dark). The drawing is not to scale; unnumbered items of the original (water tower, flagpole, trees, a small structure beside place 14) are decoration.
+- Homepage: `VideoBand` (navy band, video title, YouTube channel link, pink play button) and a redesigned `VisitContact` (navy panel with address, call / e-mail / directions tiles and Facebook / YouTube; decorative map card whose button loads the real Google map). The video facade is only rendered when the section nears the viewport, so its 150 KB thumbnail is not part of the first load.
+- Hero photo: `public/about/students-corridor.jpg` (Drive gallery file `1jBmc8GkmUl0tzCVzYLowQlTteeh-9aIu`, PDPA consent confirmed by the owner).
+
+### 6.3 English drafts for owner review
+| Key | Draft |
+| --- | --- |
+| `home.video.title` | Video presentation: OBEC Moral School, 2-star level |
+| `home.video.text` | A video presentation of Bansamyaek School, in Thai. More videos are on the school’s YouTube channel. |
+| `home.visit.mapPlace` | Ban Sam Yaek, Tha Bun Mi, Ko Chan |
+| `home.visit.directionsLabel` / `directionsAction` | Getting here / Directions in Google Maps |
+
+### 6.4 Verification (local production build, headless Chrome)
+- Typecheck and lint pass, `next build` exit 0, route check 128 requests / 0 failures.
+- Screenshots of /about and the homepage sections at 360, 390, 768, 1024 and 1440px in light and dark: no horizontal page overflow.
+- Site plan: legend toggle sets `aria-pressed`, shows the name, dims other places and scrolls the plan on a 390px screen; clicking a pin selects it.
+- Video and map: no YouTube embed or Google Maps requests before interaction; the play button is named "เล่นวิดีโอ <title>"; iframes load on click, focus moves to the map.
+- Keyboard (1440px): skip link, header, in-page navigation, plan region and the 14 list buttons in order, focus ring on every stop.
+- Lab performance (local, no throttling): /about LCP ~184–208 ms, CLS 0, JS 164/171 KB, images 38/179 KB (390/1440px). Homepage LCP ~188–216 ms after warm-up, CLS 0, images 86/190 KB (unchanged from Phase 3), JS 167/170 KB (+6/+5 KB).
+
+### 6.5 Open points
+- The video thumbnail shows "นางสาวสวิตตา ประเสริฐสาร" as director; the current director is นางสาวอัญสุรียา นามเหลา. Confirm the video is still suitable.
+- The original plan has a second pin "4" on the small structure beside place 14; it is drawn without a number. Confirm what it is.
+- "8 ห้องเรียน" is from the same 2566 document; confirm it is still current.
+

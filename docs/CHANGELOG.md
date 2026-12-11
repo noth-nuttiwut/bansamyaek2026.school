@@ -1,5 +1,15 @@
 # Changelog
 
+## Phase 4 — About page, video and contact (branch `design/phase-4-about`, 2026-12-11)
+
+Approved by the owner; answers and verification in `docs/design/PHASE4_ABOUT_CONTACT_PROPOSAL.md` §6.
+
+- `/about` rebuilt from the school's history and vision PDFs: facts, philosophy and colours, vision, 9 missions, history timeline, service area, director and the original PDFs. Content lives in `lib/about.ts`.
+- Interactive site plan (`components/about/SiteMap.tsx`), redrawn in SVG from the PDF plan; place 14 updated to the multipurpose building (dome) at the owner's request.
+- Homepage: separate video band (the owner's chosen video, correct title, YouTube channel link) and a redesigned contact section with call / e-mail / directions tiles and a click-to-load map card.
+- `lib/director.ts` shared by the homepage and /about; PDF links shared via `ABOUT_PDFS`.
+- The video facade renders when scrolled near, keeping its thumbnail out of the first load (homepage images unchanged at 86/190 KB).
+
 ## Phase 3 — Homepage redesign and Thai/English (branch `design/phase-3-landing`, 2026-12-11)
 
 Approved by the owner (answers recorded in `docs/design/PHASE3_LANDING_PROPOSAL.md` §10.1). Verified against a local production build in headless Chrome. Details and measurements: §10 of that document.
