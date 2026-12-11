@@ -1,67 +1,127 @@
-import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { ArrowRight, ExternalLink, Facebook, Mail, MapPin, Navigation, Phone, Youtube, type LucideIcon } from 'lucide-react';
 import MapEmbed from '@/components/home/MapEmbed';
 import SectionHeading from '@/components/home/SectionHeading';
-import VideoPresentation from '@/components/home/VideoPresentation';
 import type { Dictionary } from '@/dictionaries';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 
-const iconBox = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand';
+interface Action {
+  href: string;
+  label: string;
+  value: ReactNode;
+  Icon: LucideIcon;
+  external?: boolean;
+  breakAnywhere?: boolean;
+}
 
-/** Video, contact details and map. `id="contact"` is the target of the "Contact" menu item. */
+/** Address, call / e-mail / directions actions and the map. `id="contact"` is the "Contact" menu target. */
 export default function VisitContact({ dict }: { dict: Dictionary }) {
   const { visit } = dict.home;
+  const { contact, social } = SITE_CONFIG;
+  const [emailUser, emailDomain] = contact.email.split('@');
+  const actions: Action[] = [
+    { href: contact.phoneHref, label: visit.phoneLabel, value: contact.phoneDisplay, Icon: Phone },
+    {
+      href: `mailto:${contact.email}`,
+      label: visit.emailLabel,
+      // Prefer breaking the address before "@" on narrow screens.
+      value: (
+        <>
+          {emailUser}
+          <wbr />@{emailDomain}
+        </>
+      ),
+      Icon: Mail,
+      breakAnywhere: true,
+    },
+    { href: contact.mapsPlaceUrl, label: visit.directionsLabel, value: visit.directionsAction, Icon: Navigation, external: true },
+  ];
+  const socials = [
+    { href: social.facebook, label: 'Facebook', name: dict.footer.facebook, Icon: Facebook },
+    { href: social.youtube, label: 'YouTube', name: dict.footer.youtube, Icon: Youtube },
+  ];
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 md:px-8 md:py-20">
+    <section id="contact" aria-labelledby="contact-title" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 md:px-8 md:py-22">
       <SectionHeading id="contact-title" kicker={visit.kicker} title={visit.title} />
-      <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr]">
-        <div>
-          <h3 className="mb-3 font-heading text-lg font-bold text-heading">{visit.videoTitle}</h3>
-          <VideoPresentation title={visit.videoTitle} />
-        </div>
-        <div className="flex flex-col gap-6">
-          <dl className="grid gap-4">
-            <div className="flex gap-3">
-              <span className={iconBox}><MapPin className="h-5 w-5" aria-hidden="true" /></span>
-              <div>
-                <dt className="font-heading text-sm font-semibold text-fg-muted">{visit.addressLabel}</dt>
-                {/* The postal address is official Thai text; it is not translated. */}
-                <dd lang="th" className="text-fg">{SITE_CONFIG.contact.address}</dd>
-              </div>
+      <div className="grid gap-5 lg:grid-cols-[1fr_1.25fr] lg:gap-6">
+        <div className="relative isolate flex flex-col gap-6 overflow-hidden rounded-[22px] bg-[linear-gradient(160deg,var(--color-navy-900),var(--color-navy-950))] p-6 text-on-inverse sm:p-7">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-20 -bottom-20 -z-10 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgb(208_57_156/0.35),transparent_70%)]"
+          />
+          <div className="flex gap-3">
+            <span className="flex h-10.5 w-10.5 shrink-0 items-center justify-center rounded-xl bg-white/10 text-pink-300">
+              <MapPin className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h3 className="font-heading text-xl font-bold text-white">{visit.addressLabel}</h3>
+              {/* The postal address is official Thai text; it is not translated. */}
+              <p lang="th" className="mt-0.5 text-navy-100">{contact.address}</p>
             </div>
-            <div className="flex gap-3">
-              <span className={iconBox}><Phone className="h-5 w-5" aria-hidden="true" /></span>
-              <div>
-                <dt className="font-heading text-sm font-semibold text-fg-muted">{visit.phoneLabel}</dt>
-                <dd><a href={SITE_CONFIG.contact.phoneHref} className="text-fg underline-offset-4 hover:text-brand hover:underline">{SITE_CONFIG.contact.phoneDisplay}</a></dd>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <span className={iconBox}><Mail className="h-5 w-5" aria-hidden="true" /></span>
-              <div className="min-w-0">
-                <dt className="font-heading text-sm font-semibold text-fg-muted">{visit.emailLabel}</dt>
-                <dd className="break-all">
-                  <a href={`mailto:${SITE_CONFIG.contact.email}`} className="text-fg underline-offset-4 hover:text-brand hover:underline">
-                    {SITE_CONFIG.contact.email}
-                  </a>
-                </dd>
-              </div>
-            </div>
-          </dl>
+          </div>
+
+          <ul className="grid gap-2.5">
+            {actions.map(({ href, label, value, Icon, external, breakAnywhere }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="flex min-h-16 items-center gap-3.5 rounded-xl border border-white/12 bg-white/7 px-4 py-3 transition-colors hover:bg-white/14"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-navy-800">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm leading-tight text-navy-200">{label}</span>
+                    <span className={`block font-heading font-semibold leading-snug text-white ${breakAnywhere ? 'text-[0.9rem] [overflow-wrap:anywhere] min-[400px]:text-base' : ''}`}>
+                      {value}
+                    </span>
+                  </span>
+                  {external ? (
+                    <>
+                      <ExternalLink className="ml-auto h-5 w-5 shrink-0 text-navy-200" aria-hidden="true" />
+                      <span className="sr-only">{dict.common.newTab}</span>
+                    </>
+                  ) : (
+                    <ArrowRight className="ml-auto h-5 w-5 shrink-0 text-navy-200" aria-hidden="true" />
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+
           <div>
-            <MapEmbed src={SITE_CONFIG.contact.mapUrl} labels={{ title: visit.mapTitle, button: visit.mapButton, hint: visit.mapHint }} />
-            <a
-              href={SITE_CONFIG.contact.mapsPlaceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand underline-offset-4 hover:underline"
-            >
-              {visit.openInMaps}
-              <ExternalLink className="h-4 w-4" aria-hidden="true" />
-              <span className="sr-only">{dict.common.newTab}</span>
-            </a>
+            <p className="mb-2 text-sm text-navy-200">{visit.socialLabel}</p>
+            <ul className="flex flex-wrap gap-2.5">
+              {socials.map(({ href, label, name, Icon }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${name} ${dict.common.newTab}`}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 py-2 font-heading text-[0.95rem] font-semibold text-white transition-colors hover:bg-white/18"
+                  >
+                    <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
+
+        <MapEmbed
+          src={contact.mapUrl}
+          labels={{
+            title: visit.mapTitle,
+            button: visit.mapButton,
+            hint: visit.mapHint,
+            place: visit.mapPlace,
+            name: dict.common.schoolName,
+          }}
+        />
       </div>
     </section>
   );

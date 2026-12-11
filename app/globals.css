@@ -225,3 +225,78 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* School site plan on /about (components/about/SiteMap.tsx). */
+.site-map {
+  --map-ground: #f1f6ee;
+  --map-edge: #9fcfae;
+  --map-road: #cfd4de;
+  --map-road-text: #49505e;
+  --map-bldg: #dfe8ff;
+  --map-line: #1c3dbb;
+  --map-roof: #132d94;
+  --map-gold: #f7ecd3;
+  --map-gold-line: #9e7b03;
+  --map-pink: #ffe4f2;
+  --map-pink-line: #b00e81;
+  --map-clinic: #ffffff;
+  --map-field: #3e9b5b;
+  --map-field-2: #47a765;
+  --map-grass: #c6e6c9;
+  --map-tree: #2f8a4e;
+  --map-court: #f6d3a8;
+  --map-court-line: #b05a02;
+  --map-dome: #a9d4f2;
+  --map-pin: #b00e81;
+  --map-pin-fg: #ffffff;
+  --map-pin-ring: #ffffff;
+  --map-pin-on: #132d94;
+  --map-pin-on-fg: #ffffff;
+}
+
+[data-theme="dark"] .site-map {
+  --map-ground: #142030;
+  --map-edge: #2e5a40;
+  --map-road: #3a4356;
+  --map-road-text: #d4d9e3;
+  --map-bldg: #22325a;
+  --map-line: #a0bdff;
+  --map-roof: #759bf5;
+  --map-gold: #3b2f0f;
+  --map-gold-line: #daba6c;
+  --map-pink: #461e36;
+  --map-pink-line: #fc99d2;
+  --map-clinic: #2a3147;
+  --map-field: #2b6b40;
+  --map-field-2: #307649;
+  --map-grass: #24442e;
+  --map-tree: #4f9e66;
+  --map-court: #4a3119;
+  --map-court-line: #e5955d;
+  --map-dome: #1f4c6b;
+  --map-pin: #fc99d2;
+  --map-pin-fg: #350024;
+  --map-pin-ring: #101727;
+  --map-pin-on: #a0bdff;
+  --map-pin-on-fg: #061348;
+}
+
+/* Pink play button for the homepage video (react-lite-youtube-embed, see VideoPresentation.tsx). */
+.yt-lite > .lty-playbtn.play-accent {
+  width: 80px;
+  height: 80px;
+  border-radius: 9999px;
+  background-color: var(--color-pink-600);
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="%23fff"/></svg>');
+  background-size: 36px 36px;
+  background-position: 54% 50%;
+  box-shadow: 0 0 0 10px rgb(208 57 156 / 0.28);
+  filter: none;
+  opacity: 1;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.yt-lite:hover > .lty-playbtn.play-accent,
+.yt-lite > .lty-playbtn.play-accent:focus-visible {
+  box-shadow: 0 0 0 14px rgb(208 57 156 / 0.35);
+}

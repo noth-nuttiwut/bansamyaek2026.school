@@ -1,8 +1,7 @@
 import Image from 'next/image';
 import type { Dictionary } from '@/dictionaries';
+import { getDirector } from '@/lib/director';
 import { driveImageUrl } from '@/lib/driveFiles';
-import { getAllStaffImages } from '@/lib/googleDrive';
-import { cleanFileName } from '@/lib/utils';
 
 /**
  * Director photo and name from the Drive staff folder "ผู้บริหาร", with the school philosophy.
@@ -10,19 +9,17 @@ import { cleanFileName } from '@/lib/utils';
  */
 export default async function DirectorMessage({ dict }: { dict: Dictionary }) {
   const { director, philosophy } = dict.home;
-  const folder = (await getAllStaffImages()).find((item) => item.folder_name.includes('ผู้บริหาร'));
-  const photo = folder?.files[0];
-  // File names are the director's name; collapse the double space some uploads contain.
-  const name = photo ? cleanFileName(photo.file_name).replace(/\s+/g, ' ').trim() : null;
+  const person = await getDirector();
+  const name = person?.name;
 
   return (
     <section aria-labelledby="director-title" className="bg-surface-sunken py-16 md:py-20">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:px-8 lg:grid-cols-[320px_1fr] lg:gap-16">
-        {photo && name && (
+        {person && (
           <div className="relative mx-auto aspect-[4/5] w-full max-w-[320px] overflow-hidden rounded-2xl bg-surface-raised shadow-raised">
             <Image
-              src={driveImageUrl(photo.url, 800)}
-              alt={director.photoAlt(name)}
+              src={driveImageUrl(person.photoUrl, 800)}
+              alt={director.photoAlt(person.name)}
               fill
               sizes="320px"
               className="object-cover object-top"

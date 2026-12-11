@@ -5,6 +5,7 @@ import LatestNews from '@/components/home/LatestNews';
 import DirectorMessage from '@/components/home/DirectorMessage';
 import SchoolIdentity from '@/components/home/SchoolIdentity';
 import ActivityMosaic from '@/components/home/ActivityMosaic';
+import VideoBand from '@/components/home/VideoBand';
 import VisitContact from '@/components/home/VisitContact';
 import { getDictionary } from '@/dictionaries';
 import type { Locale } from '@/lib/i18n';
@@ -29,6 +30,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
       <DirectorMessage dict={dict} />
       <SchoolIdentity lang={lang} dict={dict} />
       <ActivityMosaic lang={lang} dict={dict} />
+      <VideoBand lang={lang} dict={dict} />
       <VisitContact dict={dict} />
     </div>
   );

@@ -2,11 +2,11 @@ import Link from 'next/link';
 import { BookOpen, Building2, Eye, FileText, GraduationCap, Users, Wallet, type LucideIcon } from 'lucide-react';
 import SectionHeading from '@/components/home/SectionHeading';
 import type { Dictionary } from '@/dictionaries';
+import { ABOUT_PDFS } from '@/lib/about';
 import { localizePath, type Locale } from '@/lib/i18n';
 
-// Official documents already linked from /about (unchanged URLs).
-const HISTORY_PDF = 'https://drive.google.com/file/d/1U5LdJd9xbfVaCs4AOShyqxjCwvGo7mtb/view?usp=drive_link';
-const VISION_PDF = 'https://drive.google.com/file/d/1J0CxquARL6pkzXKjnsVplJ72b7dMuXeC/view?usp=drive_link';
+// Official documents, also linked from /about.
+const { history: HISTORY_PDF, vision: VISION_PDF } = ABOUT_PDFS;
 
 type DeptKey = keyof Dictionary['home']['about']['departments'];
 const DEPARTMENTS: { key: DeptKey; Icon: LucideIcon; slug: string }[] = [
