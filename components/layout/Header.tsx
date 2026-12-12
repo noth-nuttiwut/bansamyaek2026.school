@@ -45,7 +45,7 @@ export default function Header({ lang, header, nav, common }: HeaderProps) {
 
   const desktopItem = (active: boolean) =>
     `rounded-lg px-3 py-2 font-heading text-[0.95rem] font-semibold transition-colors ${
-      active ? 'text-heading shadow-[inset_0_-3px_0_var(--color-pink-500)]' : 'text-fg-muted hover:bg-brand-soft hover:text-brand'
+      active ? 'text-heading shadow-[inset_0_-3px_0_var(--color-mark)]' : 'text-fg-muted hover:bg-brand-soft hover:text-brand'
     }`;
 
   const mobileItem = (active: boolean) =>

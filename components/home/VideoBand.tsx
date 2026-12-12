@@ -20,11 +20,11 @@ export default function VideoBand({ lang, dict }: { lang: Locale; dict: Dictiona
     <section aria-labelledby="video-title" className="relative isolate overflow-hidden bg-surface-inverse py-16 text-on-inverse md:py-22">
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-1/3 -left-[15%] -z-10 h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgb(28_61_187/0.55),transparent_65%)]"
+        className="pointer-events-none absolute -top-1/3 -left-[15%] -z-10 h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgb(var(--rgb-glow-a)/0.55),transparent_65%)]"
       />
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 md:px-8 lg:grid-cols-[1fr_1.5fr] lg:gap-12">
         <div>
-          <p className="mb-1.5 flex items-center gap-2 font-heading text-sm font-semibold text-pink-300">
+          <p className="mb-1.5 flex items-center gap-2 font-heading text-sm font-semibold text-band-accent">
             <span className="h-0.5 w-6 rounded-full bg-current" aria-hidden="true" />
             {video.kicker}
           </p>
@@ -32,11 +32,11 @@ export default function VideoBand({ lang, dict }: { lang: Locale; dict: Dictiona
             {video.title}
           </h2>
           {lang !== 'th' && (
-            <p lang="th" className="mt-2 font-heading text-navy-200">
+            <p lang="th" className="mt-2 font-heading text-on-inverse-muted">
               {VIDEO.youtubeTitle}
             </p>
           )}
-          <p className="mt-3 max-w-[44ch] text-navy-200">{video.text}</p>
+          <p className="mt-3 max-w-[44ch] text-on-inverse-muted">{video.text}</p>
           <a
             href={SITE_CONFIG.social.youtube}
             target="_blank"

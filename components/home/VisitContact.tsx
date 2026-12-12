@@ -45,19 +45,19 @@ export default function VisitContact({ dict }: { dict: Dictionary }) {
     <section id="contact" aria-labelledby="contact-title" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 md:px-8 md:py-22">
       <SectionHeading id="contact-title" kicker={visit.kicker} title={visit.title} />
       <div className="grid gap-5 lg:grid-cols-[1fr_1.25fr] lg:gap-6">
-        <div className="relative isolate flex flex-col gap-6 overflow-hidden rounded-[22px] bg-[linear-gradient(160deg,var(--color-navy-900),var(--color-navy-950))] p-6 text-on-inverse sm:p-7">
+        <div className="relative isolate flex flex-col gap-6 overflow-hidden rounded-[22px] bg-[linear-gradient(160deg,var(--color-band-from),var(--color-band-to))] p-6 text-on-inverse sm:p-7">
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -bottom-20 -z-10 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgb(208_57_156/0.35),transparent_70%)]"
+            className="pointer-events-none absolute -right-20 -bottom-20 -z-10 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgb(var(--rgb-glow-b)/0.35),transparent_70%)]"
           />
           <div className="flex gap-3">
-            <span className="flex h-10.5 w-10.5 shrink-0 items-center justify-center rounded-xl bg-white/10 text-pink-300">
+            <span className="flex h-10.5 w-10.5 shrink-0 items-center justify-center rounded-xl bg-white/10 text-band-accent">
               <MapPin className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
               <h3 className="font-heading text-xl font-bold text-white">{visit.addressLabel}</h3>
               {/* The postal address is official Thai text; it is not translated. */}
-              <p lang="th" className="mt-0.5 text-navy-100">{contact.address}</p>
+              <p lang="th" className="mt-0.5 text-on-inverse">{contact.address}</p>
             </div>
           </div>
 
@@ -69,22 +69,22 @@ export default function VisitContact({ dict }: { dict: Dictionary }) {
                   {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   className="flex min-h-16 items-center gap-3.5 rounded-xl border border-white/12 bg-white/7 px-4 py-3 transition-colors hover:bg-white/14"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-navy-800">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-band-ink">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-sm leading-tight text-navy-200">{label}</span>
+                    <span className="block text-sm leading-tight text-on-inverse-muted">{label}</span>
                     <span className={`block font-heading font-semibold leading-snug text-white ${breakAnywhere ? 'text-[0.9rem] [overflow-wrap:anywhere] min-[400px]:text-base' : ''}`}>
                       {value}
                     </span>
                   </span>
                   {external ? (
                     <>
-                      <ExternalLink className="ml-auto h-5 w-5 shrink-0 text-navy-200" aria-hidden="true" />
+                      <ExternalLink className="ml-auto h-5 w-5 shrink-0 text-on-inverse-muted" aria-hidden="true" />
                       <span className="sr-only">{dict.common.newTab}</span>
                     </>
                   ) : (
-                    <ArrowRight className="ml-auto h-5 w-5 shrink-0 text-navy-200" aria-hidden="true" />
+                    <ArrowRight className="ml-auto h-5 w-5 shrink-0 text-on-inverse-muted" aria-hidden="true" />
                   )}
                 </a>
               </li>
@@ -92,7 +92,7 @@ export default function VisitContact({ dict }: { dict: Dictionary }) {
           </ul>
 
           <div>
-            <p className="mb-2 text-sm text-navy-200">{visit.socialLabel}</p>
+            <p className="mb-2 text-sm text-on-inverse-muted">{visit.socialLabel}</p>
             <ul className="flex flex-wrap gap-2.5">
               {socials.map(({ href, label, name, Icon }) => (
                 <li key={href}>

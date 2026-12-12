@@ -12,9 +12,9 @@ export default function O8Page({ lang }: { lang: Locale }) {
       <div className="mx-auto mt-12 max-w-5xl px-5 md:px-8">
         <ItaPageHeader lang={lang} code="O8" title="Q&A ถาม-ตอบ" />
         <section className="space-y-8">
-          <div className="rounded-2xl bg-gradient-to-r from-navy-900 to-navy-700 p-10 text-white">
+          <div className="rounded-2xl bg-gradient-to-r from-band-from to-band-mid p-10 text-white">
             <h2 className="mb-3 text-3xl font-bold">Q&A ถาม-ตอบ</h2>
-            <p className="text-navy-100">ช่องทางสอบถามข้อมูลและคำถามที่พบบ่อยสำหรับผู้ปกครองและนักเรียน</p>
+            <p className="text-on-inverse">ช่องทางสอบถามข้อมูลและคำถามที่พบบ่อยสำหรับผู้ปกครองและนักเรียน</p>
           </div>
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">

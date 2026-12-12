@@ -58,8 +58,8 @@ export default async function StaffDepartmentPage({ lang, params }: { lang: Loca
         kicker={dict.home.about.departmentsTitle}
         title={name}
       >
-        <p className="mt-3 font-heading text-lg font-semibold text-navy-100">{staff.memberCount(count)}</p>
-        {staff.namesNote && <p className="mt-2 text-sm text-navy-200">{staff.namesNote}</p>}
+        <p className="mt-3 font-heading text-lg font-semibold text-on-inverse">{staff.memberCount(count)}</p>
+        {staff.namesNote && <p className="mt-2 text-sm text-on-inverse-muted">{staff.namesNote}</p>}
       </PageHero>
 
       <div className="mx-auto max-w-7xl px-5 md:px-8">

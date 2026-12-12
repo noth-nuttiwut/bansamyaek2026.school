@@ -33,8 +33,8 @@ export default function FlowchartPage({ lang }: { lang: Locale }) {
         title={FLOWCHART.title}
         titleLang={contentLang}
       >
-        <p className="mt-3 max-w-[60ch] text-lg text-navy-100">{t.intro}</p>
-        {dict.eLearning.contentNote && <p className="mt-4 text-sm text-navy-200">{dict.eLearning.contentNote}</p>}
+        <p className="mt-3 max-w-[60ch] text-lg text-on-inverse">{t.intro}</p>
+        {dict.eLearning.contentNote && <p className="mt-4 text-sm text-on-inverse-muted">{dict.eLearning.contentNote}</p>}
       </PageHero>
 
       <div className="mx-auto max-w-5xl space-y-8 px-5 pt-10 md:px-8 md:pt-14">

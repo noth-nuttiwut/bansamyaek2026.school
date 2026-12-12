@@ -66,7 +66,7 @@ export default async function StaffByDepartmentPage({ lang }: { lang: Locale }) 
         kicker={dict.nav.staff}
         title={staff.byDepartmentTitle}
       >
-        {staff.namesNote && <p className="mt-3 text-sm text-navy-200">{staff.namesNote}</p>}
+        {staff.namesNote && <p className="mt-3 text-sm text-on-inverse-muted">{staff.namesNote}</p>}
       </PageHero>
 
       <div className="mx-auto max-w-7xl px-5 pt-12 md:px-8 md:pt-16">

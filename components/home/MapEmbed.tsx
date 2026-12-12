@@ -54,7 +54,7 @@ export default function MapEmbed({ src, labels }: MapEmbedProps) {
         <circle cx="420" cy="250" r="90" fill="var(--accent)" opacity="0.08" />
       </svg>
       <div className="relative m-auto flex flex-col items-center gap-3 p-6 text-center">
-        <span className="flex h-16 w-16 -rotate-45 items-center justify-center rounded-[50%_50%_50%_0] bg-accent shadow-[0_12px_24px_rgb(176_14_129/0.35)]">
+        <span className="flex h-16 w-16 -rotate-45 items-center justify-center rounded-[50%_50%_50%_0] bg-accent shadow-[0_12px_24px_rgb(var(--rgb-accent-shadow)/0.35)]">
           <MapPin className="h-7 w-7 rotate-45 text-accent-fg" aria-hidden="true" />
         </span>
         <p className="rounded-xl border border-border bg-surface-raised px-4 py-2.5 font-heading font-semibold text-heading shadow-raised">

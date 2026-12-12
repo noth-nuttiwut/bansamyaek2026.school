@@ -22,7 +22,7 @@ export default function PageO5({ lang }: { lang: Locale }) {
             <div className="space-y-6 lg:col-span-5">
               <div className="rounded-2xl border border-border bg-surface-raised p-8 shadow-card">
                 <h2 className="mb-8 flex items-center gap-3 text-2xl font-bold text-heading">
-                  <span aria-hidden="true" className="h-8 w-1.5 rounded-full bg-pink-500" />
+                  <span aria-hidden="true" className="h-8 w-1.5 rounded-full bg-mark" />
                   ช่องทางการติดต่อ
                 </h2>
 
@@ -43,7 +43,7 @@ export default function PageO5({ lang }: { lang: Locale }) {
 
               <div className="flex items-center justify-between gap-4 rounded-2xl bg-surface-inverse p-7 text-white">
                 <div>
-                  <p className="mb-1 font-heading text-xs font-semibold uppercase tracking-widest text-pink-300">Social Connect</p>
+                  <p className="mb-1 font-heading text-xs font-semibold uppercase tracking-widest text-band-accent">Social Connect</p>
                   <h2 className="text-lg font-bold">ติดตามความเคลื่อนไหว</h2>
                 </div>
                 <a
@@ -51,7 +51,7 @@ export default function PageO5({ lang }: { lang: Locale }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook โรงเรียนบ้านสามแยก (เปิดในแท็บใหม่)"
-                  className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 transition-colors hover:bg-pink-600"
+                  className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 transition-colors hover:bg-band-cta"
                 >
                   <Facebook size={20} aria-hidden="true" />
                 </a>

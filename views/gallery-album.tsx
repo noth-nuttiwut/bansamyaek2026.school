@@ -59,7 +59,7 @@ export default async function GalleryAlbumPage({ lang, params }: { lang: Locale;
         title={album.name}
         titleLang="th"
       >
-        <p className="mt-3 font-heading text-lg font-semibold text-navy-100">{gallery.photoCount(total)}</p>
+        <p className="mt-3 font-heading text-lg font-semibold text-on-inverse">{gallery.photoCount(total)}</p>
       </PageHero>
 
       <div className="mx-auto max-w-7xl px-5 md:px-8">

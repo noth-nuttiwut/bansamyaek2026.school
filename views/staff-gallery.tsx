@@ -42,14 +42,14 @@ export default async function StaffDirectoryPage({ lang }: { lang: Locale }) {
         kicker={dict.nav.staff}
         title={staff.title}
       >
-        <p className="mt-3 max-w-[56ch] text-lg text-navy-100">{staff.intro}</p>
+        <p className="mt-3 max-w-[56ch] text-lg text-on-inverse">{staff.intro}</p>
         {headcount > 0 && (
           <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 font-heading text-sm font-semibold text-white ring-1 ring-white/15">
             <Users className="h-4 w-4" aria-hidden="true" />
             {staff.stats(headcount, departments.length)}
           </p>
         )}
-        {staff.namesNote && <p className="mt-4 text-sm text-navy-200">{staff.namesNote}</p>}
+        {staff.namesNote && <p className="mt-4 text-sm text-on-inverse-muted">{staff.namesNote}</p>}
       </PageHero>
 
       <div className="mx-auto max-w-7xl space-y-14 px-5 pt-12 md:space-y-20 md:px-8 md:pt-16">

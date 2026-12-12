@@ -112,25 +112,25 @@ export default function FlashLesson({ file, title, titleLang, labels }: FlashLes
           <div className="absolute inset-0 isolate flex flex-col items-center justify-center gap-4 overflow-hidden p-6 text-center text-white">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -top-1/3 -right-[10%] -z-10 h-[140%] w-[70%] rounded-full bg-[radial-gradient(circle,rgb(28_61_187/0.55),transparent_65%)]"
+              className="pointer-events-none absolute -top-1/3 -right-[10%] -z-10 h-[140%] w-[70%] rounded-full bg-[radial-gradient(circle,rgb(var(--rgb-glow-a)/0.55),transparent_65%)]"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-1/2 -left-[10%] -z-10 h-[120%] w-[60%] rounded-full bg-[radial-gradient(circle,rgb(208_57_156/0.25),transparent_65%)]"
+              className="pointer-events-none absolute -bottom-1/2 -left-[10%] -z-10 h-[120%] w-[60%] rounded-full bg-[radial-gradient(circle,rgb(var(--rgb-glow-b)/0.25),transparent_65%)]"
             />
-            <MonitorPlay className="h-10 w-10 text-pink-300 md:h-12 md:w-12" aria-hidden="true" />
+            <MonitorPlay className="h-10 w-10 text-band-accent md:h-12 md:w-12" aria-hidden="true" />
             <p lang={titleLang} className="max-w-[30ch] text-lg font-bold md:text-2xl">
               {title}
             </p>
             <button
               type="button"
               onClick={start}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 font-heading font-bold text-navy-900 shadow-lg transition-transform hover:scale-[1.03] motion-reduce:transition-none"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 font-heading font-bold text-band-ink shadow-lg transition-transform hover:scale-[1.03] motion-reduce:transition-none"
             >
               {failed ? <RotateCcw className="h-5 w-5" aria-hidden="true" /> : <MonitorPlay className="h-5 w-5" aria-hidden="true" />}
               {failed ? labels.retry : labels.start}
             </button>
-            <p className="text-sm text-navy-200">{labels.size}</p>
+            <p className="text-sm text-on-inverse-muted">{labels.size}</p>
           </div>
         )}
         {status === 'loading' && !attached && (

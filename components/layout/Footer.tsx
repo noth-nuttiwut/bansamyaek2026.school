@@ -26,7 +26,7 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dictionary 
               href={SITE_CONFIG.social.facebook}
               {...external}
               aria-label={`${footer.facebook} ${common.newTab}`}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-pink-600"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-band-cta"
             >
               <Facebook className="h-5 w-5" aria-hidden="true" />
             </Link>
@@ -34,7 +34,7 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dictionary 
               href={SITE_CONFIG.social.youtube}
               {...external}
               aria-label={`${footer.youtube} ${common.newTab}`}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-pink-600"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-band-cta"
             >
               <Youtube className="h-5 w-5" aria-hidden="true" />
             </Link>
@@ -46,17 +46,17 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dictionary 
           <ul className="space-y-3 text-sm">
             <li>
               <a href={SITE_CONFIG.contact.phoneHref} className={`flex items-start gap-2 ${linkStyle}`}>
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-pink-300" aria-hidden="true" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-band-accent" aria-hidden="true" />
                 {SITE_CONFIG.contact.phoneDisplay}
               </a>
             </li>
             <li>
               <a href={`mailto:${SITE_CONFIG.contact.email}`} className={`flex items-start gap-2 break-all ${linkStyle}`}>
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-pink-300" aria-hidden="true" />{SITE_CONFIG.contact.email}
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-band-accent" aria-hidden="true" />{SITE_CONFIG.contact.email}
               </a>
             </li>
             <li className="flex items-start gap-2">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-pink-300" aria-hidden="true" />{footer.location}
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-band-accent" aria-hidden="true" />{footer.location}
             </li>
           </ul>
         </div>
@@ -85,7 +85,7 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dictionary 
       </div>
 
       <div className="mx-auto mt-12 max-w-7xl px-5 md:px-8">
-        <div className="h-[3px] rounded-full bg-gradient-to-r from-navy-500 to-pink-500" aria-hidden="true" />
+        <div className="h-[3px] rounded-full bg-gradient-to-r from-mark-2 to-mark" aria-hidden="true" />
         <p className="pt-6 text-center text-sm">© {year} <span lang="th">โรงเรียนบ้านสามแยก</span> · <span lang="en">Bansamyaek School</span></p>
       </div>
     </footer>

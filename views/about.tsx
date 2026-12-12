@@ -91,7 +91,7 @@ export default async function AboutPage({ lang }: { lang: Locale }) {
   return (
     <div className="bg-surface">
       {/* Hero */}
-      <section aria-labelledby="about-title" className="relative isolate overflow-hidden bg-navy-950 text-white">
+      <section aria-labelledby="about-title" className="relative isolate overflow-hidden bg-band-deep text-white">
         <Image
           src={heroPhoto}
           alt=""
@@ -104,10 +104,10 @@ export default async function AboutPage({ lang }: { lang: Locale }) {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(6_19_72/0.55),rgb(6_19_72/0.93)_70%)] lg:bg-[linear-gradient(90deg,rgb(6_19_72/0.95)_0%,rgb(6_19_72/0.82)_45%,rgb(6_19_72/0.25)_100%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(var(--rgb-overlay)/0.55),rgb(var(--rgb-overlay)/0.93)_70%)] lg:bg-[linear-gradient(90deg,rgb(var(--rgb-overlay)/0.95)_0%,rgb(var(--rgb-overlay)/0.82)_45%,rgb(var(--rgb-overlay)/0.25)_100%)]"
         />
         <div className={`${wrap} pt-14 pb-28 lg:pt-22 lg:pb-36`}>
-          <nav aria-label="เส้นทาง" className="mb-6 text-sm text-navy-200">
+          <nav aria-label="เส้นทาง" className="mb-6 text-sm text-on-inverse-muted">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
                 <Link href={localizePath(lang, '/')} className="underline underline-offset-4 hover:text-white">
@@ -118,11 +118,11 @@ export default async function AboutPage({ lang }: { lang: Locale }) {
               <li aria-current="page">เกี่ยวกับโรงเรียน</li>
             </ol>
           </nav>
-          <Kicker className="text-pink-300">เกี่ยวกับโรงเรียน</Kicker>
+          <Kicker className="text-band-accent">เกี่ยวกับโรงเรียน</Kicker>
           <h1 id="about-title" className="max-w-[16ch] text-[clamp(2.1rem,5vw,3.4rem)] font-bold leading-[1.2] text-white">
             {SITE_CONFIG.schoolName}
           </h1>
-          <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-navy-100">
+          <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-on-inverse">
             {HISTORY.intro} {AFFILIATION}
           </p>
         </div>
@@ -221,14 +221,14 @@ export default async function AboutPage({ lang }: { lang: Locale }) {
       >
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -bottom-56 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(208_57_156/0.28),transparent_65%)]"
+          className="pointer-events-none absolute -right-24 -bottom-56 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(var(--rgb-glow-b)/0.28),transparent_65%)]"
         />
         <div className={`${wrap} relative`}>
-          <h2 id="vision-title" className="flex items-center gap-2 font-heading text-[0.95rem] font-semibold text-pink-300">
+          <h2 id="vision-title" className="flex items-center gap-2 font-heading text-[0.95rem] font-semibold text-band-accent">
             <span className="h-0.5 w-6 rounded-full bg-current" aria-hidden="true" />
             วิสัยทัศน์
           </h2>
-          <span aria-hidden="true" className="mt-5 block h-10 font-serif text-7xl leading-none text-pink-300">
+          <span aria-hidden="true" className="mt-5 block h-10 font-serif text-7xl leading-none text-band-accent">
             “
           </span>
           <blockquote>
@@ -237,7 +237,7 @@ export default async function AboutPage({ lang }: { lang: Locale }) {
                 <span key={word}>
                   {i > 0 && ' '}
                   {before}
-                  <span className="text-pink-300">{word}</span>
+                  <span className="text-band-accent">{word}</span>
                   {after}
                 </span>
               ))}

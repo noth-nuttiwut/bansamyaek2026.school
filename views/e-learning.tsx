@@ -88,12 +88,12 @@ export default async function ELearningPage({ lang }: { lang: Locale }) {
         kicker={dict.nav.eLearning}
         title={t.title}
       >
-        <p className="mt-3 max-w-[56ch] text-lg text-navy-100">{t.intro}</p>
+        <p className="mt-3 max-w-[56ch] text-lg text-on-inverse">{t.intro}</p>
         <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 font-heading text-sm font-semibold text-white ring-1 ring-white/15">
           <BookOpen className="h-4 w-4" aria-hidden="true" />
           {t.stats(subjects.length + 1, lessonTotal)}
         </p>
-        {t.contentNote && <p className="mt-4 text-sm text-navy-200">{t.contentNote}</p>}
+        {t.contentNote && <p className="mt-4 text-sm text-on-inverse-muted">{t.contentNote}</p>}
       </PageHero>
 
       <section aria-labelledby="subjects-title" className="mx-auto max-w-7xl px-5 pt-12 md:px-8 md:pt-16">

@@ -83,7 +83,7 @@ export default async function ActivityMosaic({ lang, dict }: { lang: Locale; dic
                     />
                     <figcaption
                       lang="th"
-                      className="absolute bottom-2 left-2 rounded-md bg-navy-950/80 px-2 py-0.5 font-heading text-xs font-semibold text-white"
+                      className="absolute bottom-2 left-2 rounded-md bg-band-deep/80 px-2 py-0.5 font-heading text-xs font-semibold text-white"
                     >
                       {photo.album}
                     </figcaption>

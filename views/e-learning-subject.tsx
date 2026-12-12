@@ -59,7 +59,7 @@ export default async function ELearningSubjectPage({ lang, params }: { lang: Loc
           <PlayCircle className="h-4 w-4" aria-hidden="true" />
           {t.lessonCount(subject.lessons.length)}
         </p>
-        {t.contentNote && <p className="mt-4 text-sm text-navy-200">{t.contentNote}</p>}
+        {t.contentNote && <p className="mt-4 text-sm text-on-inverse-muted">{t.contentNote}</p>}
       </PageHero>
 
       <div className="mx-auto grid max-w-7xl gap-10 px-5 pt-10 md:px-8 md:pt-14 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-12">

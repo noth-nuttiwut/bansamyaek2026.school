@@ -80,7 +80,7 @@ export default function VideoPresentation({ id, title, announce }: VideoPresenta
           <span aria-hidden="true" className="pointer-events-none absolute inset-0 group-focus-visible:shadow-[inset_0_0_0_6px_#fff]" />
           <span
             aria-hidden="true"
-            className="relative flex h-20 w-20 items-center justify-center rounded-full bg-pink-600 text-white shadow-[0_0_0_10px_rgb(208_57_156/0.28)] transition-shadow group-hover:shadow-[0_0_0_14px_rgb(208_57_156/0.35)] group-focus-visible:shadow-[0_0_0_14px_rgb(208_57_156/0.35)] motion-reduce:transition-none"
+            className="relative flex h-20 w-20 items-center justify-center rounded-full bg-band-cta text-white shadow-[0_0_0_10px_rgb(208_57_156/0.28)] transition-shadow group-hover:shadow-[0_0_0_14px_rgb(208_57_156/0.35)] group-focus-visible:shadow-[0_0_0_14px_rgb(208_57_156/0.35)] motion-reduce:transition-none"
           >
             <Play className="ml-1 h-9 w-9 fill-current" />
           </span>

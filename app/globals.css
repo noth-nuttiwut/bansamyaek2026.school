@@ -56,8 +56,8 @@
   --color-ink-950: #151a26;
 
   --radius-card: 1rem;
-  --shadow-card: 0 1px 2px rgb(12 32 109 / 0.06), 0 4px 16px rgb(12 32 109 / 0.06);
-  --shadow-raised: 0 2px 4px rgb(12 32 109 / 0.08), 0 12px 32px rgb(12 32 109 / 0.1);
+  --shadow-card: 0 1px 2px rgb(var(--rgb-shadow) / 0.06), 0 4px 16px rgb(var(--rgb-shadow) / 0.06);
+  --shadow-raised: 0 2px 4px rgb(var(--rgb-shadow) / 0.08), 0 12px 32px rgb(var(--rgb-shadow) / 0.1);
 }
 
 /* Semantic tokens: utilities such as bg-surface, text-fg, border-border, bg-primary. */
@@ -90,6 +90,20 @@
   --color-focus: var(--focus);
   --color-on-inverse: var(--on-inverse);
   --color-on-inverse-muted: var(--on-inverse-muted);
+  --color-on-inverse-strong: var(--on-inverse-strong);
+  /* Dark bands (heroes, video band, footer cards): same in light and dark themes. */
+  --color-band-deep: var(--band-deep);
+  --color-band-from: var(--band-from);
+  --color-band-mid: var(--band-mid);
+  --color-band-to: var(--band-to);
+  --color-band-ink: var(--band-ink);
+  --color-band-accent: var(--band-accent);
+  --color-band-accent-soft: var(--band-accent-soft);
+  --color-band-cta: var(--band-cta);
+  --color-band-cta-hover: var(--band-cta-hover);
+  /* Small brand marks: active nav underline, loading spinner, footer rule. */
+  --color-mark: var(--mark);
+  --color-mark-2: var(--mark-2);
 
   /* Current ITA section accent. An element picks its section with sectionStyle(n) (components/ita/itaSections.ts). */
   --color-sec: var(--sec-solid);
@@ -125,6 +139,26 @@
   --focus: #d0399c;
   --on-inverse: #e5edff;
   --on-inverse-muted: #c8d9fe;
+  --on-inverse-strong: #f4f7fe;
+
+  /* Band and mark colours do not change with the light/dark theme (the bands are dark in both). */
+  --band-deep: #061348;
+  --band-from: #0c206d;
+  --band-mid: #1c3dbb;
+  --band-to: #061348;
+  --band-ink: #0c206d;
+  --band-accent: #fc99d2;
+  --band-accent-soft: #ffc6e5;
+  --band-cta: #b00e81;
+  --band-cta-hover: #8d0366;
+  --mark: #d0399c;
+  --mark-2: #4d77ea;
+  /* RGB channels for colours used with alpha: rgb(var(--rgb-…) / a). */
+  --rgb-shadow: 12 32 109;
+  --rgb-overlay: 6 19 72;
+  --rgb-glow-a: 28 61 187;
+  --rgb-glow-b: 208 57 156;
+  --rgb-accent-shadow: 176 14 129;
 
   /* Default section accent (section 1); overridden per element by sectionStyle(). */
   --sec-solid: var(--sec-1-solid); --sec-on: var(--sec-1-on); --sec-soft: var(--sec-1-soft); --sec-text: var(--sec-1-text);

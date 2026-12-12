@@ -32,7 +32,7 @@ export default async function GalleryPage({ lang }: { lang: Locale }) {
         kicker={dict.nav.gallery}
         title={gallery.title}
       >
-        <p className="mt-3 max-w-[56ch] text-lg text-navy-100">{gallery.intro}</p>
+        <p className="mt-3 max-w-[56ch] text-lg text-on-inverse">{gallery.intro}</p>
         {albums.length > 0 && (
           <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 font-heading text-sm font-semibold text-white ring-1 ring-white/15">
             <Images className="h-4 w-4" aria-hidden="true" />
