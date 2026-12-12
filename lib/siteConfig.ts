@@ -3,11 +3,12 @@
 /**
  * Public base URL of the site, used for canonical URLs, Open Graph, sitemap and robots.
  * On Vercel, VERCEL_PROJECT_PRODUCTION_URL is the project's production domain (and follows a
- * custom domain if one is added later). The fallback is the URL previously hard-coded as og:url.
+ * custom domain if one is added later). The fallback, used by builds outside Vercel, is the current
+ * production domain (verified 2026-12-12; the old og:url domain bansamyaek2026-school.vercel.app returns 404).
  */
 export const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "https://bansamyaek2026-school.vercel.app";
+  : "https://bansamyaek-school.vercel.app";
 
 export const SITE_CONFIG = {
   schoolName: "โรงเรียนบ้านสามแยก",
