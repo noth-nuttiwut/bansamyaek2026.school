@@ -44,7 +44,7 @@ export default function FacebookVideo({ embedUrl, title, titleLang, labels }: Fa
         <button
           type="button"
           onClick={() => setPlaying(true)}
-          className="group absolute inset-0 isolate flex w-full flex-col items-center justify-center gap-4 overflow-hidden p-6 text-center text-white"
+          className="group absolute inset-0 isolate flex w-full flex-col items-center justify-center gap-4 overflow-hidden p-6 text-center text-white focus-visible:outline-offset-[-3px] focus-visible:shadow-[inset_0_0_0_6px_#fff]"
         >
           <span
             aria-hidden="true"

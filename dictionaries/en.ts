@@ -35,7 +35,7 @@ const en: Dictionary = {
     darkTitle: 'Dark mode',
     lightTitle: 'Light mode',
     languageLabel: 'Choose language',
-    contactLinks: 'Contact',
+    topBar: 'Contact and quick links',
     itaShort: 'ITA public information',
   },
   nav: {

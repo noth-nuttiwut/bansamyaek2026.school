@@ -26,7 +26,8 @@ export default function LanguageSwitch({ label, className = '' }: { label: strin
                 lang={lang}
                 aria-current={active ? 'true' : undefined}
                 // Switching language changes every string; scroll to the top like a normal navigation.
-                className={`flex min-h-8 min-w-11 items-center justify-center px-3 font-heading text-sm font-semibold transition-colors ${
+                // The list clips its corners, so the focus outline is drawn inside the link.
+                className={`flex min-h-8 min-w-11 items-center justify-center px-3 font-heading text-sm font-semibold transition-colors focus-visible:outline-offset-[-3px] ${
                   active ? 'bg-white text-navy-950' : 'text-on-inverse hover:bg-white/15'
                 }`}
               >

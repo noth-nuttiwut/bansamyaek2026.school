@@ -32,7 +32,7 @@ const th = {
     darkTitle: 'โหมดมืด',
     lightTitle: 'โหมดสว่าง',
     languageLabel: 'เลือกภาษา',
-    contactLinks: 'ช่องทางติดต่อ',
+    topBar: 'ติดต่อและลิงก์ด่วน',
     itaShort: 'ITA ข้อมูลสาธารณะ',
   },
   nav: {
