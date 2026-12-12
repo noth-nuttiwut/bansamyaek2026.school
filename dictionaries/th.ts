@@ -114,6 +114,52 @@ const th = {
     namesNote: '',
     empty: 'ยังไม่มีข้อมูลบุคลากรในขณะนี้',
   },
+  eLearning: {
+    /** Kept from the previous E-Learning page. */
+    title: 'คลังบทเรียนออนไลน์',
+    intro: 'เรียนรู้ได้ทุกที่ ทุกเวลา กับคุณครูโรงเรียนบ้านสามแยก',
+    description: 'บทเรียนและสื่อการสอนออนไลน์จากคุณครูโรงเรียนบ้านสามแยก เรียนรู้ได้ทุกที่ ทุกเวลา',
+    stats: (subjects: number, lessons: number) => `${subjects} วิชา · ${lessons} บทเรียน`,
+    subjectsTitle: 'เลือกวิชา',
+    lessonCount: (count: number) => `${count} บทเรียน`,
+    moreLessons: (count: number) => `และอีก ${count} บทเรียน`,
+    enter: 'เข้าสู่บทเรียน',
+    interactive: 'สื่อการสอนแบบโต้ตอบ',
+    lesson: (n: number) => `บทเรียนที่ ${n}`,
+    subjectTitle: (subject: string) => `บทเรียนออนไลน์วิชา ${subject}`,
+    subjectDescription: (subject: string) =>
+      `คลังสื่อการสอนและบทเรียนออนไลน์วิชา ${subject} สำหรับนักเรียนโรงเรียนบ้านสามแยก เรียนรู้ได้ทุกที่ทุกเวลา`,
+    lessonsNav: 'รายการบทเรียน',
+    play: 'เล่นวิดีโอ',
+    playSource: 'จาก Facebook',
+    playNote: 'วิดีโอจะเริ่มโหลดจาก Facebook เมื่อกดเล่น',
+    videoTitle: (lesson: string) => `วิดีโอบทเรียน: ${lesson}`,
+    openFacebook: 'เปิดวิดีโอใน Facebook',
+    openVideo: 'เปิดวิดีโอ',
+    allSubjects: 'ดูวิชาอื่น',
+    /** Shown on English pages only. */
+    contentNote: '',
+    empty: 'ยังไม่มีบทเรียนในขณะนี้',
+    flowchart: {
+      description: 'สื่อการสอนนวัตกรรมเรื่อง FlowChart สำหรับนักเรียนโรงเรียนบ้านสามแยก',
+      intro: 'สื่อการสอนแบบโต้ตอบ มีจุดประสงค์การเรียนรู้ บทเรียน แบบทดสอบก่อนเรียนและหลังเรียน',
+      start: 'เริ่มบทเรียน',
+      size: (mb: number) => `ต้องดาวน์โหลดข้อมูลประมาณ ${mb} MB เหมาะกับการใช้ Wi-Fi`,
+      loading: 'กำลังโหลดบทเรียน…',
+      ready: 'บทเรียนพร้อมแล้ว',
+      error: 'โหลดบทเรียนไม่สำเร็จ กรุณาลองอีกครั้ง',
+      unsupported: 'เบราว์เซอร์นี้เล่นบทเรียนไม่ได้ กรุณาลองเบราว์เซอร์อื่น',
+      retry: 'ลองอีกครั้ง',
+      playerLabel: 'บทเรียน FlowChart',
+      tipsTitle: 'คำแนะนำการใช้งาน',
+      /** Kept from the previous page. */
+      tips: [
+        'สื่อการสอนนี้ใช้เทคโนโลยี Ruffle เพื่อจำลองการทำงานของ Flash',
+        'หากภาพไม่แสดงผล ให้ลองรีเฟรชหน้าจออีกครั้ง',
+        'รองรับการใช้งานบนคอมพิวเตอร์และแท็บเล็ตได้ดีที่สุด',
+      ],
+    },
+  },
   home: {
     hero: {
       affiliation: 'สังกัด สพป.ชลบุรี เขต 2',

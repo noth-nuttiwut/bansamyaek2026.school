@@ -81,7 +81,8 @@ function toElearningVideo(value: unknown): ElearningVideo | null {
   if (!url || (typeof value.id !== 'string' && typeof value.id !== 'number')) return null;
   return {
     id: String(value.id),
-    name: asString(value.name) ?? '',
+    // A lesson titled only with a number arrives as a JSON number (e.g. 2).
+    name: asString(value.name) ?? (typeof value.name === 'number' ? String(value.name) : ''),
     description: asString(value.description) ?? '',
     url,
   };

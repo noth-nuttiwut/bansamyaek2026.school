@@ -1,5 +1,8 @@
 // Route entry generated for the bilingual structure; the page lives in views/.
-import { metadata } from '@/views/flowchart-meta';
+import View, { metadata } from '@/views/flowchart';
 
-export { default } from '@/views/flowchart';
 export const generateMetadata = () => metadata('th');
+
+export default function Page() {
+  return <View lang="th" />;
+}

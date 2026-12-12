@@ -3,7 +3,7 @@ import { SITE_URL } from '@/lib/siteConfig';
 import { sectionItems } from '@/lib/constants';
 import { getAlbums, albumPath } from '@/lib/gallery';
 import { departmentPath, getStaff } from '@/lib/staff';
-import { getELearningData } from '@/lib/googleDrive';
+import { FLOWCHART, getSubjects, subjectPath } from '@/lib/elearning';
 import { languageAlternates, localizePath } from '@/lib/i18n';
 
 // Regenerate with the same cadence as the Drive-backed pages.
@@ -25,7 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       alternates: alternates(path),
     }));
 
-  const [albums, { departments }] = await Promise.all([getAlbums(), getStaff()]);
+  const [albums, { departments }, subjects] = await Promise.all([getAlbums(), getStaff(), getSubjects()]);
   const translatedPages: MetadataRoute.Sitemap = [
     ...bothLanguages('/', 'weekly', 1),
     ...bothLanguages('/gallery', 'weekly', 0.6),
@@ -33,25 +33,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...bothLanguages('/staff-gallery', 'yearly', 0.5),
     ...bothLanguages('/staff', 'yearly', 0.5),
     ...departments.flatMap((dept) => bothLanguages(departmentPath(dept.slug), 'yearly', 0.4)),
+    ...bothLanguages('/e-learning', 'monthly', 0.6),
+    ...subjects.flatMap((subject) => bothLanguages(subjectPath(subject.name), 'monthly', 0.5)),
+    ...bothLanguages(FLOWCHART.path, 'yearly', 0.4),
   ];
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: url('/about'), changeFrequency: 'yearly', priority: 0.7 },
     { url: url('/ita'), changeFrequency: 'monthly', priority: 0.9 },
-    { url: url('/e-learning'), changeFrequency: 'monthly', priority: 0.6 },
-    { url: url('/e-learning/flowchart'), changeFrequency: 'yearly', priority: 0.4 },
   ];
 
   const itaPages: MetadataRoute.Sitemap = Object.values(sectionItems)
     .flat()
     .map((item) => ({ url: url(item.goto), changeFrequency: 'monthly', priority: 0.8 }));
 
-  const subjects = await getELearningData();
-  const subjectPages: MetadataRoute.Sitemap = subjects.map((s) => ({
-    url: url(`/e-learning/${encodeURIComponent(s.subject)}`),
-    changeFrequency: 'monthly',
-    priority: 0.5,
-  }));
-
-  return [...translatedPages, ...staticPages, ...itaPages, ...subjectPages];
+  return [...translatedPages, ...staticPages, ...itaPages];
 }

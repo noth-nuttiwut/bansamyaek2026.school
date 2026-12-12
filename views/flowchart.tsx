@@ -1,111 +1,70 @@
+import { Lightbulb } from 'lucide-react';
+import PageHero from '@/components/ui/PageHero';
+import FlashLesson from '@/components/e-learning/FlashLesson';
+import { getDictionary } from '@/dictionaries';
+import { FLOWCHART } from '@/lib/elearning';
+import { localizePath, type Locale } from '@/lib/i18n';
+import { pageMetadata } from '@/lib/seo';
 
-"use client";
-import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Monitor } from 'lucide-react';
-import Link from 'next/link';
-import { useLocale } from '@/components/i18n/useLocale';
+export const metadata = (lang: Locale) =>
+  pageMetadata(lang, {
+    title: { th: 'นวัตกรรมเรื่อง FlowChart', en: 'Flowchart lesson' },
+    description: getDictionary(lang).eLearning.flowchart.description,
+    path: FLOWCHART.path,
+    translated: true,
+  });
 
-// Pinned Ruffle release + Subresource Integrity hash (verified against the npm registry tarball).
-// To upgrade: change the version, then recompute the hash of ruffle.js:
-//   openssl dgst -sha384 -binary ruffle.js | openssl base64 -A
-const RUFFLE_SRC = "https://unpkg.com/@ruffle-rs/ruffle@0.8.0/ruffle.js";
-const RUFFLE_SRI = "sha384-QkUl27FYChnBloiwoEpIU1b1xXHyCq62i6CpX0taseumQpWzJjDjQAILMWBUBtTQ";
-
-export default function FlashPlayerPage() {
-  const { href } = useLocale();
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [status, setStatus] = useState("กำลังเตรียมการถอดรหัส Flash...");
-
-  useEffect(() => {
-    // 1. โหลด Ruffle Script จาก CDN
-    let player: RufflePlayerInstance | null = null;
-    const script = document.createElement("script");
-    script.src = RUFFLE_SRC;
-    script.integrity = RUFFLE_SRI;
-    script.crossOrigin = "anonymous";
-    script.async = true;
-    script.onerror = () => {
-      setStatus("ไม่สามารถโหลดตัวเล่นสื่อการสอนได้ กรุณารีเฟรชหน้าจออีกครั้ง");
-    };
-    document.body.appendChild(script);
-
-    script.onload = () => {
-      try {
-        const ruffle = window.RufflePlayer.newest();
-        player = ruffle.createPlayer();
-        
-        if (containerRef.current) {
-          containerRef.current.innerHTML = ""; // ล้างข้อมูลเก่า
-          containerRef.current.appendChild(player);
-          
-          // 2. โหลดไฟล์จากโฟลเดอร์ public
-          player.load("/flash-player/ตัวเปิด.swf").then(() => {
-            setStatus("โหลดสื่อการสอนสำเร็จ");
-          }).catch((err: unknown) => {
-            setStatus("เกิดข้อผิดพลาดในการโหลดไฟล์ .swf");
-            console.error(err);
-          });
-
-          // ปรับแต่งขนาด Player
-          player.style.width = "100%";
-          player.style.height = "100%";
-          player.style.aspectRatio = "4/3"; // สัดส่วนปกติของไฟล์ Flash เก่า
-        }
-      } catch {
-        setStatus("Browser ของคุณไม่รองรับการจำลอง Flash");
-      }
-    };
-
-    return () => {
-      if (player) {
-        // พยายามหยุดเสียงภายใน player ก่อนลบ
-        try { player.pause?.(); } catch { /* player may already be torn down */ }
-        player.remove();
-      }
-      if (document.body.contains(script)) {
-        document.body.removeChild(script);
-      }
-    };
-  }, []);
+/** /e-learning/flowchart: the school's interactive Flash lesson, started on request. */
+export default function FlowchartPage({ lang }: { lang: Locale }) {
+  const dict = getDictionary(lang);
+  const t = dict.eLearning.flowchart;
+  const contentLang = lang === 'th' ? undefined : 'th';
 
   return (
-    <div className="min-h-[80vh] bg-surface-sunken pb-12">
-      {/* ส่วนหัว */}
-      <div className="bg-surface-raised border-b border-border py-8 shadow-sm">
-        <div className="max-w-5xl mx-auto px-6">
-          <Link href={href('/')} className="inline-flex items-center gap-2 text-brand font-bold text-sm mb-4">
-            <ArrowLeft size={16} /> กลับหน้าหลัก
-          </Link>
-          <div className="flex items-center gap-4">
-            <div className="p-3 bg-brand-soft text-brand rounded-2xl">
-              <Monitor size={24} />
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold text-fg">นวัตกรรมเรื่อง FlowChart</h1>
-              <p className="text-fg-muted text-sm">{status}</p>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div className="bg-surface pb-20">
+      <PageHero
+        crumbs={[
+          { label: dict.nav.home, href: localizePath(lang, '/') },
+          { label: dict.nav.eLearning, href: localizePath(lang, '/e-learning') },
+          { label: FLOWCHART.title },
+        ]}
+        breadcrumbLabel={dict.common.breadcrumb}
+        kicker={FLOWCHART.subject}
+        title={FLOWCHART.title}
+        titleLang={contentLang}
+      >
+        <p className="mt-3 max-w-[60ch] text-lg text-navy-100">{t.intro}</p>
+        {dict.eLearning.contentNote && <p className="mt-4 text-sm text-navy-200">{dict.eLearning.contentNote}</p>}
+      </PageHero>
 
-      <div className="max-w-5xl mx-auto px-6 mt-10">
-        {/* กรอบรันไฟล์ Flash */}
-        <div className="bg-surface-raised p-2 rounded-2xl shadow-2xl border border-border overflow-hidden aspect-[4/3] flex items-center justify-center relative">
-          <div ref={containerRef} className="w-full h-full rounded-2xl overflow-hidden bg-surface-inverse">
-             {/* Ruffle Player จะถูกแทรกที่นี่ */}
-          </div>
-        </div>
+      <div className="mx-auto max-w-5xl space-y-8 px-5 pt-10 md:px-8 md:pt-14">
+        <FlashLesson
+          file={FLOWCHART.file}
+          title={FLOWCHART.title}
+          titleLang={contentLang}
+          labels={{
+            start: t.start,
+            size: t.size(FLOWCHART.downloadMb),
+            loading: t.loading,
+            ready: t.ready,
+            error: t.error,
+            unsupported: t.unsupported,
+            retry: t.retry,
+            player: t.playerLabel,
+          }}
+        />
 
-        <div className="mt-8 bg-brand-soft border border-border p-6 rounded-2xl">
-          <h3 className="font-bold text-brand mb-2 flex items-center gap-2">
-            💡 คำแนะนำการใช้งาน
-          </h3>
-          <ul className="text-sm text-brand space-y-2 list-disc list-inside font-light">
-            <li>สื่อการสอนนี้ใช้เทคโนโลยี Ruffle เพื่อจำลองการทำงานของ Flash</li>
-            <li>หากภาพไม่แสดงผล ให้ลองรีเฟรชหน้าจออีกครั้ง</li>
-            <li>รองรับการใช้งานบนคอมพิวเตอร์และแท็บเล็ตได้ดีที่สุด</li>
+        <section aria-labelledby="tips-title" className="rounded-2xl border border-border bg-brand-soft p-6">
+          <h2 id="tips-title" className="mb-3 flex items-center gap-2 font-heading text-base font-bold text-heading">
+            <Lightbulb className="h-5 w-5 text-brand" aria-hidden="true" />
+            {t.tipsTitle}
+          </h2>
+          <ul className="list-disc space-y-1.5 pl-5 text-fg">
+            {t.tips.map((tip) => (
+              <li key={tip}>{tip}</li>
+            ))}
           </ul>
-        </div>
+        </section>
       </div>
     </div>
   );
