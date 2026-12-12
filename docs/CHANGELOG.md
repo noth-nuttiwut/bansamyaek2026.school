@@ -1,5 +1,16 @@
 # Changelog
 
+## Phase 8 — QA (branch `qa/phase-8`, 2026-12-12)
+
+Results, measurements and follow-ups in `docs/QA_REPORT.md`.
+
+- axe (WCAG 2.2 AA): 0 violations on 96 runs (16 page types, Thai/English, light/dark, desktop/phone). Fixed: top bar outside landmarks (every page) and a play button hidden from screen readers (homepage video).
+- Homepage video: own click-to-play player replaces `react-lite-youtube-embed` (one dependency less; YouTube is contacted only after pressing play).
+- Visible keyboard focus on the language switch and on video posters (outlines were clipped or covered).
+- Builds outside Vercel used a dead domain in canonical URLs and the sitemap; fallback now the production domain.
+- New `npm run test:smoke` (routes, sitemap, SEO tags, redirects, 404s), also run in CI.
+- Lighthouse mobile vs current production code (median of 3, lab): home LCP 5.4 s → 2.3 s, Flowchart lesson 12.9 MB → 0.4 MB, accessibility 100 on all measured pages.
+
 ## Phase 7 — E-Learning pages (branch `design/phase-7-elearning`, 2026-12-12)
 
 Approved by the owner; details and measurements in `docs/design/PHASE7_ELEARNING_PROPOSAL.md` §4.
