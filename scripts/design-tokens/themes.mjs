@@ -41,6 +41,8 @@ function palette(P, A, pHue, aHue, focus) {
       'on-inverse-strong': P[50],
       'band-deep': P[950], 'band-from': P[900], 'band-mid': P[700], 'band-to': P[950], 'band-ink': P[900],
       'band-accent': A[300], 'band-accent-soft': A[200],
+      // Highlighted words of the motto on dark bands: must stand out from the white text around them.
+      'band-highlight': P === S.pink ? P[400] : A[300],
       'band-cta': S.pink[600], 'band-cta-hover': S.pink[700], // the call-to-action stays pink in both palettes
       mark: S.pink[500], 'mark-2': S.navy[500],
       'rgb-shadow': rgb(P[900]), 'rgb-overlay': rgb(P[950]), 'rgb-glow-a': rgb(P[700]), 'rgb-glow-b': rgb(A[500]),
@@ -65,7 +67,7 @@ const checks = [
 ];
 const bandChecks = [
   ['on-inverse', 'band-deep', 4.5], ['on-inverse-muted', 'band-deep', 4.5], ['on-inverse-muted', 'band-from', 4.5], ['on-inverse-strong', 'band-deep', 4.5],
-  ['band-accent', 'band-deep', 4.5], ['band-accent', 'band-from', 4.5], ['band-accent-soft', 'band-deep', 4.5],
+  ['band-accent', 'band-deep', 4.5], ['band-accent', 'band-from', 4.5], ['band-accent-soft', 'band-deep', 4.5], ['band-highlight', 'band-deep', 4.5], ['band-highlight', 'band-from', 4.5], ['band-highlight', 'surface-inverse', 4.5],
   ['#ffffff', 'band-cta', 4.5], ['#ffffff', 'band-cta-hover', 4.5], ['band-ink', '#ffffff', 4.5], ['focus', 'band-deep', 3],
 ];
 let failures = 0;

@@ -1,6 +1,8 @@
 # Changelog
 
-## Palette option — pink primary (branch `design/theme-pink-primary`, 2026-12-12, awaiting owner choice)
+## Pink-primary palette (branch `design/theme-pink-primary`, 2026-12-12, chosen by the owner)
+
+- Highlighted motto words on dark bands (homepage hero, /about vision) are `pink-400` (`--band-highlight`) instead of `navy-300`, at the owner's request: the light blue did not stand out from the white text.
 
 - Refactor: dark-band, brand-mark and glow colours read tokens instead of raw palette classes (24 files). Computed colours of every element on 18 pages, light and dark, were compared before and after: identical except the icon on the homepage contact card's white chips (navy-800 → navy-900, like the other white chips).
 - `scripts/design-tokens/themes.mjs` generates and contrast-checks both palettes; it reproduces all 67 navy values in use.

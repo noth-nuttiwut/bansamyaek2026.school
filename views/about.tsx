@@ -228,7 +228,7 @@ export default async function AboutPage({ lang }: { lang: Locale }) {
             <span className="h-0.5 w-6 rounded-full bg-current" aria-hidden="true" />
             วิสัยทัศน์
           </h2>
-          <span aria-hidden="true" className="mt-5 block h-10 font-serif text-7xl leading-none text-band-accent">
+          <span aria-hidden="true" className="mt-5 block h-10 font-serif text-7xl leading-none text-band-highlight">
             “
           </span>
           <blockquote>
@@ -237,7 +237,7 @@ export default async function AboutPage({ lang }: { lang: Locale }) {
                 <span key={word}>
                   {i > 0 && ' '}
                   {before}
-                  <span className="text-band-accent">{word}</span>
+                  <span className="text-band-highlight">{word}</span>
                   {after}
                 </span>
               ))}

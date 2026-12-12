@@ -166,13 +166,14 @@ Exact OKLCH values come from `scripts/design-tokens/build.mjs`, the script that 
 - **Rule for new code:** never pair a raw palette color with `text-white` on a semantic background. In dark mode `bg-primary` is light navy, so its text must be `text-primary-fg`. Use `dark:` only for decorative brand-palette details.
 - **Not themed (by design):** embedded Google Forms, Maps, Drive PDF previews and photos keep their own colors. Document previews sit on a white panel in both themes.
 
-## 7b. Palette option: pink primary (branch `design/theme-pink-primary`, awaiting owner choice)
+## 7b. Pink-primary palette (chosen by the owner 2026-12-12)
 
-Offered at the owner's request (2026-12-12) as an alternative to the approved navy-primary palette. Only token values change; layout, components and content are the same.
+Offered at the owner's request (2026-12-12) as an alternative to the navy-primary palette, and chosen the same day. Only token values changed; layout, components and content are the same. The navy-primary values remain reproducible with `themes.mjs navy`.
 
 - **Roles swap:** pink is the primary (buttons, links, headings `pink-900`, brand tints `pink-50`, dark bands `pink-950` plum); navy is the secondary (accent buttons and text, kickers on dark bands `navy-300`, focus ring).
 - **Focus ring:** `navy-500` in light mode (3.9:1 on ivory, 4.4:1 on the plum bands; `navy-600` fails at 2.94:1 on the bands), `navy-400` in dark mode.
 - **Dark mode:** surfaces tinted towards plum (hue 350) instead of navy.
+- **Highlighted motto words** on dark bands (homepage hero, /about vision) use `--band-highlight` = `pink-400` (6.1:1 on the plum band). The owner found the earlier `navy-300` too close to the white text around it (1.9:1 apart); `pink-400` is 2.9:1 apart from white and more saturated. Kickers keep `navy-300`.
 - **Unchanged in both palettes:** the call-to-action pink, the small brand marks (`--mark`, `--mark-2`), the "สีประจำโรงเรียน" tiles on /about, ITA section accents, the site-plan colours.
 - **Source:** `node scripts/design-tokens/themes.mjs pink` (or `navy`) prints the values; it checks both palettes (25 pairs per theme plus 11 dark-band pairs) and exits 1 on any failure. All pass.
 - Band, mark and glow colours are tokens (`--band-*`, `--mark*`, `--rgb-*`) since commit "band, mark and glow colours as theme tokens", so switching palettes touches only `app/globals.css` and the dark `themeColor` in `views/site-shell.tsx`.

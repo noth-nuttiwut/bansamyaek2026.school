@@ -102,6 +102,7 @@
   --color-band-ink: var(--band-ink);
   --color-band-accent: var(--band-accent);
   --color-band-accent-soft: var(--band-accent-soft);
+  --color-band-highlight: var(--band-highlight);
   --color-band-cta: var(--band-cta);
   --color-band-cta-hover: var(--band-cta-hover);
   /* Small brand marks: active nav underline, loading spinner, footer rule. */
@@ -152,6 +153,7 @@
   --band-ink: #510139;
   --band-accent: #a0bdff;
   --band-accent-soft: #c8d9fe;
+  --band-highlight: #e96ab7;
   --band-cta: #b00e81;
   --band-cta-hover: #8d0366;
   --mark: #d0399c;

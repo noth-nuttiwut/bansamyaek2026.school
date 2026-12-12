@@ -47,7 +47,7 @@ export default function HomeHero({ lang, dict }: { lang: Locale; dict: Dictionar
               <span key={word}>
                 {i > 0 && hero.mottoSeparator}
                 {before}
-                <strong className="font-semibold text-band-accent">{word}</strong>
+                <strong className="font-semibold text-band-highlight">{word}</strong>
                 {after}
               </span>
             ))}
