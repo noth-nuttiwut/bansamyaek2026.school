@@ -6,18 +6,18 @@ interface Crumb {
   href?: string;
 }
 
-interface GalleryHeroProps {
+interface PageHeroProps {
   crumbs: Crumb[];
   breadcrumbLabel: string;
   kicker: string;
   title: ReactNode;
-  /** Language of the title when it differs from the page (album names are Thai). */
+  /** Language of the title when it differs from the page (album and staff names are Thai). */
   titleLang?: string;
   children?: ReactNode;
 }
 
-/** Navy page header shared by /gallery and the album pages: breadcrumb, kicker, h1 and a short line. */
-export default function GalleryHero({ crumbs, breadcrumbLabel, kicker, title, titleLang, children }: GalleryHeroProps) {
+/** Navy page header of the gallery and staff pages: breadcrumb, kicker, h1 and a short line. */
+export default function PageHero({ crumbs, breadcrumbLabel, kicker, title, titleLang, children }: PageHeroProps) {
   return (
     <section className="relative isolate overflow-hidden bg-surface-inverse text-on-inverse">
       <span

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Images } from 'lucide-react';
-import GalleryHero from '@/components/gallery/GalleryHero';
+import PageHero from '@/components/ui/PageHero';
 import { getDictionary } from '@/dictionaries';
 import { albumPath, getAlbums, photoSrc } from '@/lib/gallery';
 import { localizePath, type Locale } from '@/lib/i18n';
@@ -26,7 +26,7 @@ export default async function GalleryPage({ lang }: { lang: Locale }) {
 
   return (
     <div className="bg-surface pb-20">
-      <GalleryHero
+      <PageHero
         crumbs={[{ label: dict.nav.home, href: localizePath(lang, '/') }, { label: dict.nav.gallery }]}
         breadcrumbLabel={dict.common.breadcrumb}
         kicker={dict.nav.gallery}
@@ -39,7 +39,7 @@ export default async function GalleryPage({ lang }: { lang: Locale }) {
             {gallery.stats(albums.length, photoTotal)}
           </p>
         )}
-      </GalleryHero>
+      </PageHero>
 
       <section aria-labelledby="albums-title" className="mx-auto max-w-7xl px-5 pt-12 md:px-8 md:pt-16">
         <h2 id="albums-title" className="mb-6 text-[clamp(1.4rem,2.6vw,1.8rem)] font-bold text-heading">

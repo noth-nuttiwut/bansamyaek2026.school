@@ -1,138 +1,113 @@
-import { User, ShieldCheck, Users } from 'lucide-react';
-import { getAllStaffImages } from '@/lib/googleDrive';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import PageHero from '@/components/ui/PageHero';
+import { PersonName } from '@/components/staff/StaffCard';
+import { getDictionary } from '@/dictionaries';
+import { localizePath, type Locale } from '@/lib/i18n';
 import { pageMetadata } from '@/lib/seo';
-import type { Locale } from '@/lib/i18n';
+import { departmentPath, getStaff, portraitSrc, type StaffMember } from '@/lib/staff';
 
-export const metadata = (lang: Locale) => pageMetadata(lang, {
-  title: { th: 'บุคลากรแยกตามกลุ่มงาน', en: 'Staff by department' },
-  description: 'หัวหน้าและผู้ช่วยกลุ่มงานวิชาการ งบประมาณ บุคคล และบริหารทั่วไป โรงเรียนบ้านสามแยก',
-  path: '/staff',
-});
-const deptsInfo = [
-  { 
-    name: "งานวิชาการ", 
-    head: "สุพัตรา ลัมวุฒิ", 
-    headImage: "/images/staffs/supatra-lamvutti.jpg",
-    position: "ครู คศ.1",
-    assistants: [
-      {
-        name: "อัยรินทร์ ธันยจิตรานนท์", 
-        headImage: "/images/staffs/supatra-lamvutti.jpg",
-        position: "ครู คศ.1",
-        
-      }
-    ],
-    color: "bg-primary", light: "bg-brand-soft text-brand"
-  },
-  { 
-    name: "งานงบประมาณ", 
-    head: "นันทกา สนิทใจรักษ์", 
-    position: "ครู คศ.3",
-    assistants: [
-      {
-        name: "อุไรวรรณ แพทย์มด", 
-        headImage: "/images/staffs/supatra-lamvutti.jpg",
-        position: "ครู คศ.1",
-        
-      }
-    ],
-    color: "bg-primary", light: "bg-brand-soft text-brand"
-  },
-  { 
-    name: "งานบุคคล", 
-    head: "ว่าที่ร้อยตรีหญิงอริศ รุ่งเอนก", 
-    position: "ครู คศ.1",
-    assistants: [
-      {
-        name: "นันทกา สนิทใจรักษ์", 
-        headImage: "/images/staffs/supatra-lamvutti.jpg",
-        position: "ครู คศ.3",
-      }
-    ],
-    color: "bg-primary", light: "bg-brand-soft text-brand"
-  },
-  
-  { 
-    name: "งานบริหารทั่วไป", 
-    head: "ปวิชญา ธิมะดี", 
-    position: "พนักงานราชการ",
-    assistants: [
-      {
-        name: "อรอนงค์ ศรีณรงค์", 
-        headImage: "/images/staffs/supatra-lamvutti.jpg",
-        position: "ครูผู้ช่วย",
-      },
-      {
-        name: "สุพรรษา พุฒสูงเนิน", 
-        headImage: "/images/staffs/supatra-lamvutti.jpg",
-        position: "ครูอัตราจ้าง",
-      },
-      {
-        name: "วิชัย โชคพิทักษ์สมบัติ", 
-        headImage: "/images/staffs/supatra-lamvutti.jpg",
-        position: "ลูกจ้างประจำ",
-      } 
-      
-    ],
-    color: "bg-primary", light: "bg-brand-soft text-brand"
-  },
-];
-
-export default async function DepartmentStaff() {
-  
-  const staffs = await getAllStaffImages();
-  
-  if (!staffs) {
-    return <div>Loading...</div>;
-  }
-  
-  return (
-    <section className="py-24 max-w-7xl mx-auto px-6 space-y-20">
-      <h1 className="sr-only">บุคลากรแยกตามกลุ่มงาน</h1>
-      {deptsInfo.map((dept, idx) => (
-        <div key={idx} className="space-y-10 animate-in fade-in slide-in-from-bottom-8 duration-1000">
-          
-          {/* Section Header */}
-          <div className="flex items-center gap-5 border-b border-border pb-8">
-            <div className={`w-14 h-14 ${dept.color} rounded-2xl flex items-center justify-center text-primary-fg`}>
-              <ShieldCheck className="w-8 h-8" />
-            </div>
-            <h2 className="text-3xl font-bold text-heading">{dept.name}</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* 👑 หัวหน้างาน (โดดเด่นกว่า) */}
-            <div className="md:col-span-1 bg-surface-raised p-10 rounded-2xl shadow-xl border-2 border-border relative overflow-hidden group">
-              <div className="absolute top-0 right-0 p-4">
-                <span className="bg-primary text-primary-fg text-[10px] font-bold px-4 py-1.5 rounded-full uppercase tracking-widest">Head</span>
-              </div>
-              <div className="w-32 h-32 bg-surface-sunken rounded-3xl mx-auto mb-6 overflow-hidden ring-4 ring-brand-soft">
-                {/* ใส่ Image จริงที่นี่ */}
-                <div className="w-full h-full flex items-center justify-center text-border-strong"><User size={64} /></div>
-              </div>
-              <h3 className="text-xl font-bold text-center text-heading">{dept.head}</h3>
-              <p className="text-center text-brand font-bold text-sm mt-2">ตำแหน่ง {dept.position}</p>
-              <p className="text-center text-brand font-bold text-sm mt-2">หัวหน้า{dept.name}</p>
-            </div>
-
-            {/* 👥 ผู้ช่วยงาน (ขนาดเล็กลงมา) */}
-            <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {dept.assistants.map((ast, aIdx) => (
-                <div key={aIdx} className="bg-surface-sunken p-8 rounded-2xl border border-border flex items-center gap-6 hover:bg-surface-raised hover:shadow-lg transition-all">
-                  <div className={`w-16 h-16 ${dept.light} rounded-2xl flex items-center justify-center shrink-0`}>
-                    <Users className="w-7 h-7" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-fg">{ast.name}</h4>
-                    <p className="text-xs text-fg-muted font-bold uppercase tracking-wider mt-1">ตำแหน่ง {ast.position}</p>
-                    <p className="text-xs text-fg-muted font-bold uppercase tracking-wider mt-1">ผู้ช่วยงาน{dept.name}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      ))}
-    </section>
-  );
+export const metadata = (lang: Locale) => {
+  const { staff } = getDictionary(lang);
+  return pageMetadata(lang, {
+    title: { th: 'บุคลากรแยกตามกลุ่มงาน', en: 'Staff by department' },
+    description: staff.byDepartmentDescription,
+    path: '/staff',
+    translated: true,
+  });
 };
+
+function PersonRow({ member, role, eager }: { member: StaffMember; role: string; eager: boolean }) {
+  return (
+    <div className="flex items-center gap-4 rounded-xl border border-border bg-surface-raised p-3">
+      <div className="relative aspect-[3/4] w-16 shrink-0 overflow-hidden rounded-lg bg-surface-sunken">
+        <Image
+          src={portraitSrc(member.photo)}
+          alt=""
+          fill
+          sizes="64px"
+          quality={75}
+          loading={eager ? 'eager' : 'lazy'}
+          className="object-cover object-top"
+        />
+      </div>
+      <div className="min-w-0">
+        <p lang="th" className="font-heading font-bold leading-snug text-heading">
+          <PersonName name={member.name} />
+        </p>
+        {member.position && (
+          <p lang="th" className="text-sm text-fg-muted">
+            {member.position}
+          </p>
+        )}
+        <p className="mt-0.5 text-sm font-semibold text-brand">{role}</p>
+      </div>
+    </div>
+  );
+}
+
+/** /staff: every department with its head and assistants on one page, linking to the department pages. */
+export default async function StaffByDepartmentPage({ lang }: { lang: Locale }) {
+  const dict = getDictionary(lang);
+  const { staff } = dict;
+  const departmentNames = dict.home.about.departments;
+  const { departments } = await getStaff();
+
+  return (
+    <div className="bg-surface pb-20">
+      <PageHero
+        crumbs={[
+          { label: dict.nav.home, href: localizePath(lang, '/') },
+          { label: dict.nav.staff, href: localizePath(lang, '/staff-gallery') },
+          { label: staff.byDepartmentTitle },
+        ]}
+        breadcrumbLabel={dict.common.breadcrumb}
+        kicker={dict.nav.staff}
+        title={staff.byDepartmentTitle}
+      >
+        {staff.namesNote && <p className="mt-3 text-sm text-navy-200">{staff.namesNote}</p>}
+      </PageHero>
+
+      <div className="mx-auto max-w-7xl px-5 pt-12 md:px-8 md:pt-16">
+        {departments.length === 0 ? (
+          <p className="rounded-xl border border-dashed border-border-strong p-6 text-fg-muted">{staff.empty}</p>
+        ) : (
+          <div className="grid gap-x-8 gap-y-12 lg:grid-cols-2">
+            {departments.map((dept, d) => {
+              const name = departmentNames[dept.key].title;
+              const members = [
+                ...(dept.head ? [{ member: dept.head, role: staff.headOf(name) }] : []),
+                ...dept.assistants.map((member) => ({ member, role: staff.assistantOf(name) })),
+              ];
+              return (
+                <section key={dept.slug} aria-labelledby={`dept-${dept.slug}`}>
+                  <div className="mb-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-1 border-b border-border pb-3">
+                    <h2 id={`dept-${dept.slug}`} className="text-[clamp(1.3rem,2.4vw,1.6rem)] font-bold text-heading">
+                      {name}
+                    </h2>
+                    <Link
+                      href={localizePath(lang, departmentPath(dept.slug))}
+                      className="inline-flex min-h-11 items-center gap-1.5 font-heading text-sm font-semibold text-brand underline-offset-4 hover:underline"
+                    >
+                      {staff.viewDepartment}
+                      <span className="sr-only">: {name}</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                  <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                    {members.map(({ member, role }, i) => (
+                      <li key={member.name}>
+                        <PersonRow member={member} role={role} eager={d < 2 && i < 2} />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

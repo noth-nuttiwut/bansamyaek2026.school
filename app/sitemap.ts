@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/siteConfig';
-import { sectionItems, STAFF_DEPARTMENTS } from '@/lib/constants';
+import { sectionItems } from '@/lib/constants';
 import { getAlbums, albumPath } from '@/lib/gallery';
+import { departmentPath, getStaff } from '@/lib/staff';
 import { getELearningData } from '@/lib/googleDrive';
 import { languageAlternates, localizePath } from '@/lib/i18n';
 
@@ -16,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const alternates = (path: string) => ({
     languages: Object.fromEntries(Object.entries(languageAlternates(path)).map(([k, v]) => [k, url(v)])),
   });
-  const bothLanguages = (path: string, changeFrequency: 'weekly' | 'monthly', priority: number): MetadataRoute.Sitemap =>
+  const bothLanguages = (path: string, changeFrequency: 'weekly' | 'monthly' | 'yearly', priority: number): MetadataRoute.Sitemap =>
     (['th', 'en'] as const).map((lang) => ({
       url: url(localizePath(lang, path)),
       changeFrequency,
@@ -24,18 +25,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       alternates: alternates(path),
     }));
 
-  const albums = await getAlbums();
+  const [albums, { departments }] = await Promise.all([getAlbums(), getStaff()]);
   const translatedPages: MetadataRoute.Sitemap = [
     ...bothLanguages('/', 'weekly', 1),
     ...bothLanguages('/gallery', 'weekly', 0.6),
     ...albums.flatMap((album) => bothLanguages(albumPath(album.name), 'monthly', 0.5)),
+    ...bothLanguages('/staff-gallery', 'yearly', 0.5),
+    ...bothLanguages('/staff', 'yearly', 0.5),
+    ...departments.flatMap((dept) => bothLanguages(departmentPath(dept.slug), 'yearly', 0.4)),
   ];
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: url('/about'), changeFrequency: 'yearly', priority: 0.7 },
     { url: url('/ita'), changeFrequency: 'monthly', priority: 0.9 },
-    { url: url('/staff-gallery'), changeFrequency: 'yearly', priority: 0.5 },
-    { url: url('/staff'), changeFrequency: 'yearly', priority: 0.5 },
     { url: url('/e-learning'), changeFrequency: 'monthly', priority: 0.6 },
     { url: url('/e-learning/flowchart'), changeFrequency: 'yearly', priority: 0.4 },
   ];
@@ -44,12 +46,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .flat()
     .map((item) => ({ url: url(item.goto), changeFrequency: 'monthly', priority: 0.8 }));
 
-  const staffPages: MetadataRoute.Sitemap = Object.keys(STAFF_DEPARTMENTS).map((slug) => ({
-    url: url(`/staff/${slug}`),
-    changeFrequency: 'yearly',
-    priority: 0.4,
-  }));
-
   const subjects = await getELearningData();
   const subjectPages: MetadataRoute.Sitemap = subjects.map((s) => ({
     url: url(`/e-learning/${encodeURIComponent(s.subject)}`),
@@ -57,5 +53,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.5,
   }));
 
-  return [...translatedPages, ...staticPages, ...itaPages, ...staffPages, ...subjectPages];
+  return [...translatedPages, ...staticPages, ...itaPages, ...subjectPages];
 }

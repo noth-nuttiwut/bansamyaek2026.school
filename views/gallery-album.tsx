@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { LayoutGrid } from 'lucide-react';
 import AlbumPhotos from '@/components/gallery/AlbumPhotos';
-import GalleryHero from '@/components/gallery/GalleryHero';
+import PageHero from '@/components/ui/PageHero';
 import { getDictionary } from '@/dictionaries';
 import { albumPath, findAlbum, getAlbums, photoSrc } from '@/lib/gallery';
 import { localizePath, type Locale } from '@/lib/i18n';
@@ -48,7 +48,7 @@ export default async function GalleryAlbumPage({ lang, params }: { lang: Locale;
 
   return (
     <div className="bg-surface pb-20">
-      <GalleryHero
+      <PageHero
         crumbs={[
           { label: dict.nav.home, href: localizePath(lang, '/') },
           { label: dict.nav.gallery, href: localizePath(lang, '/gallery') },
@@ -60,7 +60,7 @@ export default async function GalleryAlbumPage({ lang, params }: { lang: Locale;
         titleLang="th"
       >
         <p className="mt-3 font-heading text-lg font-semibold text-navy-100">{gallery.photoCount(total)}</p>
-      </GalleryHero>
+      </PageHero>
 
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <nav aria-label={gallery.albumNav} className="-mx-5 overflow-x-auto px-5 py-6 md:mx-0 md:px-0">

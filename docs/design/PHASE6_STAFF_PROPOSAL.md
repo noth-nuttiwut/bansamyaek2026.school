@@ -1,6 +1,6 @@
 # Phase 6 proposal — Staff pages (`/staff-gallery`, `/staff`, `/staff/[dept]`)
 
-Status: **proposal, awaiting owner approval** (2026-12-12). Nothing in this document is implemented yet.
+Status: **approved and implemented** (2026-12-12). Answers and verification in §4.
 
 Roadmap order for page modernization: ITA (done, Phase 2) → About (Phase 4) → Gallery (Phase 5) → **Staff** → E-learning, then QA.
 
@@ -74,3 +74,44 @@ Labels translated; names stay in Thai (`lang="th"`); department names use the En
    | นายสุทัศน์ เอนกนวล | ลูกจ้างชั่วคราว |
 3. Remove the two slogans that are not in the school's documents ("ปฏิบัติหน้าที่ด้วยความมุ่งมั่น…" and "ร่วมแรง ร่วมใจ เพื่ออนาคตของศิษย์ บ้านสามแยก")? (recommended: yes, unless either is an official school slogan)
 4. `/staff`: keep as a page listing the departments (recommended), or redirect it to `/staff-gallery`?
+
+## 4. Owner answers and implementation (2026-12-12)
+
+### 4.1 Answers
+All recommendations accepted: Drive staff folders are the only source; positions shown, and the transcription in §3 Q2 is confirmed correct; both slogans removed; `/staff` kept as a departments page.
+
+Also requested at the same time: grade levels follow the history PDF, **อนุบาล 2 – ประถมศึกษาปีที่ 6** (replaces the earlier อนุบาล 1). Changed on the homepage (both languages, plus the English meta description) and on `/about` (fact card and history text, which now matches the PDF wording).
+
+### 4.2 What was built
+- **Data** (`lib/staff.ts`): director, departments (head from the "หัวหน้า" sub-folder, assistants in Drive order) and a de-duplicated list of people with all their roles; positions map from the poster (`POSITIONS`, poster order sets the list order); `portraitSrc` (`=w800`) and `posterSrc` (`=w2000-rj`, JPEG ~1 MB instead of the 24 MB PNG).
+- **`/staff-gallery`**: navy header with breadcrumb and "10 คน · 4 กลุ่มงาน", director card, staff grid (photo, name, position, links to each role's department page), department cards (head and headcount), the official poster as a figure with a link to the full-size file in Drive.
+- **`/staff/<department>`**: breadcrumb หน้าแรก › บุคลากร › department, department chips (`aria-current`), head card with position and role, assistants grid. Unknown or empty department → 404 (was a redirect to the homepage).
+- **`/staff`**: the four departments from Drive on one page with small photos, positions and roles, each linking to its department page. The names previously typed into the code are gone.
+- Removed: the two slogans, the English "Head" badge and department slugs shown as text, the loading skeleton (`views/staff-gallery-loading.tsx` and both `loading.tsx`; the pages are static).
+- Thai names keep each part (title + first name, last name) on one line where it fits (`PersonName`), so narrow cards no longer split names inside a word.
+- Shared header: `components/gallery/GalleryHero.tsx` became `components/ui/PageHero.tsx` (gallery and staff pages).
+- **English**: `/en/staff-gallery`, `/en/staff` and `/en/staff/<department>` moved out of the Thai-only group, translated labels, names and positions in Thai (`lang="th"`) with a note; indexable with hreflang pairs; sitemap lists both languages.
+
+### 4.3 English drafts for owner review
+| Key | Draft |
+| --- | --- |
+| `staff.title` | Staff directory |
+| `staff.intro` | The leadership, teachers and staff of Bansamyaek School. |
+| `staff.headOf` / `staff.assistantOf` | Head, <department> / Assistant, <department> |
+| `staff.namesNote` | Names and positions are shown in Thai, as in the school's records. |
+| `staff.posterTitle` | Bansamyaek School staff chart |
+
+### 4.4 Verification (local production build, headless Chrome — lab data)
+- Typecheck, lint, `next build` pass; route check 132 requests / 0 failures (expects the English staff pages to be indexable; `/staff/nope` and `/en/staff/toString` return 404).
+- Screenshots: `/staff-gallery` 1440 light / 390 dark / 360 light, department page 1440 light and English 390 dark, `/staff` 1440 / 390. No horizontal overflow on the three pages in both languages at 360, 390, 768, 1024 and 1440px.
+- Keyboard: breadcrumb and department chips reachable in order with a visible focus ring.
+- Speed at 390px:
+
+| Page | LCP before (empty image cache) | LCP after (empty image cache) | After, warm |
+| --- | --- | --- | --- |
+| `/staff-gallery` | 4,136 ms | 568 ms | 192 ms |
+| `/staff/academic-affairs-administration` | 4,300 ms | 572 ms | — |
+| `/staff/general-administration` | 4,276 ms | 528 ms | 188 ms |
+| `/staff` | 192 ms | 164 ms | — |
+
+  CLS 0 on all. Poster delivered as AVIF: 105 KB at 1080px, 246 KB at 1920px (first optimization 0.8–1.6 s, then cached), instead of the 24 MB original.

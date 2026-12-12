@@ -1,5 +1,17 @@
 # Changelog
 
+## Phase 6 — Staff pages (branch `design/phase-6-staff`, 2026-12-12)
+
+Approved by the owner; details and measurements in `docs/design/PHASE6_STAFF_PROPOSAL.md` §4.
+
+- Staff data from the Drive staff folders only (`lib/staff.ts`), with positions from the official staff poster; the outdated names typed into `/staff` are gone.
+- `/staff-gallery` rebuilt: director, everyone with position and departments, department cards and the official poster (resized; 24 MB → ~100–250 KB).
+- `/staff/<department>` rebuilt with department switching; unknown departments return 404. `/staff` lists all departments from Drive.
+- Slogans that are not from the school's documents removed.
+- First load on phones: LCP 4.1–4.3 s → 0.53–0.57 s (empty image cache, local lab).
+- English staff pages translated (names and positions stay Thai) and indexable.
+- Grade levels changed to อนุบาล 2 – ประถมศึกษาปีที่ 6, as in the school's history document (owner, 2026-12-12).
+
 ## Phase 5 — Activity gallery (branch `design/phase-5-gallery`, 2026-12-12)
 
 Approved by the owner; details and measurements in `docs/design/PHASE5_GALLERY_PROPOSAL.md` §4.
