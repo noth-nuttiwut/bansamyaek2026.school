@@ -39,5 +39,11 @@ jobs:
       - name: Production build
         run: npm run build
 
+      - name: Smoke test (routes, sitemap, SEO tags, redirects, 404s)
+        run: |
+          npm start -- -p 3100 &
+          for i in $(seq 1 30); do curl -fs -o /dev/null http://localhost:3100/robots.txt && break; sleep 1; done
+          npm run test:smoke -- http://localhost:3100
+
       - name: Security audit (high and critical)
         run: npm audit --audit-level=high

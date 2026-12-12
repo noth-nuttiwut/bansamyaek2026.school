@@ -5,7 +5,7 @@ import { Moon, Sun } from 'lucide-react';
 
 type Theme = 'light' | 'dark';
 
-// The inline script in app/layout.tsx sets <html data-theme> before first paint.
+// The inline script in views/site-shell.tsx sets <html data-theme> before first paint.
 // This component reads that attribute and writes the visitor's explicit choice.
 function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange);
