@@ -48,7 +48,7 @@ Mission text is copied word for word. Only the Thai numerals are shown as Arabic
 ## 6. Owner answers and implementation (2026-12-11)
 
 ### 6.1 Answers
-1. Grade levels: **อนุบาล 1 – ประถมศึกษาปีที่ 6** (the PDF's "อนุบาลปีที่ 2" is out of date). The history text on the page uses อนุบาลปีที่ 1.
+1. Grade levels: **อนุบาล 1 – ประถมศึกษาปีที่ 6** (the PDF's "อนุบาลปีที่ 2" is out of date). The history text on the page uses อนุบาลปีที่ 1. *Superseded 2026-12-12: the owner asked to follow the PDF, อนุบาล 2 – ประถมศึกษาปีที่ 6 (see PHASE6_STAFF_PROPOSAL.md §4.1).*
 2. The unlabelled 5–9 list in the vision PDF is left out.
 3. Student/staff counts: no current figures yet, so the counts box is not shown.
 4. Use the current e-mail; the PDF's old e-mail and dead BOPP link are not shown.

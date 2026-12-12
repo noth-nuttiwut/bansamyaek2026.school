@@ -3,9 +3,9 @@
  *
  * Source: the school's two PDF documents (links below), transcribed word for word from the rendered
  * pages because the PDFs' text layer drops Thai vowels. Thai numerals are written as Arabic numerals,
- * as on the rest of the site. Deliberate differences from the PDFs, each confirmed by the owner
- * (2026-12-11):
- * - Grade levels: the history PDF says "อนุบาลปีที่ 2"; the owner confirmed อนุบาล 1 – ประถมศึกษาปีที่ 6.
+ * as on the rest of the site. Grade levels follow the history PDF (อนุบาลปีที่ 2 – ประถมศึกษาปีที่ 6),
+ * as confirmed by the owner on 2026-12-12. Deliberate differences from the PDFs, each confirmed by
+ * the owner (2026-12-11):
  * - Student and staff counts (as of 10 June 2566) and the number of classrooms (8) are not shown:
  *   no current figures yet.
  * - The PDF's old e-mail address and its data.bopp-obec.info link (no longer resolves) are not shown;
@@ -38,7 +38,7 @@ export const MISSIONS: string[] = [
 
 export const FACTS = {
   founded: { value: 'พ.ศ. 2502', label: 'เปิดทำการสอนครั้งแรก 2 มิถุนายน 2502' },
-  levels: { value: 'อนุบาล 1 – ป.6', label: 'ระดับปฐมวัยและประถมศึกษา' },
+  levels: { value: 'อนุบาล 2 – ป.6', label: 'ระดับปฐมวัยและประถมศึกษา' },
   area: { value: '9 ไร่ 2 งาน 77\u00a0ตร.ว.', label: 'พื้นที่โรงเรียนทั้งหมด' },
 } as const;
 
@@ -49,10 +49,9 @@ export const HISTORY = {
     'โรงเรียนบ้านสามแยก ตั้งอยู่ในบริเวณที่เรียกว่า บ้านสามแยก หมู่ 5 ตำบลท่าบุญมี อำเภอเกาะจันทร์ จังหวัดชลบุรี ตั้งขึ้นด้วยความร่วมมือของชาวบ้านตลาดสามแยก ที่เห็นความสำคัญของการศึกษา โดยคุณสุดใจ เล็กคง ได้บริจาคที่ดิน 5 ไร่ 3 งาน 5 ตารางวา ประมาณ 90,000 บาท เพื่อทำการปลูกสร้างอาคารเรียน',
     'เปิดทำการสอนครั้งแรกชั้นประถมศึกษาปีที่ 1 – 4 เมื่อวันที่ 2 มิถุนายน พ.ศ. 2502',
   ],
-  // Grade levels corrected to อนุบาลปีที่ 1 by the owner (the PDF says อนุบาลปีที่ 2); the PDF's
-  // "รวมทั้งสิ้น 8 ห้องเรียน" is left out until the school has a current figure.
+  // As in the PDF, except "รวมทั้งสิ้น 8 ห้องเรียน", left out until the school has a current figure.
   present:
-    'เปิดทำการสอนตั้งแต่ระดับชั้นอนุบาลปีที่ 1 จนถึงระดับชั้นประถมศึกษาปีที่ 6 มีพื้นที่ทั้งสิ้น 9 ไร่ 2 งาน 77 ตารางวา',
+    'เปิดทำการสอนตั้งแต่ระดับชั้นอนุบาลปีที่ 2 จนถึงระดับชั้นประถมศึกษาปีที่ 6 มีพื้นที่ทั้งสิ้น 9 ไร่ 2 งาน 77 ตารางวา',
   serviceArea: 'หมู่ 10 และหมู่ 12 ตำบลท่าบุญมี อำเภอเกาะจันทร์ จังหวัดชลบุรี',
   landDonation: { donor: 'คุณสุดใจ เล็กคง', area: '5 ไร่ 3 งาน 5 ตารางวา' },
 } as const;

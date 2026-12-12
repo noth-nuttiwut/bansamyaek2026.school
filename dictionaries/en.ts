@@ -13,7 +13,7 @@ const en: Dictionary = {
     siteName: 'Bansamyaek School, Ko Chan District',
     homeTitle: 'Bansamyaek School, Ko Chan District, Chon Buri | โรงเรียนบ้านสามแยก',
     description:
-      'Bansamyaek School is a public school in Ko Chan District, Chon Buri, teaching kindergarten 1 to primary 6. News, public information (ITA), activities and contact details.',
+      'Bansamyaek School is a public school in Ko Chan District, Chon Buri, teaching kindergarten 2 to primary 6. News, public information (ITA), activities and contact details.',
     logoAlt: 'Bansamyaek School',
   },
   common: {
@@ -144,7 +144,7 @@ const en: Dictionary = {
       kicker: 'About the school',
       title: 'Vision, teaching and administration',
       levelsTitle: 'Grade levels',
-      levelsValue: 'Kindergarten 1 – Primary 6',
+      levelsValue: 'Kindergarten 2 – Primary 6',
       levelsText: 'Early childhood and primary education',
       visionTitle: 'Vision and mission',
       visionText: 'The school’s goals and direction for sustainable educational success (PDF in Thai).',
