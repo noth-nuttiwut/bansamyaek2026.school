@@ -1,5 +1,12 @@
 # Changelog
 
+## Palette option — pink primary (branch `design/theme-pink-primary`, 2026-12-12, awaiting owner choice)
+
+- Refactor: dark-band, brand-mark and glow colours read tokens instead of raw palette classes (24 files). Computed colours of every element on 18 pages, light and dark, were compared before and after: identical except the icon on the homepage contact card's white chips (navy-800 → navy-900, like the other white chips).
+- `scripts/design-tokens/themes.mjs` generates and contrast-checks both palettes; it reproduces all 67 navy values in use.
+- `app/globals.css` carries the pink-primary values on this branch (see `docs/design/DESIGN_SYSTEM.md` §7b).
+- Checks on the pink build: build, tsc, lint clean; smoke test 0 failures (81 pages, 212 requests); axe 0 violations on 96 runs; keyboard focus audit (real Tab, 32 URLs × 1280/390) clean.
+
 ## Phase 8 — QA (branch `qa/phase-8`, 2026-12-12)
 
 Results, measurements and follow-ups in `docs/QA_REPORT.md`.

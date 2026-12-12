@@ -1,5 +1,9 @@
-// Semantic light/dark tokens for app/globals.css, plus WCAG contrast checks for both themes.
-// Run: node scripts/design-tokens/themes.mjs  (prints the check table and the CSS variable blocks)
+// Semantic light/dark tokens for app/globals.css, plus WCAG contrast checks, for both palettes:
+//   navy — navy primary, pink accent (the design approved in Phase 2)
+//   pink — pink primary, navy secondary (alternative offered to the owner, branch design/theme-pink-primary)
+// Run: node scripts/design-tokens/themes.mjs [navy|pink]
+// Checks both palettes, then prints the CSS variable blocks of the one named (default: pink, the palette in globals.css
+// on this branch). Exits 1 on any contrast failure.
 import { toHex, contrast } from './palette.mjs';
 
 const S = {
@@ -8,46 +12,81 @@ const S = {
   gold: { 50:'#fcf6e9',100:'#f7ecd3',200:'#ecd7a7',300:'#daba6c',400:'#c2981d',500:'#9e7b03',600:'#7f6201',700:'#644c01' },
   ink:  { 50:'#f6f7fa',100:'#e9edf6',200:'#d4d9e3',300:'#b8bec9',400:'#999eab',500:'#7a808e',600:'#5f6675',700:'#49505e',800:'#373d4b',900:'#252b38',950:'#151a26' },
 };
-const dk = (L, C) => toHex(L, C, 266).hex; // navy-tinted dark surfaces
+const tint = (H) => (L, C) => toHex(L, C, H).hex; // dark surfaces tinted towards a hue
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(' ');
+const neutral = { surface: '#fbfaf7', 'surface-raised': '#ffffff', fg: S.ink[900], 'fg-muted': S.ink[600], border: S.ink[200], 'border-strong': S.ink[300], 'gold-soft': S.gold[100], 'gold-text': S.gold[700] };
+const neutralDark = (dk) => ({ fg: S.ink[100], 'fg-muted': S.ink[300], border: dk(0.35, 0.035), 'border-strong': dk(0.45, 0.035), 'gold-soft': toHex(0.31, 0.05, 88).hex, 'gold-text': S.gold[300] });
 
-export const themes = {
-  light: {
-    surface: '#fbfaf7', 'surface-raised': '#ffffff', 'surface-sunken': S.navy[50], 'surface-inverse': S.navy[950],
-    fg: S.ink[900], 'fg-muted': S.ink[600], heading: S.navy[900], border: S.ink[200], 'border-strong': S.ink[300],
-    brand: S.navy[700], 'brand-soft': S.navy[50], 'brand-soft-fg': S.navy[800],
-    primary: S.navy[800], 'primary-hover': S.navy[900], 'primary-fg': '#ffffff',
-    accent: S.pink[600], 'accent-hover': S.pink[700], 'accent-fg': '#ffffff', 'accent-text': S.pink[700], 'accent-soft': S.pink[50],
-    'gold-soft': S.gold[100], 'gold-text': S.gold[700], focus: S.pink[500],
-    'on-inverse': S.navy[100], 'on-inverse-muted': S.navy[200],
-  },
-  dark: {
-    surface: dk(0.205, 0.035), 'surface-raised': dk(0.25, 0.04), 'surface-sunken': dk(0.18, 0.03), 'surface-inverse': dk(0.16, 0.035),
-    fg: S.ink[100], 'fg-muted': S.ink[300], heading: S.navy[50], border: dk(0.35, 0.035), 'border-strong': dk(0.45, 0.035),
-    brand: S.navy[300], 'brand-soft': dk(0.3, 0.07), 'brand-soft-fg': S.navy[200],
-    primary: S.navy[300], 'primary-hover': S.navy[200], 'primary-fg': S.navy[950],
-    accent: S.pink[300], 'accent-hover': S.pink[200], 'accent-fg': S.pink[950], 'accent-text': S.pink[300], 'accent-soft': toHex(0.3, 0.07, 345).hex,
-    'gold-soft': toHex(0.31, 0.05, 88).hex, 'gold-text': S.gold[300], focus: S.pink[400],
-    'on-inverse': S.navy[100], 'on-inverse-muted': S.navy[200],
-  },
+/** One palette: `P` is the primary scale, `A` the second colour. */
+function palette(P, A, pHue, aHue, focus) {
+  const dk = tint(pHue);
+  return {
+    light: {
+      ...neutral, 'surface-sunken': P[50], 'surface-inverse': P[950], heading: P[900],
+      brand: P[700], 'brand-soft': P[50], 'brand-soft-fg': P[800],
+      primary: P === S.navy ? P[800] : P[600], 'primary-hover': P === S.navy ? P[900] : P[700], 'primary-fg': '#ffffff',
+      accent: A === S.pink ? A[600] : A[700], 'accent-hover': A === S.pink ? A[700] : A[800], 'accent-fg': '#ffffff', 'accent-text': A[700], 'accent-soft': A[50],
+      focus: focus.light, 'on-inverse': P[100], 'on-inverse-muted': P[200],
+    },
+    dark: {
+      surface: dk(0.205, 0.035), 'surface-raised': dk(0.25, 0.04), 'surface-sunken': dk(0.18, 0.03), 'surface-inverse': dk(0.16, 0.035),
+      ...neutralDark(dk), heading: P[50],
+      brand: P[300], 'brand-soft': dk(0.3, 0.07), 'brand-soft-fg': P[200],
+      primary: P[300], 'primary-hover': P[200], 'primary-fg': P[950],
+      accent: A[300], 'accent-hover': A[200], 'accent-fg': A[950], 'accent-text': A[300], 'accent-soft': toHex(0.3, 0.07, aHue).hex,
+      focus: focus.dark, 'on-inverse': P[100], 'on-inverse-muted': P[200],
+    },
+    // Dark bands and small marks: the same in both themes (the bands are dark either way).
+    bands: {
+      'on-inverse-strong': P[50],
+      'band-deep': P[950], 'band-from': P[900], 'band-mid': P[700], 'band-to': P[950], 'band-ink': P[900],
+      'band-accent': A[300], 'band-accent-soft': A[200],
+      'band-cta': S.pink[600], 'band-cta-hover': S.pink[700], // the call-to-action stays pink in both palettes
+      mark: S.pink[500], 'mark-2': S.navy[500],
+      'rgb-shadow': rgb(P[900]), 'rgb-overlay': rgb(P[950]), 'rgb-glow-a': rgb(P[700]), 'rgb-glow-b': rgb(A[500]),
+      'rgb-accent-shadow': rgb(A === S.pink ? A[600] : A[700]),
+    },
+  };
+}
+
+export const palettes = {
+  navy: palette(S.navy, S.pink, 266, 345, { light: S.pink[500], dark: S.pink[400] }),
+  // Light focus ring is navy-500: navy-600 reaches only 2.94:1 on the plum bands.
+  pink: palette(S.pink, S.navy, 350, 266, { light: S.navy[500], dark: S.navy[400] }),
 };
 
 const checks = [
   ['fg', 'surface', 4.5], ['fg', 'surface-raised', 4.5], ['fg-muted', 'surface', 4.5], ['fg-muted', 'surface-raised', 4.5], ['fg-muted', 'surface-sunken', 4.5],
-  ['heading', 'surface', 4.5], ['heading', 'surface-sunken', 4.5], ['brand', 'surface', 4.5], ['brand', 'surface-raised', 4.5], ['brand-soft-fg', 'brand-soft', 4.5],
+  ['heading', 'surface', 4.5], ['heading', 'surface-sunken', 4.5], ['brand', 'surface', 4.5], ['brand', 'surface-raised', 4.5], ['brand', 'surface-sunken', 4.5], ['brand-soft-fg', 'brand-soft', 4.5],
   ['primary-fg', 'primary', 4.5], ['primary-fg', 'primary-hover', 4.5], ['accent-fg', 'accent', 4.5], ['accent-fg', 'accent-hover', 4.5],
   ['accent-text', 'surface', 4.5], ['accent-text', 'surface-raised', 4.5], ['accent-text', 'accent-soft', 4.5], ['gold-text', 'gold-soft', 4.5],
-  ['on-inverse', 'surface-inverse', 4.5], ['on-inverse-muted', 'surface-inverse', 4.5], ['focus', 'surface', 3], ['focus', 'surface-raised', 3], ['border-strong', 'surface-raised', 1.5],
+  ['on-inverse', 'surface-inverse', 4.5], ['on-inverse-muted', 'surface-inverse', 4.5],
+  ['focus', 'surface', 3], ['focus', 'surface-raised', 3], ['focus', 'surface-sunken', 3], ['border-strong', 'surface-raised', 1.5],
+];
+const bandChecks = [
+  ['on-inverse', 'band-deep', 4.5], ['on-inverse-muted', 'band-deep', 4.5], ['on-inverse-muted', 'band-from', 4.5], ['on-inverse-strong', 'band-deep', 4.5],
+  ['band-accent', 'band-deep', 4.5], ['band-accent', 'band-from', 4.5], ['band-accent-soft', 'band-deep', 4.5],
+  ['#ffffff', 'band-cta', 4.5], ['#ffffff', 'band-cta-hover', 4.5], ['band-ink', '#ffffff', 4.5], ['focus', 'band-deep', 3],
 ];
 let failures = 0;
-for (const [name, t] of Object.entries(themes)) {
-  for (const [a, b, min] of checks) {
-    const c = contrast(t[a], t[b]);
-    if (c < min) failures++;
-    console.log(`${name.padEnd(6)} ${a.padEnd(17)} on ${b.padEnd(16)} ${c.toFixed(2).padStart(6)}  ${c >= min ? 'ok' : 'FAIL'} (min ${min})`);
+const report = (label, a, b, min, ca, cb) => {
+  const c = contrast(ca, cb);
+  if (c < min) failures++;
+  console.log(`${label.padEnd(11)} ${a.padEnd(17)} on ${b.padEnd(16)} ${c.toFixed(2).padStart(6)}  ${c >= min ? 'ok' : 'FAIL'} (min ${min})`);
+};
+for (const [pName, p] of Object.entries(palettes)) {
+  for (const theme of ['light', 'dark']) {
+    const t = { ...p[theme], ...p.bands, '#ffffff': '#ffffff' };
+    for (const [a, b, min] of checks) report(`${pName}/${theme}`, a, b, min, t[a], t[b]);
+    for (const [a, b, min] of bandChecks) report(`${pName}/${theme}`, a, b, min, t[a], t[b]);
   }
 }
-for (const [name, t] of Object.entries(themes)) {
-  console.log(`\n/* ${name} */`);
-  for (const [k, v] of Object.entries(t)) console.log(`  --${k}: ${v};`);
+const chosen = process.argv[2] || 'pink';
+const out = palettes[chosen];
+for (const theme of ['light', 'dark']) {
+  console.log(`\n/* ${chosen} ${theme} */`);
+  for (const [k, v] of Object.entries(out[theme])) console.log(`  --${k}: ${v};`);
 }
+console.log(`\n/* ${chosen} bands (:root only) */`);
+for (const [k, v] of Object.entries(out.bands)) console.log(`  --${k}: ${v};`);
 if (failures) { console.error(`\n${failures} contrast failure(s)`); process.exit(1); }
