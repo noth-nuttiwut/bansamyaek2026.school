@@ -1,6 +1,6 @@
 # Phase 7 proposal — E-Learning (`/e-learning`, `/e-learning/<subject>`, `/e-learning/flowchart`)
 
-Status: **proposal, awaiting owner approval** (2026-12-12). Nothing in this document is implemented yet.
+Status: **approved and implemented** (2026-12-12). Answers and verification in §4.
 
 Roadmap order for page modernization: ITA (Phase 2) → About (Phase 4) → Gallery (Phase 5) → Staff (Phase 6) → **E-learning**, then QA.
 
@@ -73,3 +73,67 @@ Load speed (LCP) is already good. The problem is the data downloaded before the 
 2. Start the Flowchart lesson with a button instead of loading 13 MB on arrival? (recommended: yes)
 3. Move the 46 files the lesson does not use (including the 15 MB `.exe`, the `.fla` source files and the PowerPoint file) out of the public website into `archive/flash-player/` in the project? (recommended: yes; nothing is deleted)
 4. `แบบทดสอบก่อนเรียน.swf` (pre-lesson quiz) cannot be reached from the lesson today. Should it be added as its own item on the E-Learning page if it plays correctly, or archived with the other files? (recommended: add it if it plays correctly)
+
+## 4. Owner answers and implementation (2026-12-12)
+
+### 4.1 Answers
+The owner approved all four recommendations ("ตามที่แนะนำทุกข้อ").
+
+1. Facebook videos load only after the visitor presses play — **done**.
+2. The Flowchart lesson starts with a button — **done**.
+3. The 46 unused files moved to `archive/flash-player/` — **done** (`git mv`; nothing deleted).
+4. `แบบทดสอบก่อนเรียน.swf`: add it if it plays correctly, otherwise archive it — **archived**, because it does not play correctly on its own:
+   - Played in Ruffle 0.8.0 (the version the site uses), its start screen works, but the question and answer text is blank. The text uses the device font "Arial", and Ruffle's built-in font has no Thai letters.
+   - With Ruffle's browser-font renderer (`deviceFontRenderer: "canvas"`), the text appears and the quiz works (start, choose, check, next question), but long questions wrap onto a second line that is cut off. Two of the questions seen were cut ("สีใดต่อไปนี้ไม่ได้อยู่ใน วรรณะสีเย็น?", "การเขียน Flowchart แบบโครงสร้างมีกี่รูปแบบ?"); judging by length, about half of the 10 questions would be (estimate).
+   - Ruffle 0.8.0 only accepts extra fonts as SWF files, so supplying a Thai font file is not a simple fix.
+   - The main lesson (`ตัวเปิด.swf`) already has its own pre-lesson quiz in its menu (it loads `ก่อนเรียน.swf`); its first question and answers match the standalone file, and it displays correctly with the default renderer.
+   - The archived file can be restored by moving it back (see `archive/flash-player/README.md`).
+
+### 4.2 What was built
+- `lib/elearning.ts`: subjects and lessons from Drive (`getSubjects`, cached per request), lesson numbers and anchors, the Flowchart entry, and `facebookEmbedUrl` (only https Facebook addresses are framed; any Drive link must be https to be shown).
+- `lib/googleDrive.ts`: a lesson name that arrives as a number (Drive's "2") is kept instead of dropped.
+- `/e-learning` (`views/e-learning.tsx`): navy page header with breadcrumb and "3 วิชา · 4 บทเรียน", one card per subject with lesson count and the first three lesson titles, and the Flowchart card ("สื่อการสอนแบบโต้ตอบ").
+- `/e-learning/<subject>` (`views/e-learning-subject.tsx`):
+  - The subject is the `h1`; every lesson is an `article` with its own `h2` and anchor (`#lesson-1`, `#lesson-2`).
+  - All lessons of the subject are shown on the page one after another (instead of one player with a switching list). The lesson list beside them on desktop (above them on phones) is plain anchor links, so the page needs no client state, every lesson is linkable and visible to search engines, and nothing animates. This replaces the "current lesson" marker in the proposal: the anchor is the current lesson.
+  - `components/e-learning/FacebookVideo.tsx`: school-branded poster with "เล่นวิดีโอ (จาก Facebook)"; the Facebook player is created only when pressed and then takes keyboard focus.
+  - "เปิดวิดีโอใน Facebook" link under each video; a lesson named only with a number is shown as "บทเรียนที่ 2".
+  - Unknown subjects return 404.
+- `/e-learning/flowchart` (`views/flowchart.tsx` + `components/e-learning/FlashLesson.tsx`):
+  - Page header with breadcrumb back to E-Learning.
+  - "เริ่มบทเรียน" button with the download size; Ruffle (pinned 0.8.0 with SRI, unchanged) and the lesson load only after it is pressed. Loading, ready and error messages are in a `role="status"` line; a retry button appears on failure.
+  - The player frame is 16:9, the lesson's real size (1280×720); it was 4:3 before.
+  - Usage notes kept, without the emoji.
+- English pages moved out of the Thai-only group: labels translated, subject names, lesson titles and descriptions marked `lang="th"`, indexable with hreflang and listed in the sitemap.
+- `public/flash-player/` now holds only `ตัวเปิด.swf` and `ก่อนเรียน.swf` (7.3 MB); the rest is in `archive/flash-player/` with a README. `.vercelignore` excludes `archive/` from Vercel uploads.
+- Removed: `components/e-learning/VideoPlayerCard.tsx`, `views/flowchart-meta.tsx`, `getEmbedUrl` in `lib/utils.ts`.
+
+### 4.3 English drafts for owner review
+| Thai | English draft |
+| --- | --- |
+| คลังบทเรียนออนไลน์ | Online lessons |
+| เรียนรู้ได้ทุกที่ ทุกเวลา กับคุณครูโรงเรียนบ้านสามแยก | Learn anywhere, any time, with the teachers of Bansamyaek School. |
+| นวัตกรรมเรื่อง FlowChart (page title) | Flowchart lesson |
+| สื่อการสอนแบบโต้ตอบ | Interactive lesson |
+
+Subject names and lesson titles are not translated.
+
+### 4.4 Verification (local production build, headless Chrome — lab data)
+| Check | Result |
+| --- | --- |
+| `npm run build`, `tsc --noEmit`, `eslint .` | pass, no warnings |
+| Route check (pages th/en, files, redirects, 404s) | 140 requests, 0 failures; `/e-learning/nope` and an unknown English subject return 404; archived files (`ตัวเปิด.exe`, `.pptx`, `.fla`, `แบบทดสอบก่อนเรียน.swf`, `2.jpg`) return 404; both lesson files return 200 |
+| Sitemap | 8 E-Learning URLs (th + en) with hreflang |
+| Horizontal overflow | none on the 3 pages × th/en × 360/390/768/1024/1440 |
+| Keyboard | logical tab order (breadcrumb → lesson list → play → Facebook link), focus ring on every stop |
+
+Data downloaded on arrival:
+
+| Page | Before | After |
+| --- | --- | --- |
+| `/e-learning/ภาษาอังกฤษ` (390px) | ~0.4 MB site + ~3.0 MB Facebook | 412 KB site, **0 KB Facebook** |
+| `/e-learning/flowchart` | ~0.4 MB + 7.6 MB lesson + 5.2 MB emulator | 409 KB site; lesson and emulator only after "เริ่มบทเรียน" |
+
+After pressing play, Facebook's player loads (about 3 MB) and takes focus. In headless Chrome it then shows Facebook's own play button, so the video did **not** start by itself; with a real click it may differ (not verified). After "เริ่มบทเรียน", the lesson loaded in 16:9 and the status read "บทเรียนพร้อมแล้ว" (about 13 MB, as noted on the button); headless Chrome showed Ruffle's "Click to unmute" because a scripted click does not count as a user gesture.
+
+Not verified: real devices, Facebook playback with sound, and whether Vercel's Git deployments honour `.vercelignore` (the archived files are not served either way, because they are outside `public/`).

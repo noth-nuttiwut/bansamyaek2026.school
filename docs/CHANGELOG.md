@@ -1,5 +1,14 @@
 # Changelog
 
+## Phase 7 — E-Learning pages (branch `design/phase-7-elearning`, 2026-12-12)
+
+Approved by the owner; details and measurements in `docs/design/PHASE7_ELEARNING_PROPOSAL.md` §4.
+
+- Subject pages load nothing from Facebook until the visitor presses play (3 MB → 0 KB on arrival); every lesson has its own heading and link (`#lesson-N`); unknown subjects return 404.
+- The Flowchart lesson (about 13 MB) starts with a button instead of downloading on arrival; player frame corrected to 16:9.
+- 46 files the lesson does not use (Flash sources, a Windows `.exe`, a PowerPoint file, images and an unreachable standalone quiz) moved from `public/flash-player/` to `archive/flash-player/`: 170 MB → 7.3 MB published. Nothing deleted.
+- `/e-learning` redesigned with subject cards; English E-Learning pages translated (lesson content stays Thai) and indexable.
+
 ## Phase 6 — Staff pages (branch `design/phase-6-staff`, 2026-12-12)
 
 Approved by the owner; details and measurements in `docs/design/PHASE6_STAFF_PROPOSAL.md` §4.
