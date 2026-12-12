@@ -281,26 +281,6 @@
   --map-pin-on-fg: #061348;
 }
 
-/* Pink play button for the homepage video (react-lite-youtube-embed, see VideoPresentation.tsx). */
-.yt-lite > .lty-playbtn.play-accent {
-  width: 80px;
-  height: 80px;
-  border-radius: 9999px;
-  background-color: var(--color-pink-600);
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="%23fff"/></svg>');
-  background-size: 36px 36px;
-  background-position: 54% 50%;
-  box-shadow: 0 0 0 10px rgb(208 57 156 / 0.28);
-  filter: none;
-  opacity: 1;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.yt-lite:hover > .lty-playbtn.play-accent,
-.yt-lite > .lty-playbtn.play-accent:focus-visible {
-  box-shadow: 0 0 0 14px rgb(208 57 156 / 0.35);
-}
-
 /* Gallery lightbox (components/gallery/AlbumPhotos.tsx): the page behind a modal dialog does not scroll. */
 html:has(dialog[open]) {
   overflow: hidden;

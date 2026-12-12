@@ -23,6 +23,12 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'lh3.googleusercontent.com',
       },
+      // Homepage video thumbnail (components/home/VideoPresentation.tsx).
+      {
+        protocol: 'https',
+        hostname: 'i.ytimg.com',
+        pathname: '/vi/**',
+      },
     ],
     formats: ['image/avif', 'image/webp'],
     qualities: [50, 60, 75, 100]
