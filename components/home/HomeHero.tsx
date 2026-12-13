@@ -3,9 +3,9 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import type { Dictionary } from '@/dictionaries';
 import { localizePath, type Locale } from '@/lib/i18n';
-// School photo from the Drive gallery ("บรรยากาศการเรียนการสอน", chosen with the owner's approval,
-// PDPA consent confirmed). Served locally so it can be preloaded as the LCP image.
-import heroPhoto from '@/public/hero/classroom.jpg';
+// School building photo ("อาคารเรียน 5" from the school's Drive, chosen by the owner 2026-12-13; no people
+// in frame). EXIF stripped. Served locally so it can be preloaded as the LCP image.
+import heroPhoto from '@/public/hero/building.jpg';
 
 export default function HomeHero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const { hero } = dict.home;
@@ -21,7 +21,7 @@ export default function HomeHero({ lang, dict }: { lang: Locale; dict: Dictionar
         placeholder="blur"
         sizes="100vw"
         quality={75}
-        className="-z-20 object-cover object-[62%_35%]"
+        className="-z-20 object-cover object-[70%_45%]"
       />
       {/* Navy gradient keeps text contrast independent of the photo: bottom-up on phones, left-to-right on desktop. */}
       <div

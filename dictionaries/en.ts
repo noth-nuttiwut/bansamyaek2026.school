@@ -212,7 +212,7 @@ const en: Dictionary = {
       mottoSeparator: ', ',
       ctaAbout: 'About the school',
       ctaIta: 'Public information (ITA)',
-      photoAlt: 'Bansamyaek School students in a classroom',
+      photoAlt: 'Bansamyaek School classroom building',
     },
     quick: {
       label: 'Quick links',

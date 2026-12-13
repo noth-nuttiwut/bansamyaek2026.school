@@ -217,7 +217,7 @@ const th = {
       mottoSeparator: ' ',
       ctaAbout: 'รู้จักโรงเรียน',
       ctaIta: 'ข้อมูลสาธารณะ (ITA)',
-      photoAlt: 'นักเรียนโรงเรียนบ้านสามแยกในห้องเรียน',
+      photoAlt: 'อาคารเรียนโรงเรียนบ้านสามแยก',
     },
     quick: {
       label: 'ทางลัด',
