@@ -6,6 +6,7 @@ import { IBM_Plex_Sans_Thai, Sarabun } from 'next/font/google'
 import TopBar from '@/components/layout/TopBar'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
+import SiteAlerts from '@/components/announcements/SiteAlerts'
 import { getDictionary } from '@/dictionaries'
 import { OG_LOCALE, localizePath, type Locale } from '@/lib/i18n'
 import { SITE_CONFIG, SITE_URL } from '@/lib/siteConfig'
@@ -111,6 +112,7 @@ export default function SiteShell({ lang, children }: { lang: Locale; children: 
         </a>
         <TopBar lang={lang} dict={dict} />
         <Header lang={lang} header={dict.header} nav={dict.nav} common={dict.common} />
+        <SiteAlerts lang={lang} labels={dict.alerts} newTab={dict.common.newTab} />
         <main id="main-content" tabIndex={-1} className="focus:outline-none">
           {children}
         </main>

@@ -101,7 +101,7 @@ for (const [title, locs] of titles) if (locs.length > 1) fail(`duplicate title "
 // 2. Fixed routes in both languages; English pages outside the sitemap must be noindex.
 const departments = ['academic-affairs-administration', 'budget-finance-administration', 'personnel-administration', 'general-administration'];
 const routes = ['/', '/about', '/ita', ...Array.from({ length: 43 }, (_, i) => `/ita/O${i + 1}`), '/gallery', '/staff-gallery', '/staff',
-  ...departments.map((d) => `/staff/${d}`), '/e-learning', '/e-learning/flowchart'];
+  ...departments.map((d) => `/staff/${d}`), '/e-learning', '/e-learning/flowchart', '/announcements'];
 for (const route of routes) {
   for (const lang of ['th', 'en']) {
     const path = lang === 'th' ? route : route === '/' ? '/en' : `/en${route}`;
@@ -134,7 +134,8 @@ for (const [from, to] of [['/th', '/'], ['/th/about', '/about'], ['/th/ita/O7', 
 
 // 5. Not-found pages in the right language.
 for (const [path, lang, text] of [['/nope', 'th', 'ไม่พบหน้าที่ต้องการ'], ['/en/nope', 'en', 'Page not found'], ['/ita/O99', 'th', 'ไม่พบหน้าที่ต้องการ'],
-  ['/staff/nope', 'th', 'ไม่พบหน้าที่ต้องการ'], ['/en/staff/toString', 'en', 'Page not found'], ['/e-learning/nope', 'th', 'ไม่พบหน้าที่ต้องการ']]) {
+  ['/staff/nope', 'th', 'ไม่พบหน้าที่ต้องการ'], ['/en/staff/toString', 'en', 'Page not found'], ['/e-learning/nope', 'th', 'ไม่พบหน้าที่ต้องการ'],
+  ['/announcements/nope', 'th', 'ไม่พบหน้าที่ต้องการ'], ['/en/announcements/nope', 'en', 'Page not found']]) {
   const response = await get(path);
   const html = await response.text();
   if (response.status !== 404 || parsePage(html).lang !== lang || !html.includes(text)) fail(`${path} not-found page: status ${response.status}`);

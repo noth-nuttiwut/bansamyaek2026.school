@@ -1,13 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ExternalLink } from 'lucide-react';
+import AnnouncementsBox from '@/components/announcements/AnnouncementsBox';
 import FacebookFeed from '@/components/home/FacebookFeed';
 import SectionHeading from '@/components/home/SectionHeading';
 import type { Dictionary } from '@/dictionaries';
-import { LATEST_PROCUREMENT_ANNOUNCEMENT as announcement } from '@/lib/announcements';
 import { driveImageUrl, getFileKind } from '@/lib/driveFiles';
 import { getItaData } from '@/lib/googleDrive';
-import { formatDate, localizePath, type Locale } from '@/lib/i18n';
+import { localizePath, type Locale } from '@/lib/i18n';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 import { cleanFileName } from '@/lib/utils';
 import type { ITAFile } from '@/types/ita';
@@ -49,7 +48,6 @@ export default async function LatestNews({ lang, dict }: { lang: Locale; dict: D
   const o7 = (await getItaData()).find((group) => group.folder_name === 'O7');
   const items = o7 ? latestNewsletters(o7.files) : [];
   const newsHref = localizePath(lang, '/ita/O7');
-  const pageCount = announcement.pages.length;
 
   return (
     <section aria-labelledby="news-title" className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
@@ -88,46 +86,7 @@ export default async function LatestNews({ lang, dict }: { lang: Locale; dict: D
         )}
 
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <section aria-labelledby="notices-title" className="rounded-2xl border border-border bg-surface-raised p-5 shadow-card">
-            <h3 id="notices-title" className="text-lg font-bold text-heading">
-              {news.noticesTitle}
-            </h3>
-            <span className="mt-4 inline-flex rounded-md bg-gold-soft px-2 py-0.5 font-heading text-xs font-bold text-gold-text">
-              {news.procurementBadge}
-            </span>
-            <p lang="th" className="mt-2 font-semibold leading-snug text-heading">{announcement.title}</p>
-            <p className="mt-1 text-sm text-fg-muted">
-              {news.publishedOn} <time dateTime={announcement.publishedAt}>{formatDate(lang, announcement.publishedAt)}</time>
-            </p>
-            {/* Page previews large enough to recognise the document; each opens the full-size page. */}
-            <ul className="mt-4 grid grid-cols-2 gap-3">
-              {announcement.pages.map((page, index) => (
-                <li key={page.image.src}>
-                  <a
-                    href={page.image.src}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-brand"
-                  >
-                    <span className="block overflow-hidden bg-white">
-                      <Image
-                        src={page.image}
-                        alt={page.alt}
-                        placeholder="blur"
-                        sizes="(min-width: 1280px) 200px, (min-width: 1024px) 16vw, (min-width: 640px) 40vw, 45vw"
-                        className="aspect-[210/297] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                      />
-                    </span>
-                    <span className="flex items-center justify-between gap-2 border-t border-border px-3 py-2.5 text-sm font-semibold text-brand">
-                      {news.page} {index + 1} {news.of} {pageCount}
-                      <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      <span className="sr-only">{dict.common.newTab}</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <AnnouncementsBox lang={lang} dict={dict} />
         </div>
 
         <div className="self-start lg:col-start-1 lg:row-start-2">

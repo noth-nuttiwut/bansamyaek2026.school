@@ -16,6 +16,7 @@ const MENU: { key: NavKey; path: string }[] = [
   { key: 'home', path: '/' },
   { key: 'about', path: '/about' },
   { key: 'news', path: '/ita/O7' },
+  { key: 'announcements', path: '/announcements' },
   { key: 'staff', path: '/staff-gallery' },
   { key: 'ita', path: '/ita' },
   { key: 'gallery', path: '/gallery' },

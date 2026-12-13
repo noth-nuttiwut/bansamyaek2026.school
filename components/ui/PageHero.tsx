@@ -13,11 +13,13 @@ interface PageHeroProps {
   title: ReactNode;
   /** Language of the title when it differs from the page (album and staff names are Thai). */
   titleLang?: string;
+  /** Smaller title for long official names (announcement titles). */
+  compact?: boolean;
   children?: ReactNode;
 }
 
 /** Navy page header of the gallery and staff pages: breadcrumb, kicker, h1 and a short line. */
-export default function PageHero({ crumbs, breadcrumbLabel, kicker, title, titleLang, children }: PageHeroProps) {
+export default function PageHero({ crumbs, breadcrumbLabel, kicker, title, titleLang, compact = false, children }: PageHeroProps) {
   return (
     <section className="relative isolate overflow-hidden bg-surface-inverse text-on-inverse">
       <span
@@ -49,7 +51,10 @@ export default function PageHero({ crumbs, breadcrumbLabel, kicker, title, title
           <span className="h-0.5 w-6 rounded-full bg-current" aria-hidden="true" />
           {kicker}
         </p>
-        <h1 lang={titleLang} className="text-[clamp(2rem,4.6vw,3rem)] font-bold leading-[1.2] text-white">
+        <h1
+          lang={titleLang}
+          className={`font-bold text-white ${compact ? 'max-w-[48ch] text-[clamp(1.5rem,3.2vw,2.25rem)] leading-[1.35]' : 'text-[clamp(2rem,4.6vw,3rem)] leading-[1.2]'}`}
+        >
           {title}
         </h1>
         {children}

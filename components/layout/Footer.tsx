@@ -66,6 +66,7 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dictionary 
           <ul className="space-y-3 text-sm">
             <li><Link href={href('/about')} className={linkStyle}>{nav.about}</Link></li>
             <li><Link href={href('/ita/O7')} className={linkStyle}>{nav.news}</Link></li>
+            <li><Link href={href('/announcements')} className={linkStyle}>{dict.announcements.title}</Link></li>
             <li><Link href={href('/staff-gallery')} className={linkStyle}>{nav.staff}</Link></li>
             <li><Link href={href('/gallery')} className={linkStyle}>{nav.gallery}</Link></li>
             <li><Link href={href('/ita')} className={linkStyle}>{footer.itaLink}</Link></li>

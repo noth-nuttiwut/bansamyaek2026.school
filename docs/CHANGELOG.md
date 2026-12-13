@@ -1,5 +1,17 @@
 # Changelog
 
+## Teacher-managed announcements (branch `feat/announcements`, 2026-12-13, approved by the owner)
+
+Teachers publish official announcements and short urgent notices themselves in a Google Sheet; setup and use in `docs/guides/announcements-setup.th.md` (Thai, for teachers).
+
+- `/announcements` (and `/en/announcements`, Thai content, noindex): the pinned or newest announcement, then every announcement by year with search (ignores spaces, Thai digits match Arabic), year and category filters. Earlier announcements stay available.
+- `/announcements/<id>`: a PDF opens in the page on large screens (Drive viewer, lazy) and as a tappable first-page preview on phones; documents made of page images show every page at full width. Unknown ids return 404.
+- Homepage "ประกาศโรงเรียน" box: the pinned (else newest) announcement with a first-page preview, the next 3, and a link to all. "ประกาศ" added to the main menu and footer.
+- Notice bar under the header on every page: "ด่วน" (pink, cannot be dismissed) and "แจ้งเพื่อทราบ" (blue, dismissible, remembered per device without a hydration change). Shown between optional start and end dates.
+- Data: `lib/announcements.ts` validates the feed (Drive ids, ISO dates, https or site-path links only; text is rendered as text). Until the Apps Script URL is set, or if it cannot be reached, the 2570 procurement plan stored in the repository is shown and there are no notices. With the feed configured, pages revalidate every 5 minutes (was 10).
+- Apps Script `scripts/apps-script/announcements.gs`: builds the JSON (public fields only), creates the two tabs with checkboxes and date checks, and writes a status per row (unshared or missing files, folder links, duplicates, bad dates). Converts Buddhist-era years.
+- Checks: tsc, lint, build clean; smoke test 0 failures (83 sitemap pages, 218 requests); axe 0 violations on 90 runs (15 page types incl. the new pages, Thai/English, light/dark, desktop/phone); Apps Script logic tested with stubbed Google services; search, filters and notice dismissal tested in Chrome against a mock feed.
+
 ## Pink-primary palette (branch `design/theme-pink-primary`, 2026-12-12, chosen by the owner)
 
 - Highlighted motto words on dark bands (homepage hero, /about vision) are `pink-400` (`--band-highlight`) instead of `navy-300`, at the owner's request: the light blue did not stand out from the white text.
