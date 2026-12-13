@@ -1,5 +1,12 @@
 # Changelog
 
+## Homepage hero: school building photo (branch `feat/hero-building`, 2026-12-13, chosen by the owner)
+
+- Hero photo is now "อาคารเรียน 5" from the school's Drive folder (`public/hero/building.jpg`, 1479×1109, EXIF stripped, no people in frame). It replaces the classroom photo (`public/hero/classroom.jpg`, removed); the owner compared six building photos and a slideshow, and chose one fixed photo.
+- Crop `object-[70%_45%]` keeps the "บ้านสามแยก" balcony sign in the uncovered right side on desktop. Alt text: "อาคารเรียนโรงเรียนบ้านสามแยก" / "Bansamyaek School classroom building" (English draft, owner review).
+- Source file is 1479 px wide, a little soft on large high-density screens; replace it if a full-resolution original turns up.
+- Checks: build, tsc, lint clean; smoke test 0 failures (81 pages, 212 requests); axe 0 violations on / and /en; no overflow at 360–1440 px, light and dark.
+
 ## Pink-primary palette (branch `design/theme-pink-primary`, 2026-12-12, chosen by the owner)
 
 - Highlighted motto words on dark bands (homepage hero, /about vision) are `pink-400` (`--band-highlight`) instead of `navy-300`, at the owner's request: the light blue did not stand out from the white text.

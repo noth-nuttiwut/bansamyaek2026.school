@@ -118,7 +118,7 @@ for (const route of routes) {
 }
 
 // 3. Static files and the Flash lesson files that pages use.
-for (const file of ['/robots.txt', '/favicon.ico', '/logo.png', '/hero/classroom.jpg', '/flash-player/ตัวเปิด.swf', '/flash-player/ก่อนเรียน.swf']) {
+for (const file of ['/robots.txt', '/favicon.ico', '/logo.png', '/hero/building.jpg', '/flash-player/ตัวเปิด.swf', '/flash-player/ก่อนเรียน.swf']) {
   const response = await get(encodeURI(file), { method: 'HEAD' });
   if (response.status !== 200) fail(`${file} status ${response.status}`);
 }
