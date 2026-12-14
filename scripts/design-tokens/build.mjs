@@ -1,5 +1,6 @@
 // Generates the navy/pink/gold/ink scales in docs/design/DESIGN_SYSTEM.md and checks WCAG contrast.
 // Run: node scripts/design-tokens/build.mjs  (writes scales.json next to this file)
+// The Phase 2 scales (navy/pink chroma 0.20/0.21) are kept in themes.mjs as V1.
 import { hexToOklch, toHex, contrast } from './palette.mjs';
 for (const [n,h] of Object.entries({logoBlue:'#0107fe',logoPink:'#ff00f7',logoFlower:'#157bc0',logoYellow:'#fed601',logoOrange:'#e8620c'})) { const o=hexToOklch(h); console.log(n,h,`oklch(${o.L.toFixed(3)} ${o.C.toFixed(3)} ${o.H.toFixed(1)})`); }
 const steps = [50,100,200,300,400,500,600,700,800,900,950];
@@ -11,8 +12,9 @@ const scale = (name, H, cmax, shape) => {
 };
 const bell = i => [0.12,0.22,0.42,0.65,0.85,1,1,0.92,0.78,0.62,0.48][i];
 const S = {
-  navy: scale('navy', 266, 0.20, i => [0.10,0.18,0.32,0.5,0.7,0.9,1,1,0.85,0.68,0.5][i]),
-  pink: scale('pink', 345, 0.21, bell),
+  // Palette B (chosen 2026-12-14): chroma raised from 0.20 (navy) and 0.21 (pink) to make both colours brighter.
+  navy: scale('navy', 266, 0.23, i => [0.10,0.18,0.32,0.5,0.7,0.9,1,1,0.85,0.68,0.5][i]),
+  pink: scale('pink', 345, 0.25, bell),
   gold: scale('gold', 88, 0.16, bell),
   ink:  scale('ink', 266, 0.025, i => [0.4,0.5,0.6,0.7,0.8,0.9,1,1,1,1,1][i]),
 };
