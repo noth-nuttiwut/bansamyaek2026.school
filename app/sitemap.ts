@@ -6,6 +6,7 @@ import { departmentPath, getStaff } from '@/lib/staff';
 import { FLOWCHART, getSubjects, subjectPath } from '@/lib/elearning';
 import { languageAlternates, localizePath } from '@/lib/i18n';
 import { ANNOUNCEMENTS_PATH, announcementPath, getAnnouncements } from '@/lib/announcements';
+import { NEWS_PATH } from '@/lib/news';
 
 // Regenerate with the same cadence as the Drive-backed pages.
 export const revalidate = 600;
@@ -42,6 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     { url: url('/about'), changeFrequency: 'yearly', priority: 0.7 },
     { url: url('/ita'), changeFrequency: 'monthly', priority: 0.9 },
+    { url: url(NEWS_PATH), changeFrequency: 'weekly', priority: 0.8 },
     { url: url(ANNOUNCEMENTS_PATH), changeFrequency: 'weekly', priority: 0.8 },
     ...announcements.map((doc) => ({ url: url(announcementPath(doc.id)), lastModified: doc.date, changeFrequency: 'yearly' as const, priority: 0.6 })),
   ];

@@ -9,9 +9,13 @@
  *   ประกาศ      official documents: title, date, file link(s) (one PDF, or the page images in order),
  *               optional category, pin to homepage, hide.
  *   ประกาศด่วน  short notices shown as a bar on every page: text, level, optional link, start/end date, hide.
+ *   ข่าว        school news for /news and the homepage: title, date, category, Facebook post link,
+ *               optional summary and cover photo (Drive image), hide.
  *
  * Only public fields are returned. Files must be shared "anyone with the link"; other files are left out.
  * Menu "เว็บไซต์โรงเรียน" → "ตรวจสอบประกาศ" writes a status for every row.
+ * After changing this code, publish it with Deploy → Manage deployments → Edit → Version: New version
+ * (the web app URL stays the same); the menu functions use the saved code straight away.
  * Drive is only read (file type, name, sharing); nothing is changed in Drive.
  *
  * @OnlyCurrentDoc
@@ -20,6 +24,7 @@
 const TZ_SITE = 'Asia/Bangkok';
 const DOCS_SHEET = 'ประกาศ';
 const ALERTS_SHEET = 'ประกาศด่วน';
+const NEWS_SHEET = 'ข่าว';
 const STATUS_HEADER = 'สถานะ (ระบบตรวจ)';
 const DOC_COLUMNS = {
   title: 'ชื่อเรื่อง (ตามเอกสาร)',
@@ -38,6 +43,18 @@ const ALERT_COLUMNS = {
   hidden: 'ซ่อน',
 };
 const LEVELS = { 'ด่วน': 'urgent', 'แจ้งเพื่อทราบ': 'info' };
+const NEWS_COLUMNS = {
+  title: 'หัวข้อข่าว',
+  date: 'วันที่',
+  category: 'ประเภท',
+  url: 'ลิงก์โพสต์ Facebook',
+  summary: 'สรุปสั้นๆ (ไม่บังคับ)',
+  cover: 'รูปปก (ไม่บังคับ)',
+  hidden: 'ซ่อน',
+};
+const NEWS_CATEGORIES = { 'กิจกรรม': 'activity', 'ประกาศ': 'notice', 'รางวัล–ผลงาน': 'award' };
+const FACEBOOK_HOST = /^https:\/\/((www|m|web|business)\.)?(facebook\.com|fb\.watch|fb\.me)\/\S+$/i;
+const MAX_SUMMARY = 300;
 const FEED_CACHE_KEY = 'feed';
 const FEED_CACHE_SECONDS = 120;
 const FILE_CACHE_SECONDS = 600;
@@ -80,6 +97,7 @@ function buildFeed() {
   return {
     documents: readDocuments(ss, false).filter((r) => r.item).map((r) => r.item),
     alerts: readAlerts(ss).filter((r) => r.item).map((r) => r.item),
+    news: readNews(ss, false).filter((r) => r.item).map((r) => r.item),
   };
 }
 
@@ -264,6 +282,70 @@ function readAlerts(ss) {
   });
 }
 
+/** Category key from the cell; tolerates other dashes and spaces in "รางวัล–ผลงาน". */
+function newsCategory(value) {
+  return NEWS_CATEGORIES[text(value).replace(/\s*[-–—]\s*/g, '–')] || '';
+}
+
+/** News rows: { row, item or null, problems [], blank }. */
+function readNews(ss, fresh) {
+  const table = readTable(ss.getSheetByName(NEWS_SHEET), NEWS_COLUMNS);
+  const timeZone = ss.getSpreadsheetTimeZone();
+  const seen = {};
+  return table.rows.map((r) => {
+    const result = { row: r.row, item: null, problems: [], blank: false, hidden: r.get('hidden') === true };
+    if (isBlank([r.get('title'), r.get('date'), r.get('url'), r.get('summary'), r.get('cover')])) {
+      result.blank = true;
+      return result;
+    }
+    if (result.hidden) return result;
+
+    const title = text(r.get('title')).slice(0, MAX_TEXT);
+    const date = toIsoDate(r.get('date'), timeZone);
+    const category = newsCategory(r.get('category'));
+    const url = text(r.get('url'));
+    // Missing title, date or category keeps the news off the site; a bad link or cover only warns.
+    const blocking = [];
+    if (!title) blocking.push('ยังไม่มีหัวข้อข่าว');
+    if (!date) blocking.push(text(r.get('date')) ? 'วันที่ไม่ถูกต้อง' : 'ยังไม่ได้ใส่วันที่');
+    if (!category) blocking.push(text(r.get('category')) ? 'ประเภทไม่ถูกต้อง' : 'ยังไม่ได้เลือกประเภท');
+    result.problems = blocking.slice();
+
+    let link = '';
+    if (!url) result.problems.push('ยังไม่มีลิงก์โพสต์ Facebook (การ์ดข่าวจะไม่มีลิงก์อ่านต่อ)');
+    else if (!FACEBOOK_HOST.test(url)) result.problems.push('ลิงก์ไม่ใช่โพสต์ Facebook (ขึ้นต้นด้วย https://www.facebook.com/) จึงไม่แสดงลิงก์');
+    else link = url;
+    if (link && seen[link]) result.problems.push('ลิงก์โพสต์ซ้ำกับแถว ' + seen[link]);
+    else if (link) seen[link] = r.row;
+
+    let cover = '';
+    const coverCell = text(r.get('cover'));
+    if (coverCell) {
+      const id = driveIds(coverCell)[0];
+      const info = id ? fileInfo(id, fresh) : null;
+      if (!id) result.problems.push(/\/folders\//.test(coverCell) ? 'รูปปกเป็นลิงก์โฟลเดอร์ ต้องใช้ลิงก์ไฟล์รูป' : 'ไม่พบลิงก์รูปปกใน Google Drive');
+      else if (!info.found) result.problems.push('รูปปกเปิดไม่ได้หรือถูกลบ');
+      else if (info.kind !== 'image') result.problems.push('รูปปกต้องเป็นไฟล์รูป (JPG หรือ PNG)');
+      else if (!info.shared) result.problems.push('รูปปกยังไม่ได้แชร์แบบ "ทุกคนที่มีลิงก์"');
+      else cover = id;
+      if (id && !cover) result.problems.push('จะแสดงกรอบสีแทนรูปปก');
+    }
+
+    if (blocking.length === 0) {
+      result.item = {
+        id: alertId([date, title, link]),
+        title: title,
+        date: date,
+        category: category,
+        summary: text(r.get('summary')).slice(0, MAX_SUMMARY),
+        url: link,
+        cover: cover,
+      };
+    }
+    return result;
+  });
+}
+
 // ---------------------------------------------------------------------------
 // Menu actions
 // ---------------------------------------------------------------------------
@@ -287,6 +369,7 @@ function checkSheets() {
   };
   write(DOCS_SHEET, readDocuments(ss, true), () => 'แสดงบนเว็บ');
   write(ALERTS_SHEET, readAlerts(ss), (r) => r.state);
+  write(NEWS_SHEET, readNews(ss, true), () => 'แสดงบนเว็บ');
   CacheService.getScriptCache().remove(FEED_CACHE_KEY);
   // With a non-Thai locale (e.g. United States) 9/12/2569 is read as 12 September: warn first.
   const localeWarning = isThaiLocale(ss) ? '' : 'Sheet ไม่ได้ตั้งภูมิภาคเป็นประเทศไทย วัน/เดือนอาจสลับกัน: ไฟล์ → การตั้งค่า → ภาษาและภูมิภาค → ไทย · ';
@@ -307,7 +390,7 @@ function statusColumn(sheet) {
   return column;
 }
 
-/** Creates the two tabs with headers, checkboxes, date checks and the level list. Safe to run again. */
+/** Creates the three tabs with headers, checkboxes, date checks and the level list. Safe to run again. */
 function setupSheets() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   // Thai locale: dates are typed day/month/year. Bangkok time zone: "today" for start/end dates.
@@ -363,5 +446,27 @@ function setupSheets() {
   alerts.getRange(2, 4, rows, 2).setDataValidation(dateRule);
   alerts.getRange(2, 6, rows).insertCheckboxes();
 
-  ss.toast('สร้างแท็บ "' + DOCS_SHEET + '" และ "' + ALERTS_SHEET + '" เรียบร้อย', 'ตั้งค่าตาราง', 8);
+  const news = make(
+    NEWS_SHEET,
+    [NEWS_COLUMNS.title, NEWS_COLUMNS.date, NEWS_COLUMNS.category, NEWS_COLUMNS.url, NEWS_COLUMNS.summary, NEWS_COLUMNS.cover, NEWS_COLUMNS.hidden, STATUS_HEADER],
+    [360, 120, 130, 300, 320, 260, 70, 320],
+    [
+      'หัวข้อสั้นๆ 1 บรรทัด เช่น กิจกรรมวันเด็ก ประจำปี 2570',
+      'วันที่ของกิจกรรมหรือวันที่โพสต์',
+      'เลือกจากรายการ: กิจกรรม / ประกาศ / รางวัล–ผลงาน',
+      'คัดลอกลิงก์ของโพสต์บนเพจ Facebook โรงเรียน (กด ... ที่โพสต์ → คัดลอกลิงก์)',
+      'ไม่บังคับ 1–2 ประโยค',
+      'ไม่บังคับ: ลิงก์ไฟล์รูปในโฟลเดอร์ "รูปปกข่าว" (ไม่มีรูป = แสดงกรอบสีพร้อมโลโก้)',
+      'ติ๊กเพื่อซ่อนจากเว็บ',
+      'ระบบเขียนให้เมื่อกดเมนู เว็บไซต์โรงเรียน → ตรวจสอบประกาศ',
+    ],
+  );
+  news.getRange(2, 2, rows).setDataValidation(dateRule);
+  news.getRange(2, 3, rows).setDataValidation(
+    SpreadsheetApp.newDataValidation().requireValueInList(Object.keys(NEWS_CATEGORIES), true).setAllowInvalid(false).build(),
+  );
+  news.getRange(2, 5, rows).setWrap(true);
+  news.getRange(2, 7, rows).insertCheckboxes();
+
+  ss.toast('สร้างแท็บ "' + DOCS_SHEET + '", "' + ALERTS_SHEET + '" และ "' + NEWS_SHEET + '" เรียบร้อย', 'ตั้งค่าตาราง', 8);
 }

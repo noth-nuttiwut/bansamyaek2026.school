@@ -3,16 +3,18 @@ import type { StaticImageData } from 'next/image';
 import procurementPlan2570Page1 from '@/public/announcements/procurement-plan-2570-page-1.jpg';
 import procurementPlan2570Page2 from '@/public/announcements/procurement-plan-2570-page-2.jpg';
 import { driveImageUrl } from '@/lib/driveFiles';
+import { isFacebookUrl, NEWS_CATEGORIES, sortNews, type NewsCategory, type NewsItem } from '@/lib/news';
 import { SITE_URL } from '@/lib/siteConfig';
 
 /**
  * School announcements, managed by teachers in a Google Sheet (see docs/guides/announcements-setup.th.md):
  * - documents: official announcements published as PDF files or page images in Google Drive;
- * - alerts: short urgent / informational notices shown as a bar on every page.
+ * - alerts: short urgent / informational notices shown as a bar on every page;
+ * - news: links to the school's Facebook posts, for /news and the homepage (lib/news.ts).
  *
  * The sheet's Apps Script web app (scripts/apps-script/announcements.gs) returns only public fields as
  * JSON. Until that URL is configured, or when it cannot be reached, the site shows FALLBACK_DOCUMENTS
- * (stored in this repository) and no alerts.
+ * (stored in this repository), no alerts and no news.
  */
 
 /**
@@ -63,6 +65,8 @@ export interface SiteAlert {
 export interface AnnouncementFeed {
   documents: Announcement[];
   alerts: SiteAlert[];
+  /** Newest first. */
+  news: NewsItem[];
   /** 'sheet' when the data came from the Apps Script, 'fallback' otherwise. */
   source: 'sheet' | 'fallback';
 }
@@ -168,6 +172,26 @@ function toAlert(value: unknown): SiteAlert | null {
   };
 }
 
+function toNewsItem(value: unknown): NewsItem | null {
+  if (!isRecord(value)) return null;
+  const id = str(value.id, 64);
+  const title = str(value.title, 300);
+  const date = isoDate(value.date);
+  const category = NEWS_CATEGORIES.find((c) => c === value.category) as NewsCategory | undefined;
+  if (!/^[-\w]{4,64}$/.test(id) || !title || !date || !category) return null;
+  const url = str(value.url, 500);
+  const cover = str(value.cover, 100);
+  return {
+    id,
+    title,
+    date,
+    category,
+    summary: str(value.summary, 300),
+    url: isFacebookUrl(url) ? new URL(url).href : undefined,
+    cover: DRIVE_ID.test(cover) ? cover : undefined,
+  };
+}
+
 async function fetchFeed(): Promise<Omit<AnnouncementFeed, 'source'> | null> {
   if (!FEED_URL) return null;
   try {
@@ -180,9 +204,13 @@ async function fetchFeed(): Promise<Omit<AnnouncementFeed, 'source'> | null> {
     const documents = data.documents.map(toAnnouncement).filter((d): d is Announcement => d !== null);
     // Duplicate ids (the same file listed twice) would collide in URLs: keep the first.
     const seen = new Set<string>();
+    const newsIds = new Set<string>();
+    // `news` was added after the first deployment: a feed without it simply has no news yet.
+    const news = Array.isArray(data.news) ? data.news.map(toNewsItem).filter((n): n is NewsItem => n !== null) : [];
     return {
       documents: documents.filter((d) => !seen.has(d.id) && seen.add(d.id)),
       alerts: data.alerts.map(toAlert).filter((a): a is SiteAlert => a !== null),
+      news: news.filter((n) => !newsIds.has(n.id) && newsIds.add(n.id)),
     };
   } catch (error) {
     console.error('Could not fetch announcements:', error);
@@ -195,9 +223,14 @@ const byDateDesc = (a: Announcement, b: Announcement) => (a.date === b.date ? 0 
 
 export const getAnnouncementFeed = cache(async (): Promise<AnnouncementFeed> => {
   const feed = await fetchFeed();
-  if (!feed) return { documents: FALLBACK_DOCUMENTS, alerts: [], source: 'fallback' };
-  return { documents: [...feed.documents].sort(byDateDesc), alerts: feed.alerts, source: 'sheet' };
+  if (!feed) return { documents: FALLBACK_DOCUMENTS, alerts: [], news: [], source: 'fallback' };
+  return { documents: [...feed.documents].sort(byDateDesc), alerts: feed.alerts, news: sortNews(feed.news), source: 'sheet' };
 });
+
+/** School news, newest first (empty until teachers add rows, or if the sheet cannot be reached). */
+export async function getNews(): Promise<NewsItem[]> {
+  return (await getAnnouncementFeed()).news;
+}
 
 export async function getAnnouncements(): Promise<Announcement[]> {
   return (await getAnnouncementFeed()).documents;

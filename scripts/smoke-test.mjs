@@ -101,7 +101,7 @@ for (const [title, locs] of titles) if (locs.length > 1) fail(`duplicate title "
 // 2. Fixed routes in both languages; English pages outside the sitemap must be noindex.
 const departments = ['academic-affairs-administration', 'budget-finance-administration', 'personnel-administration', 'general-administration'];
 const routes = ['/', '/about', '/ita', ...Array.from({ length: 43 }, (_, i) => `/ita/O${i + 1}`), '/gallery', '/staff-gallery', '/staff',
-  ...departments.map((d) => `/staff/${d}`), '/e-learning', '/e-learning/flowchart', '/announcements'];
+  ...departments.map((d) => `/staff/${d}`), '/e-learning', '/e-learning/flowchart', '/announcements', '/news'];
 for (const route of routes) {
   for (const lang of ['th', 'en']) {
     const path = lang === 'th' ? route : route === '/' ? '/en' : `/en${route}`;

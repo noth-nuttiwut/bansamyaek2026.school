@@ -15,7 +15,7 @@ type NavKey = keyof Dictionary['nav'];
 const MENU: { key: NavKey; path: string }[] = [
   { key: 'home', path: '/' },
   { key: 'about', path: '/about' },
-  { key: 'news', path: '/ita/O7' },
+  { key: 'news', path: '/news' },
   { key: 'announcements', path: '/announcements' },
   { key: 'staff', path: '/staff-gallery' },
   { key: 'ita', path: '/ita' },
@@ -36,9 +36,10 @@ export default function Header({ lang, header, nav, common }: HeaderProps) {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const { path: currentPath } = useLocale();
 
-  // "ITA" stays active on item pages except O7, which the menu calls "News".
+  // "ITA" stays active on item pages except O7 (the newsletter), which belongs to "News".
   const isActive = (path: string) => {
     if (path === '/#contact') return false;
+    if (path === '/news') return currentPath === '/news' || currentPath === '/ita/O7';
     if (path === '/ita') return currentPath === '/ita' || (currentPath.startsWith('/ita/') && currentPath !== '/ita/O7');
     if (path === '/' ) return currentPath === '/';
     return currentPath === path || currentPath.startsWith(`${path}/`);
