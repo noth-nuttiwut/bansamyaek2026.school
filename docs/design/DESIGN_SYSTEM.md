@@ -22,19 +22,21 @@ The logo's colors are fully saturated print colors. They are too loud for large 
 
 ### 1.1 Scales
 
+Values of palette B (§7c, 2026-12-14): chroma 0.23 (navy) and 0.25 (pink). The Phase 2 values (chroma 0.20 and 0.21) are kept in `scripts/design-tokens/themes.mjs` as `V1`.
+
 | Step | navy (H 266) | pink (H 345) | gold (H 88) | ink (neutral, H 266) |
 |---|---|---|---|---|
-| 50 | `#f4f7fe` | `#fff3f9` | `#fcf6e9` | `#f6f7fa` |
-| 100 | `#e5edff` | `#ffe4f2` | `#f7ecd3` | `#e9edf6` |
-| 200 | `#c8d9fe` | `#ffc6e5` | `#ecd7a7` | `#d4d9e3` |
-| 300 | `#a0bdff` | `#fc99d2` | `#daba6c` | `#b8bec9` |
-| 400 | `#759bf5` | `#e96ab7` | `#c2981d` | `#999eab` |
-| 500 | `#4d77ea` | `#d0399c` | `#9e7b03` | `#7a808e` |
-| 600 | `#3057d6` | `#b00e81` | `#7f6201` | `#5f6675` |
-| 700 | `#1c3dbb` | `#8d0366` | `#644c01` | `#49505e` |
-| 800 | `#132d94` | `#6e014f` | — | `#373d4b` |
-| 900 | `#0c206d` | `#510139` | — | `#252b38` |
-| 950 | `#061348` | `#350024` | — | `#151a26` |
+| 50 | `#f3f7ff` | `#fef3f9` | `#fcf6e9` | `#f6f7fa` |
+| 100 | `#e5edff` | `#fee4f2` | `#f7ecd3` | `#e9edf6` |
+| 200 | `#c8d9ff` | `#fec6e4` | `#ecd7a7` | `#d4d9e3` |
+| 300 | `#a0bdfe` | `#ff96d3` | `#daba6c` | `#b8bec9` |
+| 400 | `#7199fe` | `#f45bbc` | `#c2981d` | `#999eab` |
+| 500 | `#4573fa` | `#dc0fa1` | `#9e7b03` | `#7a808e` |
+| 600 | `#2851e7` | `#b20281` | `#7f6201` | `#5f6675` |
+| 700 | `#1734cb` | `#8d0166` | `#644c01` | `#49505e` |
+| 800 | `#0f26a1` | `#6f004f` | — | `#373d4b` |
+| 900 | `#081a77` | `#510039` | — | `#252b38` |
+| 950 | `#040f4f` | `#350024` | — | `#151a26` |
 
 Surfaces: `ivory #fbfaf7` (page background, close to the current `#FDFBF7`), `white` (cards).
 
@@ -165,6 +167,17 @@ Exact OKLCH values come from `scripts/design-tokens/build.mjs`, the script that 
 - **Tokens:** pages use semantic utilities (`bg-surface`, `bg-surface-raised`, `text-fg`, `text-fg-muted`, `text-heading`, `text-brand`, `bg-primary text-primary-fg`, `bg-accent text-accent-fg`, `border-border`, …). Their light and dark values live in `app/globals.css` and are generated and contrast-checked by `scripts/design-tokens/themes.mjs` (all 46 text/UI pairs pass AA in both themes).
 - **Rule for new code:** never pair a raw palette color with `text-white` on a semantic background. In dark mode `bg-primary` is light navy, so its text must be `text-primary-fg`. Use `dark:` only for decorative brand-palette details.
 - **Not themed (by design):** embedded Google Forms, Maps, Drive PDF previews and photos keep their own colors. Document previews sit on a white panel in both themes.
+
+## 7c. Palette B: "original pink, brighter" (chosen by the owner 2026-12-14)
+
+The owner felt the pink-primary palette (§7b) looked dull: its dark bands were near-black plum and navy hardly showed. Four options were compared on screenshots of the real site (current, B "original pink, brighter", C logo magenta, D logo magenta with royal-blue bands). The owner chose **B**, with a **navy dark theme** so that both school colours show.
+
+- **Scales:** same hues (pink 345°, navy 266°), higher chroma: pink 0.21 → 0.25, navy 0.20 → 0.23 (`build.mjs`). Pink 500–600 and every navy step are visibly brighter; the darkest pink steps are limited by the sRGB gamut and barely change.
+- **Dark bands one step lighter:** `--band-deep`/`--band-to`/`--surface-inverse` (light) = `pink-900` (was 950), `--band-from` = `pink-800`, `--band-mid` = `pink-600`; the hero photo overlay (`--rgb-overlay`) follows `--band-deep`.
+- **Highlighted motto words:** `--band-highlight` = `pink-300` (7.5:1 on the band). `pink-400` reaches only 3.95:1 on the lighter `pink-800` band.
+- **Dark theme tinted navy** (hue 266) instead of plum: page, cards, borders, top bar, footer and video band are dark navy; `--on-inverse*` are `navy-100/200`. Pink stays for buttons, links, headings' brand tints (`--brand-soft` keeps the pink hue) and the dark bands, which are the same in both themes. Mobile browser bar colour (`themeColor`, `views/site-shell.tsx`) is the new dark surface `#101727`.
+- **Unchanged:** layout, components, content, fonts, ITA section accents, site-plan colours (its pins follow the new `pink-600`).
+- **Source:** `node scripts/design-tokens/themes.mjs b` (default). The script checks all three palettes (25 pairs per theme plus 14 band pairs); all pass. `themes.mjs pink` and `themes.mjs navy` still print the earlier values exactly.
 
 ## 7b. Pink-primary palette (chosen by the owner 2026-12-12)
 

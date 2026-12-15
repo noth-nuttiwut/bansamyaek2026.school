@@ -1,5 +1,13 @@
 # Changelog
 
+## Palette B: brighter pink, navy dark theme (branch `design/palette-b`, 2026-12-14, chosen by the owner)
+
+- The owner compared four colour options on screenshots of the real site and chose B: the same pink and navy hues, brighter, with dark bands one step lighter (plum `#350024` → `#510039`). Details in `docs/design/DESIGN_SYSTEM.md` §7c.
+- Dark theme is now tinted navy instead of plum, at the owner's request, so the site shows both school colours; pink stays for buttons, links and the photo bands.
+- Highlighted motto words: `pink-300` (pink-400 would fail contrast on the lighter band).
+- Only colour values changed: `app/globals.css`, `scripts/design-tokens/{build,themes}.mjs`, dark `themeColor` in `views/site-shell.tsx`.
+- Checks: contrast script passes for all palettes; build, tsc, lint clean; smoke test 0 failures (81 pages, 212 requests); screenshots of /, /about at 1440 and 390 px, light and dark, reviewed.
+
 ## Homepage hero: school building photo (branch `feat/hero-building`, 2026-12-13, chosen by the owner)
 
 - Hero photo is now "อาคารเรียน 5" from the school's Drive folder (`public/hero/building.jpg`, 1479×1109, EXIF stripped, no people in frame). It replaces the classroom photo (`public/hero/classroom.jpg`, removed); the owner compared six building photos and a slideshow, and chose one fixed photo.
