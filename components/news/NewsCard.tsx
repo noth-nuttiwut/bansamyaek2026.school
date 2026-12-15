@@ -97,7 +97,8 @@ export default function NewsCard({
     >
       <div className={`relative overflow-hidden bg-surface-sunken ${v.cover}`}>
         {item.coverSrc ? (
-          <Image src={item.coverSrc} alt="" fill sizes={v.sizes} priority={priority} className="object-cover" />
+          // Anchored to the top: portrait posters keep their heading instead of showing only the middle.
+          <Image src={item.coverSrc} alt="" fill sizes={v.sizes} priority={priority} className="object-cover object-top" />
         ) : (
           <div aria-hidden="true" className={`absolute inset-0 flex flex-col items-center justify-center gap-2 bg-linear-to-br ${style.panel}`}>
             <Image src={Logo} alt="" className={`opacity-90 ${v.logo}`} sizes="96px" />
