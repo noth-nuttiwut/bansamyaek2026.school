@@ -413,12 +413,14 @@ function saveFacebookCovers(ss) {
         result.saved++;
       } catch (e) {
         const message = String((e && e.message) || e);
-        // Our own messages are already in Thai; anything else (network, Drive, permission) is shown
-        // as Google wrote it, so the cause can be found from the status column.
+        // Our own messages are already in Thai; anything else (network, Drive) is shown as Google
+        // wrote it, so the cause can be found from the status column.
         if (message.indexOf('บันทึกรูป') !== 0) console.error('Cover row ' + r.row + ': ' + message);
         result.errors[r.row] = message.indexOf('บันทึกรูป') === 0
           ? message
-          : 'บันทึกรูปจาก Facebook ไม่สำเร็จ (' + message.replace(/\s+/g, ' ').slice(0, 160) + ')';
+          : /permission/i.test(message)
+            ? 'บันทึกรูปไม่ได้: ยังไม่ได้อนุญาตสิทธิ์ครบ กดเมนู เว็บไซต์โรงเรียน → เปิดการเก็บรูปปกจาก Facebook อัตโนมัติ แล้วติ๊ก "เลือกทั้งหมด" ในหน้าขออนุญาต'
+            : 'บันทึกรูปจาก Facebook ไม่สำเร็จ (' + message.replace(/\s+/g, ' ').slice(0, 160) + ')';
       }
     });
   } finally {
@@ -464,8 +466,20 @@ function saveCoversOnEdit(e) {
   saveFacebookCovers(e.source || SpreadsheetApp.getActiveSpreadsheet());
 }
 
+/**
+ * Google's consent screen lets people untick single permissions (e.g. "connect to an external
+ * service"). From a menu, this shows the consent screen again for any permission still missing and
+ * stops; the person then runs the menu item again.
+ */
+function requireAllPermissions() {
+  if (typeof ScriptApp !== 'undefined' && typeof ScriptApp.requireAllScopes === 'function') {
+    ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);
+  }
+}
+
 /** Menu: turns on saving covers right after each edit. Safe to run again. */
 function installCoverTrigger() {
+  requireAllPermissions();
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const exists = ScriptApp.getProjectTriggers().some((t) => t.getHandlerFunction() === COVER_TRIGGER);
   if (!exists) ScriptApp.newTrigger(COVER_TRIGGER).forSpreadsheet(ss).onEdit().create();
@@ -484,6 +498,7 @@ function installCoverTrigger() {
 
 /** Writes a status for every row, re-reading file sharing, and clears the cached feed. */
 function checkSheets() {
+  requireAllPermissions();
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let problems = 0;
   const write = (sheetName, results, okText) => {
