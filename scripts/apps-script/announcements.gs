@@ -10,13 +10,17 @@
  *               optional category, pin to homepage, hide.
  *   ประกาศด่วน  short notices shown as a bar on every page: text, level, optional link, start/end date, hide.
  *   ข่าว        school news for /news and the homepage: title, date, category, Facebook post link,
- *               optional summary and cover photo (Drive image), hide.
+ *               optional summary and cover photo (Drive image, or a Facebook image address that the
+ *               script saves to Drive), hide.
  *
  * Only public fields are returned. Files must be shared "anyone with the link"; other files are left out.
  * Menu "เว็บไซต์โรงเรียน" → "ตรวจสอบประกาศ" writes a status for every row.
  * After changing this code, publish it with Deploy → Manage deployments → Edit → Version: New version
  * (the web app URL stays the same); the menu functions use the saved code straight away.
- * Drive is only read (file type, name, sharing); nothing is changed in Drive.
+ * Drive is read (file type, name, sharing). The only Drive change: a Facebook image address pasted as a
+ * news cover is downloaded once into the "รูปปกข่าว" folder (Facebook image links expire), shared
+ * "anyone with the link", and the cell is replaced by the Drive link. This runs from the menu check and,
+ * once the owner turns it on in the menu, right after each edit (installable trigger, runs as the owner).
  *
  * @OnlyCurrentDoc
  */
@@ -55,6 +59,11 @@ const NEWS_COLUMNS = {
 const NEWS_CATEGORIES = { 'กิจกรรม': 'activity', 'ประกาศ': 'notice', 'รางวัล–ผลงาน': 'award' };
 const FACEBOOK_HOST = /^https:\/\/((www|m|web|business)\.)?(facebook\.com|fb\.watch|fb\.me)\/\S+$/i;
 const MAX_SUMMARY = 300;
+// "Copy image address" on a Facebook photo gives a signed CDN link that stops working after some weeks.
+const FACEBOOK_IMAGE = /^https:\/\/[-\w.]+\.(fbcdn\.net|fbsbx\.com)\/\S+$/i;
+const COVER_FOLDER_NAME = 'รูปปกข่าว';
+const MAX_COVER_BYTES = 15 * 1024 * 1024;
+const COVER_TRIGGER = 'saveCoversOnEdit';
 const FEED_CACHE_KEY = 'feed';
 const FEED_CACHE_SECONDS = 120;
 const FILE_CACHE_SECONDS = 600;
@@ -89,6 +98,7 @@ function onOpen() {
     .addItem('ตรวจสอบประกาศ', 'checkSheets')
     .addSeparator()
     .addItem('ตั้งค่าตาราง (ทำครั้งแรกครั้งเดียว)', 'setupSheets')
+    .addItem('เปิดการเก็บรูปปกจาก Facebook อัตโนมัติ (ทำครั้งเดียว)', 'installCoverTrigger')
     .addToUi();
 }
 
@@ -116,7 +126,12 @@ function readTable(sheet, columns) {
     row: i + 2,
     get: (key) => (index[key] >= 0 ? cells[index[key]] : ''),
   }));
-  return { rows, statusColumn: header.indexOf(STATUS_HEADER) + 1, missing: Object.keys(columns).filter((k) => index[k] < 0) };
+  return {
+    rows,
+    index,
+    statusColumn: header.indexOf(STATUS_HEADER) + 1,
+    missing: Object.keys(columns).filter((k) => index[k] < 0),
+  };
 }
 
 const text = (value) => (value === null || value === undefined ? '' : String(value).trim());
@@ -287,8 +302,11 @@ function newsCategory(value) {
   return NEWS_CATEGORIES[text(value).replace(/\s*[-–—]\s*/g, '–')] || '';
 }
 
-/** News rows: { row, item or null, problems [], blank }. */
-function readNews(ss, fresh) {
+/**
+ * News rows: { row, item or null, problems [], blank }. coverErrors: row → why saving its Facebook
+ * image failed (from saveFacebookCovers), for the status column.
+ */
+function readNews(ss, fresh, coverErrors) {
   const table = readTable(ss.getSheetByName(NEWS_SHEET), NEWS_COLUMNS);
   const timeZone = ss.getSpreadsheetTimeZone();
   const seen = {};
@@ -320,7 +338,14 @@ function readNews(ss, fresh) {
 
     let cover = '';
     const coverCell = text(r.get('cover'));
-    if (coverCell) {
+    if (FACEBOOK_IMAGE.test(coverCell)) {
+      result.problems.push(
+        (coverErrors && coverErrors[r.row]) || 'รูปปกจาก Facebook ยังไม่ได้บันทึกลง Drive (กดเมนู ตรวจสอบประกาศ)',
+        'จะแสดงกรอบสีแทนรูปปก',
+      );
+    } else if (FACEBOOK_HOST.test(coverCell)) {
+      result.problems.push('รูปปกเป็นลิงก์โพสต์ ไม่ใช่ลิงก์รูป: คลิกขวาที่รูปใน Facebook → คัดลอกที่อยู่รูปภาพ', 'จะแสดงกรอบสีแทนรูปปก');
+    } else if (coverCell) {
       const id = driveIds(coverCell)[0];
       const info = id ? fileInfo(id, fresh) : null;
       if (!id) result.problems.push(/\/folders\//.test(coverCell) ? 'รูปปกเป็นลิงก์โฟลเดอร์ ต้องใช้ลิงก์ไฟล์รูป' : 'ไม่พบลิงก์รูปปกใน Google Drive');
@@ -347,6 +372,107 @@ function readNews(ss, fresh) {
 }
 
 // ---------------------------------------------------------------------------
+// News covers from Facebook
+// ---------------------------------------------------------------------------
+
+/**
+ * Saves every Facebook image address in the news cover column to the cover folder and replaces the
+ * cell with the Drive link. Returns { saved, errors: row → message }.
+ */
+function saveFacebookCovers(ss) {
+  const result = { saved: 0, errors: {} };
+  const sheet = ss.getSheetByName(NEWS_SHEET);
+  const table = readTable(sheet, NEWS_COLUMNS);
+  if (!sheet || table.index.cover < 0) return result;
+  const pending = table.rows.filter((r) => FACEBOOK_IMAGE.test(text(r.get('cover'))));
+  if (pending.length === 0) return result;
+
+  // An edit and the menu check can run together: one saves, the other finds nothing left to do.
+  const lock = LockService.getDocumentLock();
+  if (!lock.tryLock(30000)) return result;
+  try {
+    const timeZone = ss.getSpreadsheetTimeZone();
+    let folder = null;
+    pending.forEach((r) => {
+      const cell = sheet.getRange(r.row, table.index.cover + 1);
+      const url = text(cell.getValue());
+      if (!FACEBOOK_IMAGE.test(url)) return; // already saved by the other run
+      try {
+        const blob = downloadImage(url);
+        const date = toIsoDate(r.get('date'), timeZone) || Utilities.formatDate(new Date(), TZ_SITE, 'yyyy-MM-dd');
+        const title = text(r.get('title')).replace(/[\\/:*?"<>|\s]+/g, ' ').trim().slice(0, 60);
+        blob.setName('ปกข่าว ' + date + (title ? ' ' + title : '') + imageExtension(blob.getContentType()));
+        folder = folder || coverFolder();
+        const file = folder.createFile(blob);
+        try {
+          file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+        } catch (e) {
+          // The folder is already shared "anyone with the link"; the check reports a file that is not.
+        }
+        cell.setValue(file.getUrl());
+        result.saved++;
+      } catch (e) {
+        result.errors[r.row] = e.message && e.message.indexOf('บันทึกรูป') === 0 ? e.message : 'บันทึกรูปจาก Facebook ไม่สำเร็จ ลองอีกครั้งภายหลัง';
+      }
+    });
+  } finally {
+    lock.releaseLock();
+  }
+  if (result.saved) CacheService.getScriptCache().remove(FEED_CACHE_KEY);
+  return result;
+}
+
+/** The image at a Facebook CDN address; throws a Thai message for the status column. */
+function downloadImage(url) {
+  const response = UrlFetchApp.fetch(url, { muteHttpExceptions: true, followRedirects: true });
+  const code = response.getResponseCode();
+  if (code !== 200) {
+    throw new Error('บันทึกรูปจาก Facebook ไม่ได้ (ลิงก์รูปอาจหมดอายุ): คัดลอกที่อยู่รูปภาพใหม่อีกครั้ง');
+  }
+  const blob = response.getBlob();
+  const type = String(blob.getContentType() || '').toLowerCase();
+  if (!/^image\/(jpeg|png|webp|gif)$/.test(type)) {
+    throw new Error('บันทึกรูปไม่ได้: ลิงก์นี้ไม่ใช่ไฟล์รูป (คลิกขวาที่รูป → คัดลอกที่อยู่รูปภาพ)');
+  }
+  if (blob.getBytes().length > MAX_COVER_BYTES) throw new Error('บันทึกรูปไม่ได้: ไฟล์รูปใหญ่เกิน 15 MB');
+  return blob;
+}
+
+function imageExtension(type) {
+  return { 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif' }[String(type).toLowerCase()] || '.jpg';
+}
+
+/** The "รูปปกข่าว" folder (created in My Drive if it is missing). */
+function coverFolder() {
+  const folders = DriveApp.getFoldersByName(COVER_FOLDER_NAME);
+  while (folders.hasNext()) {
+    const folder = folders.next();
+    if (!folder.isTrashed()) return folder;
+  }
+  return DriveApp.createFolder(COVER_FOLDER_NAME);
+}
+
+/** Installable on-edit trigger (runs as the owner who turned it on): saves a pasted image right away. */
+function saveCoversOnEdit(e) {
+  if (!e || !e.range || e.range.getSheet().getName() !== NEWS_SHEET) return;
+  saveFacebookCovers(e.source || SpreadsheetApp.getActiveSpreadsheet());
+}
+
+/** Menu: turns on saving covers right after each edit. Safe to run again. */
+function installCoverTrigger() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const exists = ScriptApp.getProjectTriggers().some((t) => t.getHandlerFunction() === COVER_TRIGGER);
+  if (!exists) ScriptApp.newTrigger(COVER_TRIGGER).forSpreadsheet(ss).onEdit().create();
+  const saved = saveFacebookCovers(ss).saved;
+  ss.toast(
+    (exists ? 'เปิดไว้แล้ว' : 'เปิดแล้ว') + ': วางลิงก์รูปจาก Facebook ในช่อง "' + NEWS_COLUMNS.cover + '" ระบบจะบันทึกรูปลงโฟลเดอร์ "' +
+      COVER_FOLDER_NAME + '" ให้เอง' + (saved ? ' (บันทึกรูปที่ค้างอยู่ ' + saved + ' รูป)' : ''),
+    'รูปปกข่าว',
+    10,
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Menu actions
 // ---------------------------------------------------------------------------
 
@@ -369,7 +495,8 @@ function checkSheets() {
   };
   write(DOCS_SHEET, readDocuments(ss, true), () => 'แสดงบนเว็บ');
   write(ALERTS_SHEET, readAlerts(ss), (r) => r.state);
-  write(NEWS_SHEET, readNews(ss, true), () => 'แสดงบนเว็บ');
+  const covers = saveFacebookCovers(ss);
+  write(NEWS_SHEET, readNews(ss, true, covers.errors), () => 'แสดงบนเว็บ');
   CacheService.getScriptCache().remove(FEED_CACHE_KEY);
   // With a non-Thai locale (e.g. United States) 9/12/2569 is read as 12 September: warn first.
   const localeWarning = isThaiLocale(ss) ? '' : 'Sheet ไม่ได้ตั้งภูมิภาคเป็นประเทศไทย วัน/เดือนอาจสลับกัน: ไฟล์ → การตั้งค่า → ภาษาและภูมิภาค → ไทย · ';
@@ -456,7 +583,7 @@ function setupSheets() {
       'เลือกจากรายการ: กิจกรรม / ประกาศ / รางวัล–ผลงาน',
       'คัดลอกลิงก์ของโพสต์บนเพจ Facebook โรงเรียน (กด ... ที่โพสต์ → คัดลอกลิงก์)',
       'ไม่บังคับ 1–2 ประโยค',
-      'ไม่บังคับ: ลิงก์ไฟล์รูปในโฟลเดอร์ "รูปปกข่าว" (ไม่มีรูป = แสดงกรอบสีพร้อมโลโก้)',
+      'ไม่บังคับ: คลิกขวาที่รูปในโพสต์ Facebook → คัดลอกที่อยู่รูปภาพ แล้ววางที่นี่ (ระบบบันทึกรูปลงโฟลเดอร์ "รูปปกข่าว" ให้) หรือวางลิงก์ไฟล์รูปใน Drive · ไม่มีรูป = แสดงกรอบสีพร้อมโลโก้',
       'ติ๊กเพื่อซ่อนจากเว็บ',
       'ระบบเขียนให้เมื่อกดเมนู เว็บไซต์โรงเรียน → ตรวจสอบประกาศ',
     ],
