@@ -1,5 +1,17 @@
 # Changelog
 
+## News page `/news` from the announcements sheet (branch `feat/news`, 2026-12-15, approved by the owner)
+
+Teachers add school news (already posted on the school's Facebook page) as rows in a new "ข่าว" tab of the same sheet as announcements; guide section ก5 (one-time update) and ข3 in `docs/guides/announcements-setup.th.md`. Layout as in the mockups approved on 2026-12-15.
+
+- `/news` (and `/en/news`, Thai content, noindex): category filter (กิจกรรม / ประกาศ / รางวัล–ผลงาน, with counts), the newest item as a large card, a 3-column grid, "ดูข่าวเพิ่มเติม" (10 items, then 9 more; focus moves to the first new card), the 6 latest "สารบ้านสามแยก" issues and a link to the Facebook page.
+- Each card links to its Facebook post (new tab); the title is the only link and its area covers the card. No cover photo: a category-coloured panel with the school logo.
+- Homepage: the 3 latest news cards replace the click-to-load Facebook box, newsletters move below them, announcements stay on the right; phones show compact rows. Until the sheet has news, the homepage looks as before (newsletters and Facebook box). Section title "ข่าวและกิจกรรมล่าสุด".
+- Menu and footer "ข่าวสาร" now open `/news` (still highlighted on `/ita/O7`, the newsletter page). `/news` added to the sitemap and smoke test.
+- Data: `lib/news.ts` (types, Facebook-host check, sorting), parsing in `lib/announcements.ts`: only https Facebook links and Drive file ids are kept; rows without a valid title, date or category are dropped. A feed without `news` (the deployed script until it is updated) means no news, not an error. Newsletter helper moved to `lib/newsletters.ts`.
+- Apps Script: new tab "ข่าว" (category list, date check, hide checkbox) and status messages; it needs a new deployment version to serve `news`.
+- Checks: tsc, lint, build clean; Apps Script tested with stubbed Google services (with and without the tab); with a mock feed of 15 sample rows: smoke test 0 failures (85 pages, 222 requests), axe 0 violations on 30 runs (/news, /, /ita/O7, Thai/English, light/dark, desktop/phone), no overflow at 360–1440 px, filter and "more" tested in Chrome without console errors; empty-sheet state checked.
+
 ## Palette B: brighter pink, navy dark theme (branch `design/palette-b`, 2026-12-14, chosen by the owner)
 
 - The owner compared four colour options on screenshots of the real site and chose B: the same pink and navy hues, brighter, with dark bands one step lighter (plum `#350024` → `#510039`). Details in `docs/design/DESIGN_SYSTEM.md` §7c.
