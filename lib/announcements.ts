@@ -3,6 +3,7 @@ import type { StaticImageData } from 'next/image';
 import procurementPlan2570Page1 from '@/public/announcements/procurement-plan-2570-page-1.jpg';
 import procurementPlan2570Page2 from '@/public/announcements/procurement-plan-2570-page-2.jpg';
 import { driveImageUrl } from '@/lib/driveFiles';
+import { SITE_URL } from '@/lib/siteConfig';
 
 /**
  * School announcements, managed by teachers in a Google Sheet (see docs/guides/announcements-setup.th.md):
@@ -134,10 +135,20 @@ function toAnnouncement(value: unknown): Announcement | null {
   };
 }
 
+/** Hosts of this website: a link to one of them is shown as a site path (same tab, current language). */
+const SITE_HOSTS = new Set([new URL(SITE_URL).host, 'bansamyaek-school.vercel.app']);
+
 /** Links shown on the site: https URLs or site paths only (no javascript:, data:, etc.). */
 function safeUrl(value: unknown): string | undefined {
   const url = str(value, 500);
-  if (/^https:\/\/[^\s]+$/i.test(url)) return url;
+  if (/^https:\/\/[^\s]+$/i.test(url)) {
+    try {
+      const parsed = new URL(url);
+      return SITE_HOSTS.has(parsed.host) ? parsed.pathname + parsed.search + parsed.hash : parsed.href;
+    } catch {
+      return undefined;
+    }
+  }
   if (/^\/(?!\/)[^\s]*$/.test(url)) return url;
   return undefined;
 }
