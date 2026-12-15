@@ -412,7 +412,13 @@ function saveFacebookCovers(ss) {
         cell.setValue(file.getUrl());
         result.saved++;
       } catch (e) {
-        result.errors[r.row] = e.message && e.message.indexOf('บันทึกรูป') === 0 ? e.message : 'บันทึกรูปจาก Facebook ไม่สำเร็จ ลองอีกครั้งภายหลัง';
+        const message = String((e && e.message) || e);
+        // Our own messages are already in Thai; anything else (network, Drive, permission) is shown
+        // as Google wrote it, so the cause can be found from the status column.
+        if (message.indexOf('บันทึกรูป') !== 0) console.error('Cover row ' + r.row + ': ' + message);
+        result.errors[r.row] = message.indexOf('บันทึกรูป') === 0
+          ? message
+          : 'บันทึกรูปจาก Facebook ไม่สำเร็จ (' + message.replace(/\s+/g, ' ').slice(0, 160) + ')';
       }
     });
   } finally {
