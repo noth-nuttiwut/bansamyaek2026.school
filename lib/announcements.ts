@@ -14,8 +14,12 @@ import { driveImageUrl } from '@/lib/driveFiles';
  * (stored in this repository) and no alerts.
  */
 
-/** Web app URL of the announcements Apps Script (public endpoint, no secrets). Empty until set up. */
-const ANNOUNCEMENTS_SCRIPT_URL = '';
+/**
+ * Web app URL of the announcements Apps Script (public read-only endpoint, no secrets). Deployed
+ * 2026-12-15 from the sheet "ประกาศเว็บไซต์โรงเรียน" in the school's Drive.
+ */
+const ANNOUNCEMENTS_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbyJUHUeGiULgxzS_PDzTVO06M-UQCV9rFpMig8Pla7kdgpPItwyO-HfIgwC6_Jbtixy/exec';
 /** Optional override, e.g. a local mock feed for testing. */
 const FEED_URL = process.env.ANNOUNCEMENTS_FEED_URL || ANNOUNCEMENTS_SCRIPT_URL;
 
