@@ -288,7 +288,13 @@ function checkSheets() {
   write(DOCS_SHEET, readDocuments(ss, true), () => 'แสดงบนเว็บ');
   write(ALERTS_SHEET, readAlerts(ss), (r) => r.state);
   CacheService.getScriptCache().remove(FEED_CACHE_KEY);
-  ss.toast(problems ? 'พบ ' + problems + ' แถวที่ต้องแก้ ดูคอลัมน์ "' + STATUS_HEADER + '"' : 'ทุกแถวเรียบร้อย', 'ตรวจสอบประกาศ', 8);
+  // With a non-Thai locale (e.g. United States) 9/12/2569 is read as 12 September: warn first.
+  const localeWarning = isThaiLocale(ss) ? '' : 'Sheet ไม่ได้ตั้งภูมิภาคเป็นประเทศไทย วัน/เดือนอาจสลับกัน: ไฟล์ → การตั้งค่า → ภาษาและภูมิภาค → ไทย · ';
+  ss.toast(localeWarning + (problems ? 'พบ ' + problems + ' แถวที่ต้องแก้ ดูคอลัมน์ "' + STATUS_HEADER + '"' : 'ทุกแถวเรียบร้อย'), 'ตรวจสอบประกาศ', 12);
+}
+
+function isThaiLocale(ss) {
+  return /^th/.test(ss.getSpreadsheetLocale());
 }
 
 function statusColumn(sheet) {
@@ -304,6 +310,9 @@ function statusColumn(sheet) {
 /** Creates the two tabs with headers, checkboxes, date checks and the level list. Safe to run again. */
 function setupSheets() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+  // Thai locale: dates are typed day/month/year. Bangkok time zone: "today" for start/end dates.
+  if (!isThaiLocale(ss)) ss.setSpreadsheetLocale('th_TH');
+  ss.setSpreadsheetTimeZone(TZ_SITE);
   const rows = 500;
   const make = (name, headers, widths, notes) => {
     const sheet = ss.getSheetByName(name) || ss.insertSheet(name);
