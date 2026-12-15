@@ -175,7 +175,9 @@ function toAlert(value: unknown): SiteAlert | null {
 function toNewsItem(value: unknown): NewsItem | null {
   if (!isRecord(value)) return null;
   const id = str(value.id, 64);
-  const title = str(value.title, 300);
+  // Text pasted from a Facebook post often has line breaks: cards show it as one paragraph.
+  const oneLine = (text: string) => text.replace(/\s+/g, ' ').trim();
+  const title = oneLine(str(value.title, 300));
   const date = isoDate(value.date);
   const category = NEWS_CATEGORIES.find((c) => c === value.category) as NewsCategory | undefined;
   if (!/^[-\w]{4,64}$/.test(id) || !title || !date || !category) return null;
@@ -186,7 +188,7 @@ function toNewsItem(value: unknown): NewsItem | null {
     title,
     date,
     category,
-    summary: str(value.summary, 300),
+    summary: oneLine(str(value.summary, 300)),
     url: isFacebookUrl(url) ? new URL(url).href : undefined,
     cover: DRIVE_ID.test(cover) ? cover : undefined,
   };
