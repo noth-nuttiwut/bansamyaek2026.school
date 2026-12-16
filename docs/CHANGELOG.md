@@ -1,5 +1,10 @@
 # Changelog
 
+## Splash text and poster dates (2026-12-16, owner request)
+
+- Default splash: the line under the school name now shows the education service area office instead of the district (owner edit), taken from the footer's existing Thai and English text so /en shows it in English.
+- The built-in royal cremation poster now ends on 20 Dec 2026 instead of 21 Dec, matching the owner's row in the "หน้าต้อนรับ" tab. With the same image and dates, the sheet's row replaces the built-in one once it is valid; the built-in one stays as the fallback if the sheet cannot be reached.
+
 ## Splash images managed from the announcements sheet (branch `feat/splash-sheet`, 2026-12-16, approved by the owner)
 
 - New tab "หน้าต้อนรับ" (guide ก7 and ข4): name, image (Drive link, or a Facebook image address saved to Drive as for news covers), start and end date, image description (required), hide. Every field is required; rows longer than 31 days and overlapping rows get a warning (on overlapping days the lower row wins). The feed's new `splash` key lists current and upcoming rows only.

@@ -13,7 +13,6 @@ export const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
 export const SITE_CONFIG = {
   schoolName: "โรงเรียนบ้านสามแยก",
   schoolNameEng: "Bansamyaek School",
-  deputy: "สำนักงานเขตพื้นที่การศึกษาประถมศึกษาชลบุรีเขต 2",
   contact: {
     address: "เลขที่ 40 หมู่ 5 ตำบลท่าบุญมี อำเภอเกาะจันทร์ จังหวัดชลบุรี 20240",
     phone: "+66 (038) 209 086",

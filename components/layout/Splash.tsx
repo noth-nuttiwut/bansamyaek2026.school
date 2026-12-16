@@ -11,7 +11,7 @@ import { splashToday, type SplashEvent } from '@/lib/splash';
 export default function Splash({ dict, events }: { dict: Dictionary; events: SplashEvent[] }) {
   // `events` excludes past ones (lib/splash.ts getSplashEvents); the script also checks the dates.
   const today = splashToday();
-  const { splash, common } = dict;
+  const { splash, common, footer } = dict;
 
   return (
     <div className="splash" data-nosnippet>
@@ -46,7 +46,7 @@ export default function Splash({ dict, events }: { dict: Dictionary; events: Spl
             {SITE_CONFIG.schoolNameEng}
           </p>
           <span aria-hidden="true" className="splash-rise splash-delay-2 mt-6 h-px w-24 bg-linear-to-r from-transparent via-gold-300 to-transparent" />
-          <p className="splash-rise splash-delay-2 mt-4 text-sm text-white/70 sm:text-base">{SITE_CONFIG.deputy}</p>
+          <p className="splash-rise splash-delay-2 mt-4 text-sm text-white/70 sm:text-base">{footer.chon2}</p>
 
           <SplashActions label={splash.enter} progressClass="bg-gold-200" />
         </div>

@@ -34,7 +34,7 @@ export const SPLASH_EVENTS: SplashEvent[] = [
     // Royal cremation ceremony; poster from the school's Facebook post (owner request, 2026-12-16).
     id: 'royal-cremation-2569',
     start: '2026-12-16',
-    end: '2026-12-21',
+    end: '2026-12-20',
     driveId: '1mOW3alpSDgOYVmJRCzS0joGq1GZPLgmC',
     width: 1055,
     height: 1491,
