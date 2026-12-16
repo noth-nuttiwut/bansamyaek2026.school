@@ -60,6 +60,9 @@ const en: Dictionary = {
     facebook: 'Bansamyaek School on Facebook',
     youtube: 'Bansamyaek School on YouTube',
   },
+  splash: {
+    enter: 'Enter website',
+  },
   alerts: {
     region: 'School notices',
     urgent: 'Urgent',

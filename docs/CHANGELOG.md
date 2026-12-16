@@ -1,5 +1,12 @@
 # Changelog
 
+## Splash screen before the site (branch `feat/splash`, 2026-12-16, owner request)
+
+- Shown once per browser session, on whichever page the visitor opens first; it closes by itself (4.5 s default, 5 s during an event) with a fade and blur, or at once with "เข้าสู่เว็บไซต์" / Escape. Focus stays on the button while it is open; with reduced motion it closes without animation; without JavaScript it is never shown.
+- Default: school logo, Thai and English name and location on a navy background with soft pink light (names and location from the existing site text).
+- Events in `lib/splash.ts` (dates inclusive, Thailand time): 16–21 Dec 2026 shows the school's royal cremation ceremony poster (Drive file from the news cover). The date is checked in the browser by an inline script before the first paint, so static and cached pages switch on the right day; no client bundle is added.
+- Checks: tsc, lint, build clean; Chrome: both variants at 390 and 1440 px, Thai and English, auto close, Escape, Tab kept on the button, no repeat after reload in the same session, the default before the event (10 Dec simulated) and after it (25 Dec simulated), poster not downloaded while the default is shown before the event; axe 0 violations on the visible splash (4 runs) and on /, /news (12 runs); smoke test 0 failures (85 pages). Lighthouse mobile, home, local, median of 3: main 94 / LCP 2.4 s / TBT 210 ms, this branch 94 / LCP 2.4 s / TBT 220 ms (a first version with blurred entrances scored 82 / 3.7 s / 580 ms, so entrances animate opacity and position only).
+
 ## News page `/news` from the announcements sheet (branch `feat/news`, 2026-12-15, approved by the owner)
 
 Teachers add school news (already posted on the school's Facebook page) as rows in a new "ข่าว" tab of the same sheet as announcements; guide section ก5 (one-time update) and ข3 in `docs/guides/announcements-setup.th.md`. Layout as in the mockups approved on 2026-12-15.

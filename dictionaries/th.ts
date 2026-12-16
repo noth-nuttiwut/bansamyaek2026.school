@@ -58,6 +58,10 @@ const th = {
     youtube: 'YouTube โรงเรียนบ้านสามแยก',
   },
   /** Bar of urgent / informational notices under the header (teachers edit them in a Google Sheet). */
+  /** Splash screen before the site (components/layout/Splash.tsx). */
+  splash: {
+    enter: 'เข้าสู่เว็บไซต์',
+  },
   alerts: {
     region: 'ประกาศด่วนของโรงเรียน',
     urgent: 'ประกาศด่วน',

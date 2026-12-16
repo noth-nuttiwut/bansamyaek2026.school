@@ -7,9 +7,11 @@ import TopBar from '@/components/layout/TopBar'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import SiteAlerts from '@/components/announcements/SiteAlerts'
+import Splash from '@/components/layout/Splash'
 import { getDictionary } from '@/dictionaries'
 import { OG_LOCALE, localizePath, type Locale } from '@/lib/i18n'
 import { SITE_CONFIG, SITE_URL } from '@/lib/siteConfig'
+import { splashScript } from '@/lib/splash'
 
 // Body text. Latin subset included so English text does not fall back to a system font.
 const sarabun = Sarabun({
@@ -97,6 +99,8 @@ export default function SiteShell({ lang, children }: { lang: Locale; children: 
       {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Picks and shows the splash screen before the first paint (lib/splash.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: splashScript() }} />
       </head>
       <body className="bg-surface text-fg font-sans antialiased">
         <script
@@ -117,6 +121,7 @@ export default function SiteShell({ lang, children }: { lang: Locale; children: 
           {children}
         </main>
         <Footer lang={lang} dict={dict} />
+        <Splash dict={dict} />
       </body>
     </html>
   )
