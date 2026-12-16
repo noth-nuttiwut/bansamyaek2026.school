@@ -28,19 +28,11 @@ export interface SplashEvent {
   alt: string;
 }
 
-/** Built-in events, kept in code. Teachers add theirs in the sheet; on a shared day the sheet's wins. */
-export const SPLASH_EVENTS: SplashEvent[] = [
-  {
-    // Royal cremation ceremony; poster from the school's Facebook post (owner request, 2026-12-16).
-    id: 'royal-cremation-2569',
-    start: '2026-12-16',
-    end: '2026-12-20',
-    driveId: '1mOW3alpSDgOYVmJRCzS0joGq1GZPLgmC',
-    width: 1055,
-    height: 1491,
-    alt: 'โปสเตอร์โรงเรียนบ้านสามแยก น้อมถวายความอาลัย พระราชพิธีถวายพระเพลิงพระบรมศพ สมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง วันพุธที่ 16 ธันวาคม พุทธศักราช 2569 ณ พระเมรุมาศ ท้องสนามหลวง',
-  },
-];
+/**
+ * Built-in events, kept in code; on a shared day the sheet's row wins. Empty by owner decision
+ * (2026-12-16): the sheet is the only place to set event splashes.
+ */
+export const SPLASH_EVENTS: SplashEvent[] = [];
 
 /**
  * Events not yet over (Thailand time), whose splash is put in the page HTML: built-in first, then the
