@@ -2,15 +2,14 @@ import Image from 'next/image';
 import Logo from '@/public/logo.png';
 import type { Dictionary } from '@/dictionaries';
 import { SITE_CONFIG } from '@/lib/siteConfig';
-import { currentSplashEvents, splashToday, type SplashEvent } from '@/lib/splash';
+import { splashToday, type SplashEvent } from '@/lib/splash';
 
 /**
  * Splash screens rendered hidden in every page; the inline script from lib/splash.ts shows one per
  * browser session and closes it (see `.splash` in app/globals.css). No client JavaScript bundle.
  */
-export default function Splash({ dict }: { dict: Dictionary }) {
-  // Past events are left out of the HTML; the script also checks the dates in the browser.
-  const events = currentSplashEvents();
+export default function Splash({ dict, events }: { dict: Dictionary; events: SplashEvent[] }) {
+  // `events` excludes past ones (lib/splash.ts getSplashEvents); the script also checks the dates.
   const today = splashToday();
   const { splash, common, footer } = dict;
 
@@ -61,6 +60,11 @@ export default function Splash({ dict }: { dict: Dictionary }) {
 }
 
 function EventSplash({ event, enter, running }: { event: SplashEvent; enter: string; running: boolean }) {
+  // Unknown size (an image the sheet could not measure): a 3:4 box, the image kept whole inside.
+  const width = event.width || 900;
+  const height = event.height || 1200;
+  const landscape = width > height;
+  const maxWidth = landscape ? 960 : 560;
   return (
     <div
       data-splash-variant={event.id}
@@ -69,19 +73,26 @@ function EventSplash({ event, enter, running }: { event: SplashEvent; enter: str
       aria-label={event.alt}
       className="splash-variant fixed inset-0 z-[300] flex-col items-center justify-center gap-6 overflow-hidden bg-black px-4 py-6 text-center text-white"
     >
-      {/* While the event runs the poster is the first thing seen, so it loads at once (it is then
+      {/* While the event runs the image is the first thing seen, so it loads at once (it is then
           fetched on every full page load, only during the event). Before that it stays lazy: an image
-          in a hidden splash is not downloaded. */}
+          in a hidden splash is not downloaded. The box is sized from the image's proportions, so it
+          does not move when the image arrives: as wide as fits the screen width and the height left
+          for the button. */}
       <Image
         loading={running ? 'eager' : 'lazy'}
         fetchPriority={running ? 'high' : 'auto'}
         src={`https://lh3.googleusercontent.com/d/${event.driveId}=w1200`}
         alt={event.alt}
         lang="th"
-        width={event.width}
-        height={event.height}
-        sizes="(max-width: 640px) 92vw, 560px"
-        className="splash-fade h-auto max-h-[calc(100dvh-9rem)] w-auto max-w-full rounded-lg object-contain shadow-[0_0_60px_rgb(255_255_255/0.08)]"
+        width={width}
+        height={height}
+        sizes={`(max-width: 640px) 92vw, ${maxWidth}px`}
+        style={{
+          width: `min(92vw, ${maxWidth}px, calc((100dvh - 9rem) * ${(width / height).toFixed(4)}))`,
+          height: 'auto',
+          aspectRatio: `${width} / ${height}`,
+        }}
+        className="splash-fade shrink-0 rounded-lg object-contain shadow-[0_0_60px_rgb(255_255_255/0.08)]"
       />
       <SplashActions label={enter} progressClass="bg-white/70" />
     </div>

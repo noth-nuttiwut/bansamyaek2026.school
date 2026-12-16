@@ -5,6 +5,7 @@ import procurementPlan2570Page2 from '@/public/announcements/procurement-plan-25
 import { driveImageUrl } from '@/lib/driveFiles';
 import { isFacebookUrl, NEWS_CATEGORIES, sortNews, type NewsCategory, type NewsItem } from '@/lib/news';
 import { SITE_URL } from '@/lib/siteConfig';
+import type { SplashEvent } from '@/lib/splash';
 
 /**
  * School announcements, managed by teachers in a Google Sheet (see docs/guides/announcements-setup.th.md):
@@ -67,6 +68,8 @@ export interface AnnouncementFeed {
   alerts: SiteAlert[];
   /** Newest first. */
   news: NewsItem[];
+  /** Splash images for special days (tab "หน้าต้อนรับ"), current and upcoming, in sheet order. */
+  splash: SplashEvent[];
   /** 'sheet' when the data came from the Apps Script, 'fallback' otherwise. */
   source: 'sheet' | 'fallback';
 }
@@ -172,6 +175,21 @@ function toAlert(value: unknown): SiteAlert | null {
   };
 }
 
+function toSplashEvent(value: unknown): SplashEvent | null {
+  if (!isRecord(value)) return null;
+  const id = str(value.id, 64);
+  const start = isoDate(value.start);
+  const end = isoDate(value.end);
+  const driveId = str(value.image, 100);
+  const alt = str(value.alt, 400).replace(/\s+/g, ' ');
+  if (!/^[-\w]{4,64}$/.test(id) || !start || !end || end < start || !DRIVE_ID.test(driveId) || !alt) return null;
+  const size = (v: unknown) => (typeof v === 'number' && Number.isInteger(v) && v > 0 && v <= 20000 ? v : 0);
+  const width = size(value.width);
+  const height = size(value.height);
+  // Prefixed: built-in event ids are words, sheet ids are hex.
+  return { id: `s-${id}`, start, end, driveId, alt, width: width && height ? width : 0, height: width && height ? height : 0 };
+}
+
 function toNewsItem(value: unknown): NewsItem | null {
   if (!isRecord(value)) return null;
   const id = str(value.id, 64);
@@ -209,10 +227,14 @@ async function fetchFeed(): Promise<Omit<AnnouncementFeed, 'source'> | null> {
     const newsIds = new Set<string>();
     // `news` was added after the first deployment: a feed without it simply has no news yet.
     const news = Array.isArray(data.news) ? data.news.map(toNewsItem).filter((n): n is NewsItem => n !== null) : [];
+    // `splash` likewise came later (tab "หน้าต้อนรับ").
+    const splashIds = new Set<string>();
+    const splash = Array.isArray(data.splash) ? data.splash.map(toSplashEvent).filter((e): e is SplashEvent => e !== null) : [];
     return {
       documents: documents.filter((d) => !seen.has(d.id) && seen.add(d.id)),
       alerts: data.alerts.map(toAlert).filter((a): a is SiteAlert => a !== null),
       news: news.filter((n) => !newsIds.has(n.id) && newsIds.add(n.id)),
+      splash: splash.filter((e) => !splashIds.has(e.id) && splashIds.add(e.id)),
     };
   } catch (error) {
     console.error('Could not fetch announcements:', error);
@@ -225,8 +247,14 @@ const byDateDesc = (a: Announcement, b: Announcement) => (a.date === b.date ? 0 
 
 export const getAnnouncementFeed = cache(async (): Promise<AnnouncementFeed> => {
   const feed = await fetchFeed();
-  if (!feed) return { documents: FALLBACK_DOCUMENTS, alerts: [], news: [], source: 'fallback' };
-  return { documents: [...feed.documents].sort(byDateDesc), alerts: feed.alerts, news: sortNews(feed.news), source: 'sheet' };
+  if (!feed) return { documents: FALLBACK_DOCUMENTS, alerts: [], news: [], splash: [], source: 'fallback' };
+  return {
+    documents: [...feed.documents].sort(byDateDesc),
+    alerts: feed.alerts,
+    news: sortNews(feed.news),
+    splash: feed.splash,
+    source: 'sheet',
+  };
 });
 
 /** School news, newest first (empty until teachers add rows, or if the sheet cannot be reached). */

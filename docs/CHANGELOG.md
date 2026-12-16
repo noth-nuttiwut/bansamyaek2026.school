@@ -1,5 +1,13 @@
 # Changelog
 
+## Splash images managed from the announcements sheet (branch `feat/splash-sheet`, 2026-12-16, approved by the owner)
+
+- New tab "หน้าต้อนรับ" (guide ก7 and ข4): name, image (Drive link, or a Facebook image address saved to Drive as for news covers), start and end date, image description (required), hide. Every field is required; rows longer than 31 days and overlapping rows get a warning (on overlapping days the lower row wins). The feed's new `splash` key lists current and upcoming rows only.
+- The script reads each image's pixel size from the file header (PNG, GIF, WebP, JPEG with EXIF rotation) once and remembers it, so the splash box is sized before the image loads. The website sizes that box from the proportions in CSS (it was collapsed to nothing until the image arrived, which could show only the button on a black screen).
+- Website: `splash` is optional in the feed and validated (id, dates, Drive id, description); built-in events in `lib/splash.ts` still apply, and on a shared day the sheet's row wins. If the sheet cannot be reached, only the built-in events and the default are used.
+- The menu item is now "เปิดการเก็บรูปจาก Facebook อัตโนมัติ" (same trigger function, so an existing trigger keeps working).
+- Checks: Apps Script stub tests (news, announcements, covers, new splash tab incl. image sizes) pass; build against a mock feed: sheet row over the built-in event on 16 Dec, built-in on 18 Dec, upcoming row on 2 Jan, default otherwise, malformed rows dropped; image box reserved before load (960×640 at 150 ms); axe 0 violations on the visible splash (3 variants) and on /, /news (12 runs); smoke test 0 failures.
+
 ## Splash screen before the site (branch `feat/splash`, 2026-12-16, owner request)
 
 - Shown once per browser session, on whichever page the visitor opens first; it closes by itself (4.5 s default, 5 s during an event) with a fade and blur, or at once with "เข้าสู่เว็บไซต์" / Escape. Focus stays on the button while it is open; with reduced motion it closes without animation; without JavaScript it is never shown.

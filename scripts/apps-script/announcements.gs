@@ -12,14 +12,17 @@
  *   ข่าว        school news for /news and the homepage: title, date, category, Facebook post link,
  *               optional summary and cover photo (Drive image, or a Facebook image address that the
  *               script saves to Drive), hide.
+ *   หน้าต้อนรับ  splash image shown before the site on special occasions (instead of the default logo
+ *               splash): name, image (as for news covers), start and end date, description, hide.
  *
  * Only public fields are returned. Files must be shared "anyone with the link"; other files are left out.
  * Menu "เว็บไซต์โรงเรียน" → "ตรวจสอบประกาศ" writes a status for every row.
  * After changing this code, publish it with Deploy → Manage deployments → Edit → Version: New version
  * (the web app URL stays the same); the menu functions use the saved code straight away.
- * Drive is read (file type, name, sharing). The only Drive change: a Facebook image address pasted as a
- * news cover is downloaded once into the "รูปปกข่าว" folder (Facebook image links expire), shared
- * "anyone with the link", and the cell is replaced by the Drive link. This runs from the menu check and,
+ * Drive is read (file type, name, sharing, and the pixel size of splash images). The only Drive change: a
+ * Facebook image address pasted as a news cover or splash image is downloaded once into the "รูปปกข่าว"
+ * folder (Facebook image links expire), shared "anyone with the link", and the cell is replaced by the
+ * Drive link. This runs from the menu check and,
  * once the owner turns it on in the menu, right after each edit (installable trigger, runs as the owner).
  *
  * @OnlyCurrentDoc
@@ -29,6 +32,7 @@ const TZ_SITE = 'Asia/Bangkok';
 const DOCS_SHEET = 'ประกาศ';
 const ALERTS_SHEET = 'ประกาศด่วน';
 const NEWS_SHEET = 'ข่าว';
+const SPLASH_SHEET = 'หน้าต้อนรับ';
 const STATUS_HEADER = 'สถานะ (ระบบตรวจ)';
 const DOC_COLUMNS = {
   title: 'ชื่อเรื่อง (ตามเอกสาร)',
@@ -56,6 +60,16 @@ const NEWS_COLUMNS = {
   cover: 'รูปปก (ไม่บังคับ)',
   hidden: 'ซ่อน',
 };
+const SPLASH_COLUMNS = {
+  name: 'ชื่องาน',
+  image: 'รูป',
+  start: 'เริ่มแสดง',
+  end: 'หยุดแสดง',
+  alt: 'คำบรรยายรูป (สำหรับผู้พิการทางสายตา)',
+  hidden: 'ซ่อน',
+};
+// Longer than this is probably a typo in a date (the splash is seen by every new visitor).
+const MAX_SPLASH_DAYS = 31;
 const NEWS_CATEGORIES = { 'กิจกรรม': 'activity', 'ประกาศ': 'notice', 'รางวัล–ผลงาน': 'award' };
 const FACEBOOK_HOST = /^https:\/\/((www|m|web|business)\.)?(facebook\.com|fb\.watch|fb\.me)\/\S+$/i;
 const MAX_SUMMARY = 300;
@@ -63,7 +77,14 @@ const MAX_SUMMARY = 300;
 const FACEBOOK_IMAGE = /^https:\/\/[-\w.]+\.(fbcdn\.net|fbsbx\.com)\/\S+$/i;
 const COVER_FOLDER_NAME = 'รูปปกข่าว';
 const MAX_COVER_BYTES = 15 * 1024 * 1024;
+// Name kept: owners who turned the trigger on already have one that calls it.
 const COVER_TRIGGER = 'saveCoversOnEdit';
+const IMAGE_MENU = 'เปิดการเก็บรูปจาก Facebook อัตโนมัติ';
+/** Columns where a Facebook image address is saved to Drive (file name prefix, title column). */
+const IMAGE_TARGETS = [
+  { sheet: NEWS_SHEET, columns: NEWS_COLUMNS, key: 'cover', prefix: 'ปกข่าว', titleKey: 'title', dateKey: 'date' },
+  { sheet: SPLASH_SHEET, columns: SPLASH_COLUMNS, key: 'image', prefix: 'หน้าต้อนรับ', titleKey: 'name', dateKey: 'start' },
+];
 const FEED_CACHE_KEY = 'feed';
 const FEED_CACHE_SECONDS = 120;
 const FILE_CACHE_SECONDS = 600;
@@ -98,7 +119,7 @@ function onOpen() {
     .addItem('ตรวจสอบประกาศ', 'checkSheets')
     .addSeparator()
     .addItem('ตั้งค่าตาราง (ทำครั้งแรกครั้งเดียว)', 'setupSheets')
-    .addItem('เปิดการเก็บรูปปกจาก Facebook อัตโนมัติ (ทำครั้งเดียว)', 'installCoverTrigger')
+    .addItem(IMAGE_MENU + ' (ทำครั้งเดียว)', 'installCoverTrigger')
     .addToUi();
 }
 
@@ -108,6 +129,8 @@ function buildFeed() {
     documents: readDocuments(ss, false).filter((r) => r.item).map((r) => r.item),
     alerts: readAlerts(ss).filter((r) => r.item).map((r) => r.item),
     news: readNews(ss, false).filter((r) => r.item).map((r) => r.item),
+    // Upcoming and current only: the site needs nothing that has ended.
+    splash: readSplash(ss, false).filter((r) => r.item && !r.ended).map((r) => r.item),
   };
 }
 
@@ -304,7 +327,7 @@ function newsCategory(value) {
 
 /**
  * News rows: { row, item or null, problems [], blank }. coverErrors: row → why saving its Facebook
- * image failed (from saveFacebookCovers), for the status column.
+ * image failed (from saveFacebookImages), for the status column.
  */
 function readNews(ss, fresh, coverErrors) {
   const table = readTable(ss.getSheetByName(NEWS_SHEET), NEWS_COLUMNS);
@@ -371,63 +394,221 @@ function readNews(ss, fresh, coverErrors) {
   });
 }
 
+/**
+ * Splash rows: { row, item or null, problems [], blank, state, ended }. imageErrors: row → why saving
+ * its Facebook image failed. Everything is required: the splash covers the whole site.
+ */
+function readSplash(ss, fresh, imageErrors) {
+  const table = readTable(ss.getSheetByName(SPLASH_SHEET), SPLASH_COLUMNS);
+  const timeZone = ss.getSpreadsheetTimeZone();
+  const today = Utilities.formatDate(new Date(), TZ_SITE, 'yyyy-MM-dd');
+  const results = table.rows.map((r) => {
+    const result = { row: r.row, item: null, problems: [], blank: false, hidden: r.get('hidden') === true, state: '', ended: false };
+    if (isBlank([r.get('name'), r.get('image'), r.get('start'), r.get('end'), r.get('alt')])) {
+      result.blank = true;
+      return result;
+    }
+    if (result.hidden) return result;
+
+    const start = toIsoDate(r.get('start'), timeZone);
+    const end = toIsoDate(r.get('end'), timeZone);
+    const alt = text(r.get('alt')).replace(/\s+/g, ' ').slice(0, MAX_TEXT);
+    const blocking = [];
+    if (!start) blocking.push(text(r.get('start')) ? 'วันเริ่มแสดงไม่ถูกต้อง' : 'ยังไม่ได้ใส่วันเริ่มแสดง');
+    if (!end) blocking.push(text(r.get('end')) ? 'วันหยุดแสดงไม่ถูกต้อง' : 'ยังไม่ได้ใส่วันหยุดแสดง');
+    if (start && end && end < start) blocking.push('วันหยุดแสดงอยู่ก่อนวันเริ่มแสดง');
+    if (!alt) blocking.push('ยังไม่ได้ใส่คำบรรยายรูป');
+
+    let image = '';
+    const cell = text(r.get('image'));
+    if (!cell) blocking.push('ยังไม่ได้ใส่รูป');
+    else if (FACEBOOK_IMAGE.test(cell)) {
+      blocking.push((imageErrors && imageErrors[r.row]) || 'รูปจาก Facebook ยังไม่ได้บันทึกลง Drive (กดเมนู ตรวจสอบประกาศ)');
+    } else if (FACEBOOK_HOST.test(cell)) {
+      blocking.push('รูปเป็นลิงก์โพสต์ ไม่ใช่ลิงก์รูป: คลิกขวาที่รูปใน Facebook → คัดลอกที่อยู่รูปภาพ');
+    } else {
+      const id = driveIds(cell)[0];
+      const info = id ? fileInfo(id, fresh) : null;
+      if (!id) blocking.push(/\/folders\//.test(cell) ? 'รูปเป็นลิงก์โฟลเดอร์ ต้องใช้ลิงก์ไฟล์รูป' : 'ไม่พบลิงก์รูปใน Google Drive');
+      else if (!info.found) blocking.push('รูปเปิดไม่ได้หรือถูกลบ');
+      else if (info.kind !== 'image') blocking.push('ต้องเป็นไฟล์รูป (JPG หรือ PNG)');
+      else if (!info.shared) blocking.push('รูปยังไม่ได้แชร์แบบ "ทุกคนที่มีลิงก์"');
+      else image = id;
+    }
+    result.problems = blocking.slice();
+    if (start && end && daysBetween(start, end) >= MAX_SPLASH_DAYS) {
+      result.problems.push('แสดงนานเกิน ' + MAX_SPLASH_DAYS + ' วัน: ตรวจวันที่อีกครั้ง');
+    }
+
+    if (blocking.length === 0) {
+      const size = imageSize(image);
+      result.ended = end < today;
+      result.state = result.ended ? 'หมดเวลาแสดงแล้ว' : start > today ? 'รอแสดงวันที่ ' + start : 'กำลังแสดง (ผู้เข้าเว็บจะเห็นก่อนเข้าเว็บไซต์)';
+      result.item = {
+        id: alertId(['splash', image, start, end]),
+        start: start,
+        end: end,
+        image: image,
+        alt: alt,
+        width: size ? size[0] : 0,
+        height: size ? size[1] : 0,
+      };
+    }
+    return result;
+  });
+  // On a day covered by two rows the website shows the lower row.
+  const shown = results.filter((r) => r.item && !r.ended);
+  shown.forEach((r) => {
+    const later = shown.find((o) => o.row > r.row && o.item.start <= r.item.end && r.item.start <= o.item.end);
+    if (later) r.problems.push('ช่วงวันซ้อนกับแถว ' + later.row + ': วันที่ซ้อนกันเว็บจะใช้แถว ' + later.row);
+  });
+  return results;
+}
+
+function daysBetween(start, end) {
+  return Math.round((Date.parse(end) - Date.parse(start)) / 86400000) + 1;
+}
+
+// ---------------------------------------------------------------------------
+// Image size (splash images are laid out before they load)
+// ---------------------------------------------------------------------------
+
+/** [width, height] of a Drive image, remembered per file (a file's content keeps its id). */
+function imageSize(id) {
+  const props = PropertiesService.getScriptProperties();
+  const known = props.getProperty('size:' + id);
+  if (known) return known.split(',').map(Number);
+  try {
+    return rememberImageSize(id, DriveApp.getFileById(id).getBlob().getBytes());
+  } catch (e) {
+    return null;
+  }
+}
+
+function rememberImageSize(id, bytes) {
+  const size = readImageSize(bytes);
+  if (size) PropertiesService.getScriptProperties().setProperty('size:' + id, size.join(','));
+  return size;
+}
+
+/**
+ * Pixel size from the file header: PNG, GIF, WebP or JPEG (a JPEG rotated by its EXIF orientation is
+ * reported as displayed). null if unknown.
+ */
+function readImageSize(raw) {
+  const b = (i) => raw[i] & 0xff;
+  const be16 = (i) => (b(i) << 8) | b(i + 1);
+  const le16 = (i) => b(i) | (b(i + 1) << 8);
+  const le24 = (i) => b(i) | (b(i + 1) << 8) | (b(i + 2) << 16);
+  const ascii = (i, n) => String.fromCharCode.apply(null, [...Array(n)].map((_, k) => b(i + k)));
+  if (raw.length < 30) return null;
+  if (b(0) === 0x89 && ascii(1, 3) === 'PNG') return [(be16(16) << 16) | be16(18), (be16(20) << 16) | be16(22)];
+  if (ascii(0, 3) === 'GIF') return [le16(6), le16(8)];
+  if (ascii(0, 4) === 'RIFF' && ascii(8, 4) === 'WEBP') {
+    const chunk = ascii(12, 4);
+    if (chunk === 'VP8 ') return [le16(26) & 0x3fff, le16(28) & 0x3fff];
+    if (chunk === 'VP8L') return [1 + (((b(22) & 0x3f) << 8) | b(21)), 1 + (((b(24) & 0x0f) << 10) | (b(23) << 2) | ((b(22) & 0xc0) >> 6))];
+    if (chunk === 'VP8X') return [1 + le24(24), 1 + le24(27)];
+    return null;
+  }
+  if (b(0) !== 0xff || b(1) !== 0xd8) return null;
+  let rotated = false;
+  let i = 2;
+  while (i + 9 < raw.length) {
+    if (b(i) !== 0xff) { i++; continue; }
+    const marker = b(i + 1);
+    if (marker === 0xe1 && ascii(i + 4, 4) === 'Exif') rotated = exifRotated(raw, i + 10);
+    if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+      const size = [be16(i + 7), be16(i + 5)];
+      return rotated ? [size[1], size[0]] : size;
+    }
+    i += 2 + be16(i + 2);
+  }
+  return null;
+}
+
+/** True if the EXIF orientation (TIFF block at `t`) turns the picture a quarter (values 5–8). */
+function exifRotated(raw, t) {
+  const b = (i) => raw[i] & 0xff;
+  const little = b(t) === 0x49;
+  const u16 = (i) => (little ? b(i) | (b(i + 1) << 8) : (b(i) << 8) | b(i + 1));
+  const u32 = (i) => (little ? u16(i) + u16(i + 2) * 65536 : u16(i) * 65536 + u16(i + 2));
+  const ifd = t + u32(t + 4);
+  const count = u16(ifd);
+  for (let k = 0; k < count && ifd + 2 + k * 12 + 10 < raw.length; k++) {
+    const entry = ifd + 2 + k * 12;
+    if (u16(entry) === 0x0112) return u16(entry + 8) >= 5 && u16(entry + 8) <= 8;
+  }
+  return false;
+}
+
 // ---------------------------------------------------------------------------
 // News covers from Facebook
 // ---------------------------------------------------------------------------
 
 /**
- * Saves every Facebook image address in the news cover column to the cover folder and replaces the
- * cell with the Drive link. Returns { saved, errors: row → message }.
+ * Saves every Facebook image address in the image columns (news covers, splash images) to the cover
+ * folder and replaces the cell with the Drive link. Returns { saved, errors: sheet → row → message }.
  */
-function saveFacebookCovers(ss) {
+function saveFacebookImages(ss) {
   const result = { saved: 0, errors: {} };
-  const sheet = ss.getSheetByName(NEWS_SHEET);
-  const table = readTable(sheet, NEWS_COLUMNS);
-  if (!sheet || table.index.cover < 0) return result;
-  const pending = table.rows.filter((r) => FACEBOOK_IMAGE.test(text(r.get('cover'))));
-  if (pending.length === 0) return result;
-
-  // An edit and the menu check can run together: one saves, the other finds nothing left to do.
-  const lock = LockService.getDocumentLock();
-  if (!lock.tryLock(30000)) return result;
+  const timeZone = ss.getSpreadsheetTimeZone();
+  let folder = null;
+  let lock = null;
   try {
-    const timeZone = ss.getSpreadsheetTimeZone();
-    let folder = null;
-    pending.forEach((r) => {
-      const cell = sheet.getRange(r.row, table.index.cover + 1);
-      const url = text(cell.getValue());
-      if (!FACEBOOK_IMAGE.test(url)) return; // already saved by the other run
-      try {
-        const blob = downloadImage(url);
-        const date = toIsoDate(r.get('date'), timeZone) || Utilities.formatDate(new Date(), TZ_SITE, 'yyyy-MM-dd');
-        const title = text(r.get('title')).replace(/[\\/:*?"<>|\s]+/g, ' ').trim().slice(0, 60);
-        blob.setName('ปกข่าว ' + date + (title ? ' ' + title : '') + imageExtension(blob.getContentType()));
-        folder = folder || coverFolder();
-        const file = folder.createFile(blob);
-        try {
-          file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-        } catch (e) {
-          // The folder is already shared "anyone with the link"; the check reports a file that is not.
-        }
-        cell.setValue(file.getUrl());
-        result.saved++;
-      } catch (e) {
-        const message = String((e && e.message) || e);
-        // Our own messages are already in Thai; anything else (network, Drive) is shown as Google
-        // wrote it, so the cause can be found from the status column.
-        if (message.indexOf('บันทึกรูป') !== 0) console.error('Cover row ' + r.row + ': ' + message);
-        result.errors[r.row] = message.indexOf('บันทึกรูป') === 0
-          ? message
-          : /permission/i.test(message)
-            ? 'บันทึกรูปไม่ได้: ยังไม่ได้อนุญาตสิทธิ์ครบ กดเมนู เว็บไซต์โรงเรียน → เปิดการเก็บรูปปกจาก Facebook อัตโนมัติ แล้วติ๊ก "เลือกทั้งหมด" ในหน้าขออนุญาต'
-            : 'บันทึกรูปจาก Facebook ไม่สำเร็จ (' + message.replace(/\s+/g, ' ').slice(0, 160) + ')';
+    IMAGE_TARGETS.forEach((target) => {
+      const sheet = ss.getSheetByName(target.sheet);
+      const table = readTable(sheet, target.columns);
+      result.errors[target.sheet] = {};
+      if (!sheet || table.index[target.key] < 0) return;
+      const pending = table.rows.filter((r) => FACEBOOK_IMAGE.test(text(r.get(target.key))));
+      if (pending.length === 0) return;
+      // An edit and the menu check can run together: one saves, the other finds nothing left to do.
+      if (!lock) {
+        lock = LockService.getDocumentLock();
+        if (!lock.tryLock(30000)) throw new Error('locked');
       }
+      pending.forEach((r) => {
+        const cell = sheet.getRange(r.row, table.index[target.key] + 1);
+        const url = text(cell.getValue());
+        if (!FACEBOOK_IMAGE.test(url)) return; // already saved by the other run
+        try {
+          const blob = downloadImage(url);
+          const date = toIsoDate(r.get(target.dateKey), timeZone) || Utilities.formatDate(new Date(), TZ_SITE, 'yyyy-MM-dd');
+          const title = text(r.get(target.titleKey)).replace(/[\\/:*?"<>|\s]+/g, ' ').trim().slice(0, 60);
+          blob.setName(target.prefix + ' ' + date + (title ? ' ' + title : '') + imageExtension(blob.getContentType()));
+          folder = folder || coverFolder();
+          const file = folder.createFile(blob);
+          try {
+            file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+          } catch (e) {
+            // The folder is already shared "anyone with the link"; the check reports a file that is not.
+          }
+          rememberImageSize(file.getId(), blob.getBytes());
+          cell.setValue(file.getUrl());
+          result.saved++;
+        } catch (e) {
+          result.errors[target.sheet][r.row] = saveErrorMessage(e, target.sheet + ' row ' + r.row);
+        }
+      });
     });
+  } catch (e) {
+    if (String(e && e.message) !== 'locked') throw e;
   } finally {
-    lock.releaseLock();
+    if (lock) lock.releaseLock();
   }
   if (result.saved) CacheService.getScriptCache().remove(FEED_CACHE_KEY);
   return result;
+}
+
+/** Thai status text for a failed save. Our own messages are already Thai; others are Google's. */
+function saveErrorMessage(e, where) {
+  const message = String((e && e.message) || e);
+  if (message.indexOf('บันทึกรูป') === 0) return message;
+  console.error('Saving image, ' + where + ': ' + message);
+  return /permission/i.test(message)
+    ? 'บันทึกรูปไม่ได้: ยังไม่ได้อนุญาตสิทธิ์ครบ กดเมนู เว็บไซต์โรงเรียน → ' + IMAGE_MENU + ' แล้วติ๊ก "เลือกทั้งหมด" ในหน้าขออนุญาต'
+    : 'บันทึกรูปจาก Facebook ไม่สำเร็จ (' + message.replace(/\s+/g, ' ').slice(0, 160) + ')';
 }
 
 /** The image at a Facebook CDN address; throws a Thai message for the status column. */
@@ -462,8 +643,9 @@ function coverFolder() {
 
 /** Installable on-edit trigger (runs as the owner who turned it on): saves a pasted image right away. */
 function saveCoversOnEdit(e) {
-  if (!e || !e.range || e.range.getSheet().getName() !== NEWS_SHEET) return;
-  saveFacebookCovers(e.source || SpreadsheetApp.getActiveSpreadsheet());
+  const name = e && e.range ? e.range.getSheet().getName() : '';
+  if (!IMAGE_TARGETS.some((t) => t.sheet === name)) return;
+  saveFacebookImages(e.source || SpreadsheetApp.getActiveSpreadsheet());
 }
 
 /**
@@ -483,11 +665,11 @@ function installCoverTrigger() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const exists = ScriptApp.getProjectTriggers().some((t) => t.getHandlerFunction() === COVER_TRIGGER);
   if (!exists) ScriptApp.newTrigger(COVER_TRIGGER).forSpreadsheet(ss).onEdit().create();
-  const saved = saveFacebookCovers(ss).saved;
+  const saved = saveFacebookImages(ss).saved;
   ss.toast(
-    (exists ? 'เปิดไว้แล้ว' : 'เปิดแล้ว') + ': วางลิงก์รูปจาก Facebook ในช่อง "' + NEWS_COLUMNS.cover + '" ระบบจะบันทึกรูปลงโฟลเดอร์ "' +
-      COVER_FOLDER_NAME + '" ให้เอง' + (saved ? ' (บันทึกรูปที่ค้างอยู่ ' + saved + ' รูป)' : ''),
-    'รูปปกข่าว',
+    (exists ? 'เปิดไว้แล้ว' : 'เปิดแล้ว') + ': วางที่อยู่รูปจาก Facebook ในช่อง "' + NEWS_COLUMNS.cover + '" หรือ "' + SPLASH_COLUMNS.image +
+      '" ระบบจะบันทึกรูปลงโฟลเดอร์ "' + COVER_FOLDER_NAME + '" ให้เอง' + (saved ? ' (บันทึกรูปที่ค้างอยู่ ' + saved + ' รูป)' : ''),
+    'รูปจาก Facebook',
     10,
   );
 }
@@ -516,8 +698,9 @@ function checkSheets() {
   };
   write(DOCS_SHEET, readDocuments(ss, true), () => 'แสดงบนเว็บ');
   write(ALERTS_SHEET, readAlerts(ss), (r) => r.state);
-  const covers = saveFacebookCovers(ss);
-  write(NEWS_SHEET, readNews(ss, true, covers.errors), () => 'แสดงบนเว็บ');
+  const images = saveFacebookImages(ss);
+  write(NEWS_SHEET, readNews(ss, true, images.errors[NEWS_SHEET]), () => 'แสดงบนเว็บ');
+  write(SPLASH_SHEET, readSplash(ss, true, images.errors[SPLASH_SHEET]), (r) => r.state);
   CacheService.getScriptCache().remove(FEED_CACHE_KEY);
   // With a non-Thai locale (e.g. United States) 9/12/2569 is read as 12 September: warn first.
   const localeWarning = isThaiLocale(ss) ? '' : 'Sheet ไม่ได้ตั้งภูมิภาคเป็นประเทศไทย วัน/เดือนอาจสลับกัน: ไฟล์ → การตั้งค่า → ภาษาและภูมิภาค → ไทย · ';
@@ -538,7 +721,7 @@ function statusColumn(sheet) {
   return column;
 }
 
-/** Creates the three tabs with headers, checkboxes, date checks and the level list. Safe to run again. */
+/** Creates the four tabs with headers, checkboxes, date checks and lists. Safe to run again. */
 function setupSheets() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   // Thai locale: dates are typed day/month/year. Bangkok time zone: "today" for start/end dates.
@@ -616,5 +799,24 @@ function setupSheets() {
   news.getRange(2, 5, rows).setWrap(true);
   news.getRange(2, 7, rows).insertCheckboxes();
 
-  ss.toast('สร้างแท็บ "' + DOCS_SHEET + '", "' + ALERTS_SHEET + '" และ "' + NEWS_SHEET + '" เรียบร้อย', 'ตั้งค่าตาราง', 8);
+  const splash = make(
+    SPLASH_SHEET,
+    [SPLASH_COLUMNS.name, SPLASH_COLUMNS.image, SPLASH_COLUMNS.start, SPLASH_COLUMNS.end, SPLASH_COLUMNS.alt, SPLASH_COLUMNS.hidden, STATUS_HEADER],
+    [220, 300, 120, 120, 380, 70, 320],
+    [
+      'ใช้เรียกในตารางนี้ เช่น วันพ่อแห่งชาติ 2570 (ไม่แสดงบนเว็บ)',
+      'ลิงก์ไฟล์รูปใน Drive หรือที่อยู่รูปจาก Facebook (คลิกขวาที่รูป → คัดลอกที่อยู่รูปภาพ) · รูปแนวตั้งหรือแนวนอนก็ได้',
+      'วันแรกที่แสดง',
+      'วันสุดท้ายที่แสดง (ต้องใส่ทุกครั้ง)',
+      'บรรยายสิ่งที่อยู่ในรูปและข้อความบนรูป สำหรับผู้ที่มองไม่เห็นรูป',
+      'ติ๊กเพื่อหยุดแสดงทันที',
+      'ระบบเขียนให้เมื่อกดเมนู เว็บไซต์โรงเรียน → ตรวจสอบประกาศ',
+    ],
+  );
+  splash.getRange(2, 3, rows, 2).setDataValidation(dateRule);
+  splash.getRange(2, 2, rows).setWrap(true);
+  splash.getRange(2, 5, rows).setWrap(true);
+  splash.getRange(2, 6, rows).insertCheckboxes();
+
+  ss.toast('สร้างแท็บ "' + DOCS_SHEET + '", "' + ALERTS_SHEET + '", "' + NEWS_SHEET + '" และ "' + SPLASH_SHEET + '" เรียบร้อย', 'ตั้งค่าตาราง', 8);
 }

@@ -11,7 +11,7 @@ import Splash from '@/components/layout/Splash'
 import { getDictionary } from '@/dictionaries'
 import { OG_LOCALE, localizePath, type Locale } from '@/lib/i18n'
 import { SITE_CONFIG, SITE_URL } from '@/lib/siteConfig'
-import { splashScript } from '@/lib/splash'
+import { getSplashEvents, splashScript } from '@/lib/splash'
 
 // Body text. Latin subset included so English text does not fall back to a system font.
 const sarabun = Sarabun({
@@ -67,8 +67,10 @@ export const viewport: Viewport = {
  * The document shell shared by the two root layouts: app/(th)/layout.tsx (Thai, unprefixed URLs) and
  * app/(en)/layout.tsx (English, /en/...). Each passes its locale, which sets <html lang>.
  */
-export default function SiteShell({ lang, children }: { lang: Locale; children: ReactNode }) {
+export default async function SiteShell({ lang, children }: { lang: Locale; children: ReactNode }) {
   const dict = getDictionary(lang)
+  // Same cached feed request as the notices bar (lib/announcements.ts).
+  const splashEvents = await getSplashEvents()
 
   // Structured data for search engines (schema.org School). Values come from SITE_CONFIG.
   const schoolJsonLd = {
@@ -100,7 +102,7 @@ export default function SiteShell({ lang, children }: { lang: Locale; children: 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* Picks and shows the splash screen before the first paint (lib/splash.ts). */}
-        <script dangerouslySetInnerHTML={{ __html: splashScript() }} />
+        <script dangerouslySetInnerHTML={{ __html: splashScript(splashEvents) }} />
       </head>
       <body className="bg-surface text-fg font-sans antialiased">
         <script
@@ -121,7 +123,7 @@ export default function SiteShell({ lang, children }: { lang: Locale; children: 
           {children}
         </main>
         <Footer lang={lang} dict={dict} />
-        <Splash dict={dict} />
+        <Splash dict={dict} events={splashEvents} />
       </body>
     </html>
   )
